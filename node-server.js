@@ -1057,7 +1057,7 @@ async function GenerateTransactionObject(data,customNarration){
 		"accountName":null,
 		"method": null,
 		"transaction":data.transaction,
-		"completionStatus":"Pending"
+		"completionStatus":"Pending",
 		"objectType":1,
 		"date":serverTime
 	}
