@@ -3343,7 +3343,7 @@ setInterval(async()=>{
 	
 },30*1000)
 
-setInterval(()=>{
+setInterval(async()=>{
 	
 	let instanceDisbursals = []
 	
