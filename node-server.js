@@ -23,6 +23,8 @@ import ffprobeStatic from 'ffprobe-static'
 ffmpeg.setFfmpegPath(ffmpegStatic);
 ffmpeg.setFfprobePath(ffprobeStatic.path);
 
+let disbursalPool = []
+
 async function compressUploadedVideo(uploadedFile, finalOutputPath) {
   // 1. Create a unique temporary file path in the OS temp folder
   const tempId = crypto.randomBytes(16).toString('hex');
