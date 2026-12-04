@@ -1,0 +1,12 @@
+{
+	"id":null,
+	"userId":null,
+	"value":0.00,
+	"currency":null,
+	"eventId":null,
+	"dateExpiring":null,
+	"datePurchased":null,
+	"confirmed":false,
+	"level":3,
+	"contactNumber":null
+}

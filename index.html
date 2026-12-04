@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<title> High Quality Beats </title>
+		<link href="Assets/stylesheet.css" rel="stylesheet"/>
+		<link href="Images/favicon.png" rel="icon"/>
+		<meta name="description" content="High Quality Music">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<meta characterset = "UTF-8">	
+		<link href="https://zencdn.net" rel="stylesheet" />
+	</head>
+	</head>
+
+	<body id="mother">
+		<div id="pagesContainer">
+			<div id="mainx">
+				<div id="mainPage" class="windowDsp">
+					<div id="header-section">
+					
+						<div id="logoHolder">
+							<img id="logoImage" src="Images/logo.jpg" />
+						</div>
+						
+						<img id="timveka" src="Images/timveka.png"/>
+						
+						<img id="menuBtn" src="Images/menuinactive.png"/>
+						
+					</div>
+					<div class="searchSection">
+						<input id="mainPoolInput" class="searchField" placeholder="Search beats by title , instruments , vibe or producer"/>
+						<img id="mainPoolSearch" class="searchInitBtn" src="Images/search.png"/>
+					</div>
+					<img id="buyTicketsRightNow" class="promptBeatsBanner" src="Images/buyEventsBanner.png"/>
+					<p id="playlistSelectHeader">What do you want to listen to?</p>
+					<div id="playlistSelectSect">
+						<div  id="tplOne" class="playlist-category-object">
+							<img id="tplOneBtn" class="playlist-category-icon" src="Images/beats_active.png"/>
+							<p id="tplOneText" class="playlist-category-text">Beats</p>
+						</div>
+						<div  id="tplTwo" class="playlist-category-object">
+							<img id="tplTwoBtn" class="playlist-category-icon" src="Images/tracks_inactive.png"/>
+							<p id="tplTwoText" class="playlist-category-text">Tracks</p>
+						</div>
+					</div>
+					
+					<p class="rit" id="resultIndicator">Showing results for ...</p>
+					
+					<div class="addSection">
+						<div class="adx1" style="float:left; width: 100%; margin-top: 3%">
+							<script>
+							  atOptions = {
+								'key' : '203cb456b3f9b4483d68655207f80fc4',
+								'format' : 'iframe',
+								'height' : 60,
+								'width' : 468,
+								'params' : {}
+							  };
+							</script>
+							<script src="https://bauval.org/22/203cb456b3f9b4483d68655207f80fc4"></script>
+						</div>
+					</div>
+					
+					<div id="beatListSection"></div>
+					
+				</div>
+				<div id="customBeatStore"  class="windowDsp">
+				
+					<div id="cs-top-header">
+						<img id="pp8" class="previousPage" src="Images/back.png"/>
+						<div id="profileImageHolder">
+							<img id="profileImage" src="Images/man.png"/>
+						</div>
+						<img id="prod-menuBtn" src="Images/menuinactive.png"/>
+						<div id="editProfileimageHolder">
+							<input id="newProfileImage" type="file" accept=".png,.jpg,.JPEG" hidden/>
+							<img src="Images/edit.png" id="editProfileImage"/>
+						</div>
+						
+						<p id="producerName">Producer Name</p>
+					
+						<div id="playAllSect">
+						
+							<img id="playAllIcon" src="Images/playAll.png"/>
+							<p id="playAllBtn">Play All</p>
+							
+						
+						</div>
+						<div id="orderSct">
+							<img id="orderIcon" src="Images/handshake.png"/>
+							<p id="orderBtn">Order Custom Beat</p>
+						</div>
+						
+					
+						<div id="metrics">
+						
+							<img id="voteIcon" src="Images/likeactive.png" class="metricBtn"/>
+							<p id="votesCount" class="metricsText">0</p>
+							
+							<img id="playsIcon" src="Images/playAll.png" class="metricBtn"/>
+							<p id="playsCount" class="metricsText">0</p>
+							
+							<img id="connectIcon" src="Images/whatsapp.png" class="metricBtn"/>
+							<p id="connectBtn" class="metricsText">Connect via Whatsapp</p>
+						
+						</div>
+						<div id="editSect">
+							<img id="editIcon" src="Images/editwhite.png"/>
+							<p id="editBtn">Change cover image</p>
+						</div>
+					
+					</div>
+					<div id="lower-container">
+						<div class="searchSection2">
+							<input id="producerPoolSearchInput" class="searchField" placeholder="Search beats by title , instruments or vibe"/>
+							<img id="producerPoolSearch" class="searchInitBtn" src="Images/search.png"/>
+						</div>
+						
+						<div class="reportPanel">
+							<div id="prod-withdraw-btn"class="widthdraw-funds-cont" onclick="withdrawFunds()">
+								<img id="prod-withdraw-icon" onclick="withdrawFunds()" class="widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
+								<p id="prod-withdraw-text" onclick="withdrawFunds()" class="widthdraw-funds-text">Withdraw Funds</p>
+							</div>
+							<p class="totalRevenueHeader">Annual Revenue</p>
+							<p id="prodAnnualRevenue" class="totalRevenueValue">0.00 ZMW</p>
+							<p class="totalRevenueHeader">Monthly Revenue</p>
+							<p id="prodMonthlyRevenue" class="monthRevenueValue">0.00 ZMW</p>
+							<button class="addFundsBtn" onclick="launchAddFunds()">+ Add Funds</button>
+							<p class="seeMoreHeader" onclick="openPerformanceConsole()">See more details</p>
+						
+						</div>
+						
+						<div id="producerOptionsBar">
+							
+							<div  id="producerOptOne" class="producer-option-object">
+								<img id="producerOptOneBtn" class="producer-option-icon" src="Images/catalogue_inactive.png"/>
+								<p id="producerOptOneText" class="producer-option-text">My Catalogue</p>
+							</div>
+							<div  id="producerOptTwo" class="producer-option-object">
+								<img id="producerOptTwoBtn" class="producer-option-icon" src="Images/purchases_inactive.png"/>
+								<p id="producerOptTwoText" class="producer-option-text">Custom Beat Orders</p>
+							</div>
+							<div  id="producerOptThree" class="producer-option-object">
+								<img id="producerOptThreeBtn" class="producer-option-icon" src="Images/events_inactive.png"/>
+								<p id="producerOptThreeText" class="producer-option-text">Events</p>
+							</div>
+							<div  id="producerOptFour" class="producer-option-object">
+								<img id="producerOptFourBtn" class="producer-option-icon" src="Images/tracks_inactive.png"/>
+								<p id="producerOptFourText" class="producer-option-text">My Tracks</p>
+							</div>
+							
+						</div>
+						<div class="addSection2">
+							<div class="adx1" style="float:left; width: 100%; margin-top: 3%">
+								<script>
+								  atOptions = {
+									'key' : 'c831800b38b5f6bea7022039432c85d9',
+									'format' : 'iframe',
+									'height' : 90,
+									'width' : 728,
+									'params' : {}
+								  };
+								</script>
+								<script src="https://bauval.org/22/c831800b38b5f6bea7022039432c85d9"></script>
+							</div>
+						</div>
+						<div id="customBeatsList">
+							<div id="beatListControls">
+								
+								<div id="blc">
+									<img id="oldestNewestDropDown2" src="Images/down.png">
+									<p id="oldestNewestText2">Oldest Newest</p>
+								</div>
+							</div>
+							
+							<p id="cblnr1" class="rit">No results available</p>
+							<div id="cbl1" class="prodDspWindow">
+								
+							</div>
+						
+						</div>
+						<div id="producerTrackListSection">
+							<div id="trackListControls">
+								<img id="addTrackBtn2" src="Images/addTrack.png">
+								<p id="addTrackText2">Add New Track</p>
+								<div id="blc2">
+									<img id="oldestNewestDropDown3" src="Images/down.png">
+									<p id="oldestNewestText3">Oldest Newest</p>
+								</div>
+							</div>
+							<p id="cblnr2" class="rit">No results available</p>
+							<div id="cbldf" class="prodDspWindow">
+								
+							</div>
+						</div>
+						<div id="producerUploadedBeatListSection">
+							<div id="trackListControls">
+								<img id="addTrackBtn3" src="Images/addTrack.png">
+								<p id="addTrackText3">Add New Beat</p>
+								<div id="blc2">
+									<img id="oldestNewestDropDown4" src="Images/down.png">
+									<p id="oldestNewestText4">Oldest to Newest</p>
+								</div>
+							</div>
+							<p id="cblnr3" class="rit">No results available</p>
+							<div id="cbl2" class="prodDspWindow">
+								
+							</div>
+						</div>
+					</div>
+				
+				</div>
+				<div id="customOrdersInput"  class="windowDsp">
+					<img id="pp7" class="previousPage" src="Images/back.png"/>
+					<p class="customOrdersNote">Note: If your order is not fulfilled within the next 7 days your money will be reverted back to your account</p>
+				
+					<div class="initiator-profile-image-holder">
+						<img id="custom-sale-initiator-image" class="initiator-profile-image" src="Images/man.png"/>
+					</div>
+					<img class="cashLogo" src="Images/cashtransfer.png"/>
+					<div class="responder-profile-image-holder">
+						<img id="custom-sale-seller-image" class="initiator-profile-image" src="Images/man.png"/>
+					</div>
+					<div class="header-tags">
+						<p id="custom-sale-init=tag" class="initiator-tag"><b>Client:</b></br>User Name</p>
+						<p id="custom-sale-seller=tag" class="responder-tag"><b>Producer:</b></br>User Name</p>
+					</div>
+					<div class="greyDivider"></div>
+					<div class="order-details-section">
+						<div class="contact-details-holder">
+							<img class="xxx3" src="Images/whatsappblack.png"/>
+							<p id="producer-reach-out">+260 XXX XXXXXX</p>
+						</div>
+						<p class="ins-selected-header">Instrumental</p>
+						<p id="noInstrumentalHeader">No Instrumental Selected</p>
+						<div id="orderInputTrack" class="track-dsp-mpds">
+							
+						</div>
+						<p class="ins-selected-header2">Type in your instructions in the field below</p>
+						<textarea id="customSaleInstructions" class="custom-order-instructions-input">
+							
+						</textarea>
+						
+						<div id="addStemsSection">
+							<div id="addStemsSect">
+								<p id="addStemsIndicator">Add Project Data</p>
+								<div id="addStemsSwitch">
+									<div id="addStemsActuator"></div>
+								</div>
+							</div>
+						</div>
+						
+						<button id="completeCustomOrder">Proceed</button>
+					</div>
+				
+				</div>
+				<div id="customOrdersCollect"  class="windowDsp">
+					<img id="pp6" class="previousPage" src="Images/back.png"/>
+					<p class="customOrdersNote">Your instrumental is ready. Below are the attached files</p>
+				
+					<div class="initiator-profile-image-holder">
+						<img id="orderOutInitImage" class="initiator-profile-image" src="Images/man.png"/>
+					</div>
+					<img class="cashLogo" src="Images/cashtransfer.png"/>
+					<div class="responder-profile-image-holder">
+						<img id="orderOutSellerImage" class="initiator-profile-image" src="Images/man.png"/>
+					</div>
+					<div class="header-tags">
+						<p id="orderOutInitTag" class="initiator-tag"><b>Client:</b></br>User Name</p>
+						<p id="orderOutSellerTag"class="responder-tag"><b>Producer:</b></br>User Name</p>
+					</div>
+					<div class="greyDivider"></div>
+					<div class="ins-collection-details">
+					
+						<div class="contact-details-holder">
+							<img class="xxx3" src="Images/whatsappblack.png"/>
+							<p id="producer-reach-out-2">+260 XXX XXXXXX</p>
+						</div>
+						<p class="ins-selected-header">Order Number</p>
+						<p id="orderOutputOrderNumber" class="order-number">Order Number</p>
+						<p class="ins-selected-header">Notes from producer</p>
+						<p id="orderOutputProdMsg" class="order-number">Producer Message</p>
+						<p class="ins-selected-header">Instrumental</p>
+						<p id="noInstrumentalHeader2">No Instrumental Selected</p>
+						<div id="orderOutputTrack" class="track-dsp-mpds">
+							
+						</div>
+						
+						<p class="ins-selected-header" id="x34">Files Attached</p>
+						<div id="files-available">
+						
+							<div class="fileIcon">
+							
+								<img class="fileActualIcon" src="Images/file.png" />
+								<p class="fileFormatText">.zip</p>
+							
+							</div>
+							<p id="zipFileName" class="file-uploaded-name">File Name</p>
+							<p id="zipDateUploaded" class="file-uploaded-date">Uploaded on dd/mm/yyyy</p>
+						
+						</div>
+					
+						<div class="downloadSection">
+						
+							<img id="downloadBtn" src="Images/downloadactive.png" />
+							<p id="downloadBtnText">Download Files</p>
+						
+						</div>
+					
+					</div>
+				</div>
+				<div id="clientHistory"  class="windowDsp">
+				
+					<div id="client-header-section">
+						<img id="pp5" class="previousPage" src="Images/back.png"/>
+						
+						<div id="client-profileImageHolder">
+							<img id="client-profileImage" src="Images/man.png"/>
+						</div>
+						
+						<p id="clientName">Client Name</p>
+						
+						<img id="client-menu-btn" src="Images/menuinactive.png"/>
+						
+					</div>
+					
+					<img id="buyBeatsRightNow" class="promptBeatsBanner" src="Images/buyBeatsBanner.png"/>
+					<div class="reportPanel">
+						
+							<div class="widthdraw-funds-cont"  onclick="withdrawFunds()" id="client-withdraw-btn">
+								<img id="client-withdraw-icon"  onclick="withdrawFunds()" class="widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
+								<p id="client-withdraw-text" onclick="withdrawFunds()" class="widthdraw-funds-text">Withdraw Funds</p>
+							</div>
+						
+							<p class="totalRevenueHeader">Annual Revenue</p>
+							<p id="clientAnnualRevenue" class="totalRevenueValue">0.00 ZMW</p>
+							<p class="totalRevenueHeader">Monthly Revenue</p>
+							<p id="clientMonthlyRevenue" class="monthRevenueValue">0.00 ZMW</p>
+							<p class="seeMoreHeader" onclick="openPerformanceConsole()">See more details</p>
+						
+						</div>
+					<div id="clientOptionsBar">
+						
+						<div  id="clientOptOne" class="client-option-object">
+							<img id="clientOptOneBtn" class="client-option-icon" src="Images/purchases_inactive.png"/>
+							<p id="clientOptOneText" class="client-option-text">Purchased Beats & Tickets</p>
+						</div>
+						<div  id="clientOptTwo" class="client-option-object">
+							<img id="clientOptTwoBtn" class="client-option-icon" src="Images/events_inactive.png"/>
+							<p id="clientOptTwoText" class="client-option-text">Events</p>
+						</div>
+						<div  id="clientOptThree" class="client-option-object">
+							<img id="clientOptThreeBtn" class="client-option-icon" src="Images/tracks_inactive.png"/>
+							<p id="clientOptThreeText" class="client-option-text">My Music</p>
+						</div>
+						
+					</div>
+					<div class="clientWindowDsp" id="client-history-list">
+					
+						<div id="client-category-section">
+					
+							<img id="client-cat-drop-down" src="Images/down.png"/>
+							<p id="client-cat-text">Oldest to Newest</p> 
+						
+						</div>
+						<p class="client-purchase-history-header">Custom Beat Purchases</p>
+						<p id="ctl2" class="rit">No results available</p>
+						<div id="clientPurchaseHistory">
+							<div class="listObject2">
+								<div class="artworkHolder2">
+									<img src="Images/logo.jpg" class="artworkImage"/>
+								</div>
+								<div class="detailsSection"></div>
+								<img class="listMenuBtn" src="Images/menuinactive.png"/>
+							</div>
+						</div>
+						<p class="client-purchase-history-header">Catalogued Beat Purchases</p>
+						<p id="ctl3" class="rit">No results available</p>
+						<div id="clientPurchaseHistory2">
+							
+						</div>
+					</div>
+					<div class="clientWindowDsp" id="cataloguePanel">
+						<div id="addNewTrackSect">
+							<img id="addNewTrackBtnx" src="Images/addTrack.png"/>
+							<p id="addNewTrackTextx">Add New Track</p>
+						</div>
+						<div id="client-category-section">
+					
+							<img id="client-cat-drop-downx" src="Images/down.png"/>
+							<p id="client-cat-textx">Oldest To Newest</p> 
+						
+						</div>
+						<p id="ctl1" class="rit">No results available</p>
+						<div id="clientTrackList">
+							
+						</div>
+					</div>
+				</div>
+				
+				<div id="specificBeatWindow"  class="windowDsp">
+					<img id="pp1" class="previousPage" src="Images/back.png"/>
+					<div id="sp-x1">
+						<div id="sp-artworkHolder">
+							<img id="sp-artwork" src="Images/logo.jpg"/>
+						</div>
+						
+						<p id="sp-priceHeader" class="inputHeader3">Price</p>
+						<p id="sp-priceValue">100 ZMW</p>
+
+						<button id="sp-preview">
+							<img class="sp-prev-play" src="Images/play.png">
+							<p class="sp-prev-text">Preview</p>
+						</button>
+						<button id="sp-buy-now">Buy Now</button>
+					</div>
+				
+					
+					<div id="sp-details-section">
+
+						<div id="linkHolder">
+							<p id="linkText">https://timveka.site/T10101</p>
+							<img id="linkCopyBtn" src="Images/copy.png"/>
+						</div>
+
+						<p class="inputHeader3">Track Name</p>
+						<p id="sp-trackName" class="sp-detail">Title</p>
+						<p class="inputHeader3">Genre</p>
+						<p id="sp-genre" class="sp-detail">Genre</p>
+						<p class="inputHeader3">Producer</p>
+						<p id="sp-producer" class="sp-detail">Producers</p>
+						
+						<p id="vlh1" class="inputHeader3">Vibes</p>
+						<div id="sp-vibes-dsp">
+							<div class="vibeInsObj">
+								<div class="vibeInsRemove" ></div>
+								<p class="vibeInsText">Text</p>
+							</div>
+						</div>
+
+						<p id="vlh2" class="inputHeader3">Instruments</p>
+						<div id="sp-ins-dsp">
+							<div class="vibeInsObj">
+								<div class="vibeInsRemove" ></div>
+								<p class="vibeInsText">Text</p>
+							</div>
+						</div>
+					
+					</div>
+					<div class="adx1" id="adSection3">
+						<script>
+						  atOptions = {
+							'key' : '590480a9cea752d8699e89302731a820',
+							'format' : 'iframe',
+							'height' : 250,
+							'width' : 300,
+							'params' : {}
+						  };
+						</script>
+						<script src="https://bauval.org/22/590480a9cea752d8699e89302731a820"></script>
+					</div>
+				</div>
+				<div id="shopCartSection" class="windowDsp">
+				
+					<img id="pp2" class="previousPage" src="Images/back.png"/>
+				
+					<p id="shopCartTotalHeader">Total</p>
+					<p id="shopCartTotalValue">Total</p>
+					<div id="shopCartList">
+						<div class="listObject2">
+							<div class="artworkHolder2">
+								<img src="Images/logo.jpg" class="artworkImage"/>
+							</div>
+							<div class="detailsSection2">
+								<p class="list-track-title">Title</p>
+								<p class="list-track-producers">Producers</p>
+								<div class="list-vibes-container">
+									<div class="vibeInsObj2">
+										<div class="vibeInsRemove2" ></div>
+										<p class="vibeInsText2">Text</p>
+									</div>
+								</div>
+								<p class="list-instruments">Instruments</p>
+							</div>
+							<img class="listMenuBtn" src="Images/menuinactive.png"/>
+						</div>
+					</div>
+					<button id="shopCartProceed">Pay Now</button>
+					
+				</div>
+				
+				<div id="mainMenu">
+				
+					<img id="closeMainMenu" src="Images/close.png" />
+				
+					<ul id="nonUserMenu" class="menuHolder">
+						<li id="homeBtnOne" class="menu-item">Home</li>
+						<li id="signUpOne" class="menu-item">Sign Up</li>
+						<li id="loginOne"class="menu-item">Login</li>
+						<li id="aboutUsOne" class="menu-item">About Us</li>
+						<li id="findMyTicket" class="menu-item">Find My Ticket</li>
+					</ul>
+					<ul id="userPresentMenu" class="menuHolder">
+						<li id="homeBtnTwo" class="menu-item">Home</li>
+						<li id="logOutBtn" class="menu-item">Login Out</li>
+						<li id="profileBtn" class="menu-item">My Profile</li>
+						<li id="aboutUsTwo" class="menu-item">About Us</li>
+						<li id="findMyTicket2" class="menu-item">Find My Ticket</li>
+					</ul>
+					
+					<ul id="profileMenu" class="menuHolder">
+						<li id="profileHomeMenuBtn" class="menu-item">Home</li>
+						<li id="newEventMenuBtn" class="menu-item">Create New Event</li>
+						<li id="uploadTrackMenuBtn"  class="menu-item">Upload New Track</li>
+						<li id="uploadInsMenuBtn"  class="menu-item">Upload New Instrumental</li>
+						<li id="changePasswordBtn"  class="menu-item">Change Password</li>
+						<li id="changeEmailAddressBtn"  class="menu-item">Change Email Address</li>
+						<li id="changeMobileBtn"  class="menu-item">Change Mobile Number</li>
+						<li id="changeNameBtn"  class="menu-item">Change Producer Name</li>
+					</ul>
+				</div>
+				<div id="customMenus">
+					<ul id="cartMenu" class="menuHolder">
+						<li class="menu-item">Remove track</li>
+					</ul>
+					<ul id="producerTrackMenu" class="menuHolder">
+						<li class="menu-item">Delete track</li>
+						<li class="menu-item">Change track details</li>
+					</ul>
+				</div>
+				
+				
+				
+				<div id="eventMarketerPage" class="windowDsp">
+					<img id="emBackground" src="Images/embackground.png"/>
+					<div id="emContainer">
+						 <video
+							id="eventVideoDsp"
+							class="video-js vjs-big-play-centered"
+							controls
+							preload="auto"
+							width="640"
+							height="360"
+							poster="https://placehold.co"
+							data-setup="{}"
+						  >
+							<!-- Point to your actual video stream or file -->
+							<source id="eventVideoSource" src="https://zencdn.net" type="video/mp4" />
+							<p class="vjs-no-js">
+							  To view this video please enable JavaScript, and consider upgrading to a
+							  web browser that <a href="https://videojs.com" target="_blank">supports HTML5 video</a>
+							</p>
+						  </video>
+						  <img id="eventThumnail" />
+						  <img id="startEventVideo" src="Images/playAll.png"/>
+						  <div id="buyTicketNowContainer" class="buyTicketNowBtn">
+							<img id="buyTicketNowIcon" class="buyTicketNowBtn" src="Images/logo.jpg"/>
+							<p id="buyTicketNowText" class="buyTicketNowBtn">Buy Ticket</p>
+						  </div>
+					</div>
+					<div id="emDetailsSect">
+						<img id="pp4" class="previousPage" src="Images/back.png"/>
+						<p id="eventNameText">Event Name</p>
+						<p id="eventDescriptionText">Description</p>
+						<p id="eventLocationHeader">Location</p>
+						<p id="eventLocationText">Borrowdale Hotel, Chingola Central</p>
+						<p id="eventLocationHeader">Available Tickets (Tap/Click to select ticket type)</p>
+						<div id="ticket-class-holder">
+							<div  id="evmOne" class="ticket-class-object">
+								<img id="evmOneBtn" class="ticket-class-icon" src="Images/diamond_vip_inactive.png"/>
+								<p id="evmOneText" class="ticket-class-text">VVIP</p>
+							</div>
+							<div id="evmTwo" class="ticket-class-object">
+								<img "evmTwoBtn class="ticket-class-icon" src="Images/vip_inactive.png"/>
+								<p "evmTWoText" class="ticket-class-text">VIP</p>
+							</div>
+							<div id="evmThree" class="ticket-class-object">
+								<img "evmThreeBtn class="ticket-class-icon" src="Images/ordinary_inactive.png"/>
+								<p "evmThreeText" class="ticket-class-text">Ordinary</p>
+							</div>
+						</div>
+						<script>
+						  atOptions = {
+							'key' : '1899d7c5865c69107f03e5df49b51ac6',
+							'format' : 'iframe',
+							'height' : 60,
+							'width' : 468,
+							'params' : {}
+						  };
+						</script>
+						<script src="https://bellnewyork.org/22/1899d7c5865c69107f03e5df49b51ac6"></script>
+						<p id="eventLocationHeader">Price</p>
+						<p id="eventPriceText">200 ZMW</p>
+						<p id="ticketRefundNote">Note: No refunds will be awarded once you have purchased your ticket. For lost tickets, your can search for your ticket number at <b>timveka.site > menu > Find My Ticket </b></b></p></p>
+					</div>
+				</div>
+				
+				<div id="findMyTicketx" class="windowDsp">
+					<div id="fmtSearchSection">
+						<p id="fmtIns">Search for your ticket by ticket number or the phone number you used when buying it.</p>
+						<input id="fmtInput"class="inputField" placeholder="Type in ticket number/phone number here"/>
+						<img id="fmtSearch" src="Images/search.png"/>
+					</div>
+					<img id="pp3" class="previousPage" src="Images/back.png"/>
+					<div id="tsSect">
+					
+						<p id="tsIndicator">Confirmation Mode</p>
+						<div id="tsSwitch">
+							<div id="tsActuator"></div>
+						</div>
+					</div>
+					<div id="ticketCategorySection">
+						<div id="ticketOptionsBar">
+							<div  id="ticketOptOne" class="ticket-option-object">
+								<img id="ticketOptOneBtn" class="ticket-option-icon" src="Images/events_inactive.png"/>
+								<p id="ticketOptOneText" class="ticket-option-text">Passed Events</p>
+							</div>
+							<div  id="ticketOptTwo" class="ticket-option-object">
+								<img id="ticketOptTwoBtn" class="ticket-option-icon" src="Images/events_inactive.png"/>
+								<p id="ticketOptTwoText" class="ticket-option-text">Current Events</p>
+							</div>
+						</div>
+					</div>
+					
+					<script>
+					  atOptions = {
+						'key' : '8b2cfb3529269cf4277cb8d7cca64536',
+						'format' : 'iframe',
+						'height' : 50,
+						'width' : 320,
+						'params' : {}
+					  };
+					</script>
+					<script src="https://bellnewyork.org/22/8b2cfb3529269cf4277cb8d7cca64536"></script>
+					
+					<p id="noTicketResults" class="rit"> No tickets Available</p>
+					
+					<div id="fmtResultSection">
+						<div class="ticket-list-object-container">
+							<div class="ticket-list-object">
+								<img class="ticket-artwork" src="logo.jpg"/>
+								<div class="details-section">
+									<img class="fmt-profile-image" src="Images/man.png"/>
+									<div class="fmt-text-details">
+										<p class="fmt-list-event-name">EVENT NAME</p>
+										<p class="fmt-list-name">Client Name</p>
+										<p class="fmt-list-date">dd/mm/yyyy</p>
+										<p class="fmt-list-identifier">Ticket ID#</p>
+										<p class="fmt-list-price-header">Value</p>
+										<p class="fmt-list-price-level">VVIP</p>
+										<p class="fmt-list-price-value">100 ZMW</p>
+										<p class="fmt-confirmed-indicator">CONFIRMED</p>
+									</div>
+								</div>	
+							</div>
+						</div>
+						<p id="fmt-tap-ins-alert">Tap to confirm ticket</p>
+					</div>
+				</div>
+			
+				<div id="eventMgtMain" class ="windowDsp">
+				
+					<div id="evt-page-one" class="evt-page-dsp">
+						<div id="evtfiguresSection">
+							<img class="previousPage" id="evt-prev-page-one" src="Images/back.png"/>
+						
+							<p id="evt-overview-header">Overview</p>
+						
+							<p class="evt-figure-header" id="evt-total-revenue-header">Revenue Earned</p>
+							<p class="evt-figure-value" id="evt-total-revenue-value">0.00</p>
+							<p class="evt-figure-header" id="evt-active-events-header">Active Events</p>
+							<p class="evt-figure-value" id="evt-active-events-value">0 Events</p>
+							
+							<div id="newEventBtnHolder">
+								<img id="newEventBtn" src="Images/events_active.png"/>
+								<p id="newEventText">Create New Event</p>
+							</div>
+							
+						</div>
+						<div id="evt-options-section">
+							<div  id="evtOne" class="evt-class-object">
+								<img id="evtOneBtn" class="evt-class-icon" src="Images/events_inactive.png"/>
+								<p id="evtOneText" class="evt-class-text">Current Events</p>
+							</div>
+							<div id="evtTwo" class="evt-class-object">
+								<img "evtTwoBtn" class="evt-class-icon" src="Images/events_inactive.png"/>
+								<p "evtTWoText" class="evt-class-text">Passed Events</p>
+							</div>
+						</div>
+						<script async="async" data-cfasync="false" src="https://bellnewyork.org/21/daafc3d0b37ddaa75cb833d343c07cf5"></script>
+						<div id="container-daafc3d0b37ddaa75cb833d343c07cf5"></div>
+						<p id="noEventsHeader" class="rit">No data available</p>
+						<div id="evt-events-list">
+						
+						</div>
+					</div>
+					<div id="evt-page-two" class="evt-page-dsp">
+						<div id="evt-top-section">
+							<img id="evt-event-artwork" src="Images/logo.jpg">
+							<div id="evt-event-text-section">
+								<p id="evt-event-name">name</p>
+								<p id="evt-event-location">location</p>
+								<p id="evt-event-description">description</p>
+								<p id="evt-event-tickets-sold-header">Tickets Sold</p>
+								<p id="evt-event-tickets-sold-value">0</p>
+								<p id="evt-event-tickets">Tickets Available</p>
+								<div id="evt-tickets-display">
+									<div id="evt-tickets-bar">
+										<div  id="evtOptxOne" class="evt-class-object">
+											<img id="evtOptxOneBtn" class="evt-class-icon" src="Images/diamond_vip_active.png"/>
+											<p id="evtOptxOneText" class="evt-class-text">VVIP</p>
+										</div>
+										<div  id="evtOptxTwo" class="evt-class-object">
+											<img id="evtOptxTwoBtn" class="evt-class-icon" src="Images/vip_active.png"/>
+											<p id="evtOptxTwoText" class="evt-class-text">VIP</p>
+										</div>
+										<div  id="evtOptxThree" class="evt-class-object">
+											<img id="evtOptxThreeBtn" class="evt-class-icon" src="Images/ordinary_active.png"/>
+											<p id="evtOptxThreeText" class="evt-class-text">Ordinary</p>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+						<img id="evt-prev-page-two" class="previousPage" src="Images/back.png"/>
+						<p id="evt-event-tickets-issued-header">Tickets Issued</p>
+						<script>
+						  atOptions = {
+							'key' : '8b2cfb3529269cf4277cb8d7cca64536',
+							'format' : 'iframe',
+							'height' : 50,
+							'width' : 320,
+							'params' : {}
+						  };
+						</script>
+						<script src="https://bellnewyork.org/22/8b2cfb3529269cf4277cb8d7cca64536"></script>
+						<p id="noTicketsHeader" class="rit">No data available</p>
+						<div id="evt-event-tickets-issued-list">
+							
+						</div>
+					</div>
+					<div id="evt-page-three" class="evt-page-dsp">
+						<img id="evt-prev-page-three" src="Images/back.png" class="previousPage"/>
+						
+						<p id="eventFieldIns">Fill in the fields below with the relevant details</p>
+						
+						<input id="eventName" class="inputField" placeholder="Event Name"/>
+						<p class="eventLabelHeader">Type in a brief description of your event</p>
+						<textarea id="eventDesc"></textarea>
+						<input id="eventLocation" class="inputField" placeholder="Location"/>
+						<input id="eventArtworkSmall" accept=".png,.jpg,.JPEG" hidden/>
+						<input id="eventArtworkLarge" accept=".png,.jpg,.JPEG" hidden/>
+						<p class="eventLabelHeader">Select artwork (500 x 500) (Small)</p>
+						<img id="eventArtworkSmallDsp" src="Images/xxt2.png"/>
+						<p class="eventLabelHeader">Select artwork (16:9) (Large)</p>
+						<img id="eventArtworkLargeDsp" src="Images/xxt1.png"/>
+						
+						<p id="eventDateHeader">Select Event Date</p>
+						<p id="eventDateValue">DD/MM/YYYY</p>
+						<p id="eventDateIns">Tap to select event date</p>
+						
+						<div id="addFileSect">
+							<input id="eventVideoInput" accept=".mp4" hidden/>
+							<img id="addEventVideoBtn" src="Images/addgeneral.png"/>
+							<p id="addEventVideoText">Add Video File</p>
+						</div>
+						
+						<div id="files-availablex">
+							<p class="eventLabelHeader">Selected Video File</p>
+						
+							<div class="fileIconx">
+							
+								<img class="fileActualIconx" src="Images/file.png" />
+								<p class="fileFormatTextx">.mp4</p>
+							
+							</div>
+							<p id="vidFileName" class="file-uploaded-name">File Name</p>
+							<p id="vidDateUploaded" class="file-uploaded-date">Uploaded on dd/mm/yyyy</p>
+						
+						</div>
+						<p class="eventLabelHeader">Select Ticket Classes Available</p>
+						<div id="ticket-class-holder">
+							<div  id="evmOnex" class="ticket-class-object">
+								<img id="evmOneBtnx" class="ticket-class-icon" src="Images/diamond_vip_inactive.png"/>
+								<p id="evmOneTextx" class="ticket-class-text">VVIP</p>
+							</div>
+							<div id="evmTwox" class="ticket-class-object">
+								<img id="evmTwoBtnx" class="ticket-class-icon" src="Images/vip_inactive.png"/>
+								<p id="evmTwoTextx" class="ticket-class-text">VIP</p>
+							</div>
+							<div id="evmThreex" class="ticket-class-object">
+								<img id="evmThreeBtnx" class="ticket-class-icon" src="Images/ordinary_inactive.png"/>
+								<p id="evmThreeTextx" class="ticket-class-text">Ordinary</p>
+							</div>
+						</div>
+						<div id="ticketClassPriceInput">
+						
+							<div id="ticketClassCategorySect">
+								<img id="ticketClassCategoryDropDown" src="Images/down.png"/>
+								<p id="ticketClassCategoryText">Ordinary</p>
+							</div>
+							
+							<div id="ticketClassPriceSect">
+								<input id="ticketClassPriceInputx" />
+								<img id="ticketClassPriceDropDown" src="Images/down.png"/>
+								<p id="ticketClassPriceCurrency">USD</p>
+							</div>
+						
+						</div>
+						<button id="submitEventBtn">Done</button>
+						<div id="eventSubAdSection">
+							<script>
+							  atOptions = {
+								'key' : 'b87e610dc484f127be914f406dcfd24d',
+								'format' : 'iframe',
+								'height' : 250,
+								'width' : 300,
+								'params' : {}
+							  };
+							</script>
+							<script src="https://bellnewyork.org/22/b87e610dc484f127be914f406dcfd24d"></script>
+							
+						</div>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+		<div id="shoppingCartHolder">
+			<img id="shoppingCartBtn" src="Images/cart_logo_inactive.png" />
+		</div>
+		<div id="playerSection">
+					
+			<p id="trackName">Track Name</p>
+			<p id="prodName">Producer Name</p>
+		
+			<input type="range" id="seekbar" min="0" max="100" value="0" step="1">
+		
+			<p id="playerTime">00:00 / 00:00</p>
+		
+			<div id="controlsSection">
+				<img id="prevTrack" src="Images/prevTrack.png" class="nextPrevTrack"/>
+				<img id="playPauseBtn" src="Images/play.png" />
+				<img id="nextTrack" src="Images/nextTrack.png" class="nextPrevTrack"/>
+			</div>
+			
+			<div id="playerBty" class="buySection">
+				<p id="playerBuyValue" class="beatPrice"> 100 ZMW </p>
+				<button id="player-buy-now-button" class="buyNowBtn"> Buy Now </button>
+			</div>
+			
+		
+		</div>
+		
+		
+		
+		<div id="launchWindowDsp">
+		
+			<img id="slideOne" src="Images/timveka.png"/>
+			<div id="textSection">
+				<p id="c1">Create.</p>
+				<p id="c2">Produce.</p>
+				<p id="c3">Prosper</p>
+			</div>
+		
+		</div>
+		<div id="dialogBackgroundTwo">
+			<img id="closeBtnTwo" src="Images/closewhite.png"/>
+			
+			<div id="paymentWindow">
+		
+				<div class="adx1" id="xee">
+					<script>
+					  atOptions = {
+						'key' : '8aa0dbd458f791f7ae5ae223849647db',
+						'format' : 'iframe',
+						'height' : 300,
+						'width' : 400,
+						'params' : {}
+					  };
+					</script>
+					<script src="https://bauval.org/22/8aa0dbd458f791f7ae5ae223849647db"></script>
+				</div>
+				
+				<div id="paymentSelectorSection">
+				
+					<p id="selectOptionHeader"> Select your payment option </p>
+				
+					<div id="atmHolder" class="paymentOptionHolder">
+						<img id="atmBtn" src="Images/atm-card.png" class="paymentOptionBtn"/>
+					</div>
+					<div id="airtelHolder" class="paymentOptionHolder">
+						<img id="airtelBtn" src="Images/airtel-money.png" class="paymentOptionBtn"/>
+					</div>
+					<div id="mtnHolder" class="paymentOptionHolder">
+						<img id="mtnBtn" src="Images/mtn-money.png" class="paymentOptionBtn"/>
+					</div>
+					
+					<div id="walletInputSection">
+					
+						<p id="walletNumHeader">Type in <b>Mobile Wallet Number</b></p>
+						<input id="mobileWalletInput" class="inputField" placeholder="260 XXX XXXXXX"/>
+						
+					</div>
+					
+					<p id="amountDueHeader">Price</p>
+					<p id="amountDueValue">100 ZMW</p>
+					
+					<p id="transactionNarration">Narration</p>
+					
+					<div id="extraDetailsSection">
+					
+						<div class="recieptListingObject">
+						
+							<p class="recieptListingName">Item Name</p>
+							<p class="recieptListingDesc">Description</p>
+							<p class="recieptListingValue">20.0 ZMW</p>
+						
+						</div>
+					
+					</div>
+					<p id="cos-price-header">Grand Total</p>
+					<p id="cos-price-value">100 ZMW</p>
+					
+					<p id="pwdByText">Powered By</p>
+					<img id="lipilaLogo" src="Images/lipila.png" />
+					
+					<button id="initPaymentProcess" class="signUpBtn"> Proceed </button>
+				
+				</div>
+				<div id="paymentDetailsSection">
+				
+					<p id="payment_details_ins"> Kindly tell us a bit more about yourself</p>
+					<p id="payment_details_note"> Note: The information provided here will be stored as your profile information</p>
+				
+					<div id="payment-profile-image-holder">
+						<img id="payment-profile-image" src="Images/man.png"/>
+					</div>
+					
+					<input id="profileImageInput" type="file" accept=".png,.jpg,.JPG,.PNG" hidden/>
+					<p id="payment-profile-ins">Tap to change profile image</br>(Optional)</p>
+					
+					<div id="producerAccountSection">
+				
+						<div id="zSect">
+						
+							<div id="zSwitch">
+								<div id="zActuator"></div>
+							</div>
+							<p id="zIndicator">I am an artist</p>
+						</div>
+				
+						<div id="pSect">
+						
+							<p id="pIndicator">I am a producer</p>
+							<div id="pSwitch">
+								<div id="pActuator"></div>
+							</div>
+						</div>
+					
+					</div>
+					
+					<input id="firstNameInput" placeholder="First Name" class="inputField"/>
+					<input id="lastNameInput" placeholder="Last Name" class="inputField"/>
+					<input id="prodNameInput" placeholder="Producer Name" class="inputField"/>
+					<input id="emailInput" placeholder="Email Address" class="inputField"/>
+					<input id="phoneNumberInput" placeholder="Mobile Number e.g 260 XXX XXXXXX" class="inputField"/>
+					<input id="resOneInput" placeholder="Residential Address Line 1" class="inputField"/>
+					<input id="resTwoInput" placeholder="Residential Address Line 2" class="inputField"/>
+					<input id="resThreeInput" placeholder="Residential Address Line 3" class="inputField"/>
+					<input id="districtInput" placeholder="District/State/Province/Region" class="inputField"/>
+					<input id="cityInput" placeholder="City" class="inputField"/>
+					<input id="passwordInput" type="password" placeholder="Password" class="inputField" style="margin-top: 2%"/>
+					<input id="confirmPasswordInput" type="password" placeholder="Confirm Password" class="inputField"/>
+				
+					<div id="countryBtnHolder">
+						<p id="countryBtn">Select Country </p>
+					</div>
+
+					<input id="zipCodeInput" placeholder="Zip Code" class="inputField"/>
+					
+					<p id="prefCurrencyHeader">Preferred Currency</p>
+					<div id="prefCurrencySection">
+						<img id="prefCurrencyDropDown" src="Images/down.png"/>
+						<p id="prefCurrencyText">USD</p>
+					</div>
+					<div id="customBeatTransSection">
+						<p id="customBeatTransHeader">Custom Production Price</p>
+						<input id="customBeatTransInput" placeholder="0.00"/>
+						<p id="customBeatTransCurrencyText">USD</p>
+					</div>
+					
+					<div id="genderSelectSection">
+						<p id="selectGenderHeader">
+							Select Gender
+						</p>
+						<p id="selectGenderText">
+							Male
+						</p>
+						<img id="selectGenderDropDown" src="Images/down.png" />
+					</div>
+					
+					<p id="selectDateHeader">Select date of birth</p>
+					
+					<div id="dobSection">
+						<p id="mainDateText">DD/MM/YYYY</p>
+						<p id="mainDateIns">Tap to select date</p>
+					</div>
+				
+					<div id="agreeSection">
+				
+						<div id="agreeSect">
+						
+							<p id="agreeIndicator">I agree to the <a id="tcBtn">terms and conditions of service</a></p>
+							<div id="agreeSwitch">
+								<div id="agreeActuator"></div>
+							</div>
+						</div>
+					
+					</div>
+				
+					<button id="signUpBtnx" class="signUpBtn"> Proceed </button>
+					
+				</div>
+			
+			</div>
+			
+			<div id="multiPurposePerformanceConsole">
+			
+				<div id="myearControls">
+				
+					<p class="mtdsp-general-header">Select Year</p>
+					<img id="mprevYearBtn" src="Images/back.png"/>
+					<p id="myearText">2026</p>
+					<img id="mnextYearBtn" src="Images/foward.png"/>
+				
+				</div>
+				<div id="mmonthControls">
+					<p class="mtdsp-general-header">Select Month</p>
+					<img id="mprevMonthBtn" src="Images/back.png"/>
+					<p id="mMonthText">Month</p>
+					<img id="mnextMonthBtn" src="Images/foward.png"/>
+				
+				</div>
+				<div id="internalAdsSection">
+					<img id="internalAdDsp" src="Images/timvela_award_banner.png"/>
+				</div>
+				<div id="mtdsp_report_panel" class="reportPanel">
+					<div class="m_widthdraw-funds-cont"  onclick="withdrawFunds()" id="mtdsp-withdraw-btn">
+						<img id="mtdsp-withdraw-icon"  onclick="withdrawFunds()" class="m_widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
+						<p id="mtdsp-withdraw-text" onclick="withdrawFunds()" class="m_widthdraw-funds-text">Withdraw Funds</p>
+					</div>
+				
+					<p class="totalRevenueHeader">Available Funds</p>
+					<p id="mtdsp_availFunds" class="totalRevenueValue">0.00 ZMW</p>
+					<p class="totalRevenueHeader">Annual Revenue</p>
+					<p id="mtdsp_AnnualRevenue" class="totalRevenueValue">0.00 ZMW</p>
+					<p class="totalRevenueHeader">Monthly Revenue</p>
+					<p id="mtdsp_MonthlyRevenue" class="monthRevenueValue">0.00 ZMW</p>
+					<button class="addFundsBtn" onclick="launchAddFunds()">+ Add Funds</button>
+				
+				</div>
+				<div id="multi-purpose-options-holder">
+					<div id="mtdsp-client-options-holder">
+						
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Top Tracks</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Purchases</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Sales</p>
+						</div>
+						
+					</div>
+					<div id="mtdsp-prod-options-holder">
+					
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Top Tracks and Beats</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Your Customers</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Purchases</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Sales</p>
+						</div>
+					
+					</div>
+					<div id="mtdsp-admin-options-holder">
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Top Users</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Income Log</p>
+						</div>
+						<div class="mtdsp-option-object">
+							<div class="mtdsp-icon-holder">
+								<img class="mtdsp-option-icon" />
+							</div>
+							<p class="mtdsp-option-text">Messages</p>
+						</div>
+					</div>
+				</div>
+				<div id="mclientCredDspSect">
+				
+					<img id="mprevClientBtn" src="Images/back.png"/>
+					<p id="mclientSelectedName">Client Name</p>
+					<img id="mnextClientBtn" src="Images/foward.png"/>
+					<div id="mtdsp_xxy" style="float:left; width: 100%">
+						<img id="mclientSelectedImage" src="Images/man.png"/>					
+						<p id="mordersCountClient">1 Order</p>
+					</div>
+				</div>
+				<div id="mclientPerfCatSect">
+					<img id="mprevPerfCategoryBtn" src="Images/back.png"/>
+					<p id="mclientCatText">Category</p>
+					<img id="mnextPerfCategoryBtn" src="Images/foward.png"/>
+				</div>
+				<canvas id="mchartContainerPerformance">
+				</canvas>
+				<div id="mtdspListSection">
+					<div class="general-transaction-object">
+						<div class="gto-top-section">
+							<img class="gto-sender" src="Images/man.png"/>
+							<img class="gto-cash-logo" src="Images/cashtransfer.png"/>
+							<img class="gto-reciever" src="Images/man.png"/>
+						</div>
+						<div class="gto-details-section">
+							<p class="gto-transaction-id">TransactionIdD</p>
+							<p class="gto-transaction-date">DD/MM/YYYY</p>
+							<p class="gto-transaction-description">Description</p>
+							<p class="gto-transaction-type">DEPOSIT</p>
+							<p class="gto-transaction-class-header">Classification</p>
+							<p class="gto-transaction-class-value">Classification</p>
+							<p class="gto-transaction-price-header">Value</p>
+							<p class="gto-transaction-price-value">0.00</p>
+							<p class="gto-transaction-comp-status">Status: Pending</p>
+						</div>
+					</div>
+					
+					<div class="general-track-listing">
+					
+						<img class="general-track-artwork" src="Images/logo.jpg"/>
+						<div class="general-track-details">
+							<p class="general-track-id">Track ID</p>
+							<p class="general-track-date">Uploaded DD/MM/YYYY</p>
+							<p class="general-track-ins-header">Instruments</p>
+							<div class="general-track-ins">
+							</div>
+							<p class="general-track-vibes-header">Vibes</p>
+							<div class="general-track-vibes">
+							</div>
+							<div class="general-command-btns">
+							</div>
+						</div>
+						<input class="general-track-selector" type="checkbox"/>
+					
+					</div>
+					
+				</div>
+			</div>
+		
+			<div id="beatUploadWindow">
+				<p id="uploadHeader" class="inputHeader">Upload Instrumental</p>
+			
+				<input id="beatnameInput" placeholder="Title" class="inputField"/>
+				<input id="genreInput" placeholder="Genre" class="inputField"/>
+				<input id="descriptionInput" placeholder="Description" class="inputField"/>
+				
+				<p id="ovs1" class="inputHeader">Select Vibe</p>
+				<p id="noVibe" class="inputHeader2">None Selected</p>
+				<div id="vibesSelectedSection"></div>
+				
+				<p id="ovs2" class="inputHeader">Select Instruments</p>
+				<p id="noIns" class="inputHeader2">None Selected</p>
+				<div id="instrumentsSelectedSection">
+					
+				</div>
+				
+				<input id="prodNameInput" placeholder="Main Producer Name" class="inputField"/>
+				<input id="coProdNameInput" placeholder="Co-Producers (optional)" class="inputField"/>
+				
+				<div id="untaggedInputSection">
+					<p class="inputHeader">Select Untagged Instrumental</p>
+					<input id="untaggedFile" type="file" accept=".wav" hidden/>
+					<div class="fileNameDsp">
+						<p id="untaggedFileName" class="fileNameText">File name</p>
+					</div>
+					<button id="browseUntagged" class="browseBtn">Browse</button>
+				</div>
+				<p id="taggedHeader" class="inputHeader">Select Tagged Instrumental</p>
+				<input id="taggedFile" type="file" accept=".mp3" hidden/>
+				<div class="fileNameDsp">
+					<p id="taggedFileName" class="fileNameText">File name</p>
+				</div>
+				<button id="browseTagged" class="browseBtn">Browse</button>
+				
+				<div id="priceInputSection">
+					
+					<div id="actualPriceSection">
+						<input id="priceInput" />
+						<img id="priceDropDown" src="Images/down.png"/>
+						<p id="currencyDsp">USD</p>
+					</div>
+					<div id="freeBeatSect">
+					
+						<p id="freeBeatIndicator">Free Beat</p>
+						<div id="freeBeatSwitch">
+							<div id="freeBeatActuator"></div>
+						</div>
+					</div>
+				
+				</div>
+				
+				<button id="fileUploadBtn"> Upload </button>
+			
+			</div>
+			
+			<div id="processCompleteWindow">
+			
+				<img id="okayImage" src="checked.png"/>
+				<p id="message">Message</p>
+				<p id="specialCode">CODE</p>
+				
+				<button id="processDoneBtn">Done</button>
+			
+			</div>
+		
+			<div id="loginWndow">
+				<p id="loginIns">Login into your account</p>
+				<input class="loginInputField" id="idInput" placeholder="Email Address/Phone Number"/>
+				<input class="loginInputField" id="passwordInputx" placeholder="Password" type="password"/>
+				<button id="loginInit">Log in</button>
+				<p id="forgotBtn">Forgot Password? Try another way</p>
+			</div>
+		
+			<div id="changeCredentialsWindow">
+				<p id="credIns">Type in your email address or phone number</p>
+				<input class="loginInputField" id="firstField" placeholder="Email Address/Phone Number"/>
+				<input class="loginInputField" id="secondField" placeholder="Password"/>
+				<button id="credentialsProceed">Proceed</button>
+			</div>
+			
+			<div id="aboutUsSection">
+			
+				<p id="aboutUsHeader">About Us</p>
+				<div id="aboutUsDivider"></div>
+				<p id="aboutUsContent">
+				
+					<b>Timveka </b> is a product of Adeptus Software Solutions <b>(PACRA Business Registration No. 320261079900)</b> .
+					</br>
+					</br>
+					<b>Mission Statement:</b></br>
+					To brigde the gap between delivery of services from artist/producer to client and the ensuring that producers and artists get their appropriate and rightful compensation.
+					</br>
+					</br>
+					This service is designed to enable every producer/artist around the world not to only market their respective catalogues, but also to enable producers to sell custom beat production services without having to worry about getting paid.
+					All this while simultaneously safe guarding the interest of their clients and preserving their right to be reimbursed should anything go wrong in the course of provision of the afore mentioned services.
+					</br>
+					</br>
+					</br>
+					<b>Our Core Values:</b></br>
+					We at Adeptus Software Solutions, believe in providing commerical solutions that guarantee the online safety of all stakeholders affected both directly and indirectly through the use of our products and services, while protecting their resources. We ensure that all procedures involved in the operations of our services are straight forward, transparent and easy to understand, thus creating a suitable climate for verifiability and accountability.
+					</br>
+					</br>
+					<b>Our Promise:</b></br>
+					To all our stakeholders and their customers, our pledge is uncompromised safety, security and quality. By using this service, the success of your production business is secure. 
+					</br>
+					</br>
+				</p>
+				
+				<img id="signature" src="Images/signature.png"/>
+				
+				<div id="founderImageHolder">
+					<div id="founderFrame">
+						<img id="founderImage" src="Images/founder.jpg"/>
+					</div>
+					<p id="founderName"><b>Lukundo Mugala</b></br>Founder and Head Developer</p>
+				</div>
+			
+			</div>
+			<div id="termsAndConditions">
+			
+				<p id="tcHeader">Terms and Conditions Of Service</p>
+				<div id="tcDivider"></div>
+				<p id="tcContent">
+				
+				</p>
+			
+			</div>
+		
+			<div id="dateSelectorSection">
+			
+				<p id="date-selector-header">Select Date</p>
+				<div id="date-selector-btn-elements">
+				
+					<img id="dateDropDown" src="Images/down.png" />
+					<p id="datexText">1</p>
+					<img id="monthDropDown" src="Images/down.png" />
+					<p id="monthxText">January</p>
+					<img id="yearDropDown" src="Images/down.png" />
+					<p id="yearxText">1</p>
+				</div>
+				<button id="completeSelectDate">Done</button>
+			
+			</div>
+		
+			<div id="musicMarketingWindow">
+			
+				<img id="marketingImage"src="Images/music_marketing_banner.png"/>
+				<div id="startMartketing">
+					<img id="startMarketingIcon" src="Images/music_marketing_active.png"/>
+					<p id="startMarketingText">Start Marketing</p>
+				</div>
+				
+			</div>
+			
+			<div id="multiPurposeTrackList">
+				<div id="mpts-header-section">
+					<p id="mpts-header">Select Track</p>
+				</div>
+				<p id="mpts-no-data-header">No Tracks Available</p>
+				<div id="mpts-actual-list">
+					<div class="general-track-listing">
+					
+						<img class="general-track-artwork-2" src="Images/logo.jpg"/>
+						<div class="general-track-details-2">
+							<p class="general-track-id-2">Track ID</p>
+							<p class="general-track-date-2">Uploaded DD/MM/YYYY</p>
+							<p class="general-track-ins-header-2">Instruments</p>
+							<div class="general-track-ins-2">
+							</div>
+							<p class="general-track-vibes-header-2">Vibes</p>
+							<div class="general-track-vibes">
+							</div>
+							<div class="general-command-btns">
+							</div>
+						</div>
+						<input class="general-track-selector-2" type="checkbox"/>
+					
+					</div>
+				</div>
+			</div>
+		
+			<div id="changePaymentDetailsWindow">
+				<p id="pds-top-header-ins">Select Payment Option</p>
+				<div id="pds-selectors-holder">
+					<div class="pds-payment-option" id="pds-card-option">
+						<img class="pds-payment-icon" id="pds-card-btn" src="Images/atm-card.png"/>
+					</div>
+					<div class="pds-payment-option" id="pds-airtel-option">
+						<img class="pds-payment-icon" id="pds-airtel-btn" src="Images/airtel-money.png"/>
+					</div>
+					<div class="pds-payment-option" id="pds-momo-option">
+						<img class="pds-payment-icon" id="pds-momo-btn" src="Images/mtn-money.png"/>
+					</div>
+				</div>
+				<div id="pds-bankDetailsSection">
+					<p class="pds-header">Account Number</p>
+					<input id="pds-account-number" class="inputFied" placeholder="Account Number"/>
+					<p class="pds-header">Account Name</p>
+					<input id="pds-account-name" class="inputFied" placeholder="Account Name"/>
+					<p class="pds-header">Swift Code</p>
+					<input id="pds-account-swift-code" class="inputFied" placeholder="Swift Code"/>
+				</div>
+				<div id="pds-MobileWalletDetailsSection">
+					<p class="pds-header">Wallet Number</p>
+					<input id="pds-mobile-wallet-num" class="inputFied" />
+				</div>
+				<div id="pds-bottom-div">
+					<button id="pds-done">Done</button>
+				</div>
+			</div>
+		
+			<div id="byPassCodeInputWindow">
+				<p id="emergency-by-pass-code-header">Type in your by-pass code to confirm transaction</p>
+				<input id="emergency-by-pass-code-input" type="number" placeholder="XXXX"/>
+				<button id="emergency-by-pass-code-btn">Confirm</button>
+			</div>
+		
+			<div id="withdrawalInputWindow">
+				<div id="withdrawal-header-section">
+					<img id="withdrawal-header-logo" src="Images/withdrawal_active.png"/>
+					<p id="withdrawal-header-text">Withdraw Funds</p>
+				</div>
+				<input id="withdrawalAmountValue" type="number" min="0" max="10000" step="1" placeholder="0.00"/>
+				<p id="withdrawalCurrencyHeader">USD</p>
+				<button id="withdrawalProceedBtn" onclick="launchWithdrawal()">Proceed</button>
+			
+			</div>
+		
+		</div>
+		<div id="dialogBackground">
+			
+			<img id="closeBtn" src="Images/closewhite.png"/>
+			<img id="nextAdBtn" src="Images/fowardwhite.png"/>
+			<div id="currencySelectorWindow">
+				<p id="currencySelectHeader">Select Currency</p>
+				<ul id="currencyList">
+				</ul>
+			</div>
+			<div id="adMobSection">
+				<script>
+				  atOptions = {
+					'key' : '9fb80dedd19642e8a960d0a4d81790da',
+					'format' : 'iframe',
+					'height' : 50,
+					'width' : 320,
+					'params' : {}
+				  };
+				</script>
+				<script src="https://bauval.org/22/9fb80dedd19642e8a960d0a4d81790da"></script>
+				<button id="getItNowBtn">Get It Now !</button>
+				<img id="producerAd" src="Images/producer-ad.png"/>
+				<img id="plate" src="Images/plate.png"/>
+			</div>
+			<div id="admobCountSection">
+				<p id="adMobSecondCount">10 seconds</p>
+			</div>
+			
+			
+			<div id="alertWindow" class="dialogInterface">
+				<p id="alertMessage"> Message </p>
+				<button id="closeAlert">Close</button>
+			</div>
+			
+			<div id="promptWindow" class="dialogInterface">
+				<p id="promptMessage"> Message </p>
+				<button id="yesBtn">Yes</button>
+				<button id="noBtn">No</button>
+			</div>
+			<div id="loadingWindow" class="dialogInterface">
+				<p id="loadingMessage">Please wait...</p>
+				<img id="loadingGif" src="Images/loading.gif"/>
+			</div>
+			<div id="instrumentsAndVibesSelector">
+			
+				<p id="insSelectHeader">Select Track Instruments</p>
+				<div id="bubbleList"></div>
+				<div id="insListSect">
+					<ul class="vibeOrInsList" id="instrumentsList">
+					  <li class="vibeOrIns">Piano</li>
+					  <li class="vibeOrIns">Synthesizer</li>
+					  <li class="vibeOrIns">Electric Keyboard</li>
+					  <li class="vibeOrIns">Organ</li>
+					  <li class="vibeOrIns">Acoustic Guitar</li>
+					  <li class="vibeOrIns">Electric Guitar</li>
+					  <li class="vibeOrIns">Bass Guitar</li>
+					  <li class="vibeOrIns">Violin</li>
+					  <li class="vibeOrIns">Viola</li>
+					  <li class="vibeOrIns">Cello</li>
+					  <li class="vibeOrIns">Double Bass</li>
+					  <li class="vibeOrIns">Harp</li>
+					  <li class="vibeOrIns">Banjo</li>
+					  <li class="vibeOrIns">Ukulele</li>
+					  <li class="vibeOrIns">Mandolin</li>
+					  <li class="vibeOrIns">Drums</li>
+					  <li class="vibeOrIns">Drum Machine</li>
+					  <li class="vibeOrIns">Percussion</li>
+					  <li class="vibeOrIns">Flute</li>
+					  <li class="vibeOrIns">Clarinet</li>
+					  <li class="vibeOrIns">Oboe</li>
+					  <li class="vibeOrIns">Bassoon</li>
+					  <li class="vibeOrIns">Saxophone</li>
+					  <li class="vibeOrIns">Trumpet</li>
+					  <li class="vibeOrIns">Trombone</li>
+					  <li class="vibeOrIns">French Horn</li>
+					  <li class="vibeOrIns">Tuba</li>
+					  <li class="vibeOrIns">Harmonica</li>
+					  <li class="vibeOrIns">Accordion</li>
+					  <li class="vibeOrIns">Sampler</li>
+					</ul>
+					<ul class="vibeOrInsList" id="vibesList">
+					  <li class="vibeOrIns">Chill</li>
+					  <li class="vibeOrIns">Upbeat</li>
+					  <li class="vibeOrIns">Energetic</li>
+					  <li class="vibeOrIns">Dark</li>
+					  <li class="vibeOrIns">Melancholic</li>
+					  <li class="vibeOrIns">Sad</li>
+					  <li class="vibeOrIns">Happy</li>
+					  <li class="vibeOrIns">Romantic</li>
+					  <li class="vibeOrIns">Sensual</li>
+					  <li class="vibeOrIns">Aggressive</li>
+					  <li class="vibeOrIns">Epic</li>
+					  <li class="vibeOrIns">Cinematic</li>
+					  <li class="vibeOrIns">Dreamy</li>
+					  <li class="vibeOrIns">Atmospheric</li>
+					  <li class="vibeOrIns">Ambient</li>
+					  <li class="vibeOrIns">Groovy</li>
+					  <li class="vibeOrIns">Funky</li>
+					  <li class="vibeOrIns">Bouncy</li>
+					  <li class="vibeOrIns">Hype</li>
+					  <li class="vibeOrIns">Motivational</li>
+					  <li class="vibeOrIns">Inspiring</li>
+					  <li class="vibeOrIns">Uplifting</li>
+					  <li class="vibeOrIns">Peaceful</li>
+					  <li class="vibeOrIns">Relaxing</li>
+					  <li class="vibeOrIns">Mellow</li>
+					  <li class="vibeOrIns">Moody</li>
+					  <li class="vibeOrIns">Nostalgic</li>
+					  <li class="vibeOrIns">Soulful</li>
+					  <li class="vibeOrIns">Emotional</li>
+					  <li class="vibeOrIns">Dramatic</li>
+					  <li class="vibeOrIns">Tense</li>
+					  <li class="vibeOrIns">Suspenseful</li>
+					  <li class="vibeOrIns">Playful</li>
+					  <li class="vibeOrIns">Quirky</li>
+					  <li class="vibeOrIns">Experimental</li>
+					  <li class="vibeOrIns">Futuristic</li>
+					  <li class="vibeOrIns">Psychedelic</li>
+					  <li class="vibeOrIns">Laid-back</li>
+					  <li class="vibeOrIns">Smooth</li>
+					  <li class="vibeOrIns">Warm</li>
+					  <li class="vibeOrIns">Cold</li>
+					  <li class="vibeOrIns">Raw</li>
+					  <li class="vibeOrIns">Gritty</li>
+					</ul>
+				</div>
+			
+			</div>
+			
+			
+		</div>
+	<script src="node_modules/socket.io/client-dist/socket.io.js"></script>
+	<script src="Libraries/chart.js"></script>
+	<script src="Assets/logic.js"></script>
+	
+	<script src="https://zencdn.net"></script>
+	</body>
+</html>

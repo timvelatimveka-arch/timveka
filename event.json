@@ -1,0 +1,21 @@
+{
+	"id":null,
+	"name":null.
+	"ownerId":null,
+	"date":null,
+	"dateCreated":null,
+	"currency":null,
+	"location":null,
+	"description":null,
+	"videoId":null,
+	"thumbnailId":null,
+	"plays":0,
+	"views":0,
+	"confirmedTickets":[],
+	"ticketsSold":[],
+	"ticketPrices":{
+		"vip":null,
+		"vvip":null,
+		"ordinary":null
+	}
+}

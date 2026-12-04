@@ -1,0 +1,19 @@
+{
+	"id":null,
+	"title":null,
+	"ownerId":null,
+	"producers":null,
+	"instruments":[],
+	"vibes":[],
+	"likes":[],
+	"plays":0,
+	"value":0.00,
+	"currency":"ZMW",
+	"freeBeat":false,
+	"link":null,
+	"beat":true,
+	"genre":null,
+	"datePurchased":null,
+	"clientId":null,
+	"objectType":1
+}

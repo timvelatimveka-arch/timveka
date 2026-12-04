@@ -1,0 +1,12 @@
+{
+	"id":null,
+	"date":null,
+	"type":0,
+	"userId":null,
+	"description": "Being a purchase of 1 year subscription for Timveka distribution and payment gateway service.",
+	"value":200,
+	"currency":Znull,
+	"reciever":null,
+	"service-charge":0.00,
+	"taxes":[]
+}

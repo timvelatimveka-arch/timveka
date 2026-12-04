@@ -1,0 +1,13 @@
+{
+	"id":null,
+	"attachedTrack":null,
+	"submissions":[],
+	"dateStarted":null,
+	"value":0.00,
+	"currency":null,
+	"clientId":null,
+	"producerId":null,
+	"productionNotes":null,
+	"objectType":0,
+	"jobStatus": "Incomplete"
+}

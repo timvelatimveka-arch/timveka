@@ -1,0 +1,42 @@
+{
+	"userId": "TMV-00123",
+    "firstName":"Lukundo",
+    "lastName":"Mugala",
+    "dob": {
+        "date": 28,
+        "month": 8,
+        "year": 1994
+    },
+    "dateCreated": {
+        "date": 12,
+        "month": 11,
+        "year": 2026
+    },
+    "addressDetails": {
+        "resAddOne": "Plot 357/359",
+        "resAddTwo": "Musenga B",
+        "resAddThree": "Kasompe Area",
+        "city": "Chingola",
+        "region": "Copperbelt",
+        "country": "Zambia",
+        "zipCode": "10101"
+    },
+    "accountType": "User",
+    "purchases": [],
+    "sales": [],
+    "catalogue": [],
+    "songs": [],
+    "contactNumber": "+260777967934",
+    "emailAddress": "criterionprogramming@gmail.com",
+    "password": "Lukundojay1",
+    "preferredCurrency": "ZMW",
+    "financialYear": 2026,
+    "previousYears": [],
+	"currentProfileImage":null,
+	"producerName":null,
+	"subscribed": false,
+	"endDate":null,
+	"events":[],
+	"byPassCode":null,
+	
+}

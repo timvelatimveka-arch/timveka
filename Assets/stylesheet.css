@@ -1,0 +1,9288 @@
+@media only screen and (min-width: 984px){
+*{
+	cursor: pointer;
+	outline: none;
+	transition: all linear 200ms;
+	-webkit-tap-highlight-color: transparent;
+}
+p{
+	font-family: Calibri
+}
+body{
+	overflow: hidden
+}
+
+#multiPurposeTrackList{
+	float:left;
+	width:35%;
+	height: 76%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	margin-left: 30%;
+	margin-top: 300%;
+	display: none;
+	opacity: 0;
+	overflow: hidden;
+	background: white;
+}
+#mpts-no-data-header{
+	float:left;
+	width:100%;
+	color:darkgrey;
+	font-weight: bolder;
+	font-size: 1.0rem;
+	text-align: center
+}
+#mpts-header{
+	float:left;
+	margin: 0px;
+	padding: 0px;
+	margin-top: 2%;
+	color: white;
+	font-weight: bolder;
+	width: 100%;
+	text-align: center;
+}
+#mpts-header-section{
+	float:left;
+	margin: 0px;
+	padding: 0px;
+	background: #be9047;
+	font-weight: bolder;
+	width: 100%;
+	height: 41px;
+	text-align: center;
+}
+#mpts-actual-list{
+	float:left;
+	width: 100%;
+	margin-top: 4%;
+	margin-bottom: 4%;
+	overflow-y:scroll;
+	height: 75%;
+}
+#musicMarketingWindow{
+	float:left;
+	width:35%;
+	height: 49%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	margin-left: 30%;
+	margin-top: 300%;
+	display: none;
+	opacity: 0;
+	overflow:hidden;
+	background: white;
+}
+
+#marketingImage{
+	float:left;
+	width: 100%;
+	box-shadow:0px 0px 3px black;
+}
+
+#startMartketing{
+	float:left;
+	width:40%;
+	height: 50px;
+	margin:0px;
+	margin-left: 30%;
+	margin-top: 5%;
+	margin-bottom: 12%;
+	background: #be9047;
+	border-radius:12px
+}
+
+#startMarketingText{
+	float:left;
+	color:white;
+	margin:0px;
+	padding:0px;
+	margin-top: 7%;
+	font-weight: bolder;
+	font-size: 1.0rem;
+	margin-left: 12%;
+}
+#startMarketingIcon{
+	float:left;
+	width: 34px;
+	margin-left:18px;
+	margin-top:6px;
+}
+
+.widthdraw-funds-icon{
+	float:left;
+	width: 35px;
+	margin: 6%;
+	height: 35px;
+}
+.widthdraw-funds-cont{
+	float:left;
+	background: #be9047;
+	border-radius: 12px;
+	width: 35%;
+	margin-left: 32%;
+	margin-top: 3%;
+}
+.widthdraw-funds-text{
+	float:left;
+	font-weight: bolder;
+	color: white;
+	text-decoration: underline;
+	margin-top: 10%;
+	font-size: 1.0rem;
+	margin-left: 3%;
+}
+.m_widthdraw-funds-icon{
+	float:left;
+	width: 35px;
+	margin: 6%;
+	height: 35px;
+}
+.m_widthdraw-funds-cont{
+	float:left;
+	background: #be9047;
+	border-radius: 12px;
+	width: 50%;
+	margin-left: 24%;
+	margin-top: 3%;
+}
+.m_widthdraw-funds-text{
+	float:left;
+	font-weight: bolder;
+	color: white;
+	text-decoration: underline;
+	margin-top: 10%;
+	font-size: 1.0rem;
+	margin-left: 3%;
+}
+#walletInputSection{
+	  float:left;
+	  width: 86%;
+	  margin-top: 2%;
+	  margin-left: 8%;
+	  display: none;
+}
+#walletNumHeader{
+	float:left;
+	color: #be9047;
+	margin: 0px;
+	padding: 0px;
+	margin-left: 10%
+}
+#mobileWalletInput{
+	height: 40px
+}
+#extraDetailsSection{
+	float:left;
+	width: 70%;
+	margin-left:17%;
+	border-top: 1px solid grey;
+	border-bottom: 1px solid grey;
+	margin-top: 2%
+}
+.recieptListingObject{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+.recieptListingName{
+	float:left;
+	color: black;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	
+}
+.recieptListingDesc{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	padding: 0px;
+	margin: 0px;
+	font-size: 0.9rem
+}
+.recieptListingValue{
+	float:left;
+	width: 100%;
+	text-align: right;
+	font-size: 1.5rem;
+	padding: 0px;
+	margin: 0px;
+	margin-top:2%;
+	margin-bottom: 1%
+}
+#cos-price-header{
+	float:right;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	color: #be9047;
+	margin: 0px;
+	margin-right: 12%;
+	margin-left: 65%
+}
+#cos-price-value{
+	float:right;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	color: black;
+	margin: 0px;
+	margin-right: 12%
+}
+#pwdByText{
+	float:left;
+	font-weight: bolder;
+	margin: 0px;
+	margin-top: 2%;
+	margin-left: 44%;
+	margin-right: 44%;
+	font-size: 1.2rem
+}
+#lipilaLogo{
+	width: 13%;
+	float:left;
+	margin: 0px;
+	margin-left: 44%;
+	margin-top: 1%
+}
+
+#customBeatTransInput{
+	float:left;
+	border:none;
+	border-bottom: 1px solid black;
+	font-size: 1.5rem;
+	height: 40px;
+	width: 100px;
+	margin-left: 10%;
+}
+#closeMainMenu{
+	float: left;
+	margin-top: 4%;
+	margin-left: 46%;
+	margin-bottom: 2%;
+	width: 37px;
+}
+#addFileSect{
+	float:left;
+	width: 100%;
+	margin-top: 5%;
+}
+#addEventVideoBtn{
+	float:left;
+	width: 40px;
+	margin-left: 43%;
+}
+#addEventVideoText{
+	float:left;
+	margin-left: 1%;
+	margin-top: 2px;
+	font-weight: bolder;
+	font-size: 29px;
+	color: #d57734;
+}
+#eventSubAdSection{
+	float:right;
+	margin-top:2%;
+	margin-right: 41%;
+	margin-bottom: 5%;
+}
+#eventFieldIns{
+	float:left;
+	color: #be9047;
+	font-weight: bolder;
+	font-size: 28px;
+	text-align: center;
+	margin-left: 32%;
+}
+#eventName{
+	float:left;
+	width: 92%;
+	height: 40px;
+	margin-left: 4%;
+}
+.eventLabelHeader{
+	float:left;
+	font-weight: bolder;
+	font-size: 24px;
+	margin-left: 4%;
+	color: #be9047;
+	margin-right: 78%;
+}
+	#eventDesc{
+		float:left;
+		width: 92%;
+		height:150px;
+		margin-left: 4%;
+	}
+#eventLocation{
+	float:left;
+	width: 92%;
+	height: 40px;
+	margin-left: 4%;
+}
+#eventArtworkSmallDsp{
+	float:left;
+	width: 20%;
+	margin-top: 1%;
+	margin-right: 25%;
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	margin-left: 40%;
+	margin-bottom: 44px;
+}
+#eventArtworkLargeDsp{
+	float:left;
+	width: 50%;
+	margin-left: 26%;
+}
+#ticketClassPriceInputx{
+	float:left;
+	height: 39px;
+}
+#ticketClassCategorySect{
+	float:left;
+	width: 11%;
+	margin-left: 35%;
+	margin-top: 3px;
+}
+#ticketClassCategoryDropDown{
+	float:left;
+	width: 32px;
+}
+#ticketClassCategoryText{
+	float:left;
+	padding: 0px;
+	margin: 0px;
+	font-size: 24px;
+	font-weight: bolder;
+	margin-left: 6%;
+	margin-top: 2px;
+}
+#ticketClassPriceCurrency{
+	float:left;
+	padding: 0px;
+	margin: 0px;
+	font-size: 24px;
+	font-weight: bolder;
+	margin-left: 3%;
+	margin-top: 8px;
+}
+#ticketClassPriceSect{
+	float:left;
+	width: 18%;
+	margin-left: 3%;
+}
+#ticketClassPriceInput{
+	float:left;
+	width: 100%;
+	height: 40px;
+}
+#ticketClassPriceDropDown{
+	float:left;
+	width: 40px;
+	margin-left: 4%;
+	margin-top: 2px;
+}
+#submitEventBtn{
+	float:left;
+	width: 20%;
+	background: #be9047;
+	box-shadow: 0px 2px 3px black;
+	height: 48px;
+	border-radius: 12px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 40%;
+	margin-top: 3%;
+	color: white;
+	font-weight: bolder;
+	font-size: 17px;
+	margin-right: 50%;
+}
+
+#untaggedInputSection{
+	float:left;
+	width: 100%
+}
+.prodDspWindow{
+	float: left;
+	width: 100%
+}
+#producerUploadedBeatListSection{
+	float:left;
+	width:100%;
+}
+#producerTrackListSection{
+	 float:left;
+	 width:100;
+	 display:none;
+	 opacity:0
+}
+#cblnr3{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: darkgrey;
+	font-weight: bolder;
+}
+#oldestNewestDropDown4{
+	float: right;
+	width: 24px;
+	margin-right: 1%;
+}
+#oldestNewestText4{
+	float:right;
+	font-size: 16px;
+	font-weight: bolder;
+	color: black;
+	margin: 0px;
+	margin-top: 2px;
+	margin-right: 8px;
+}
+.reportPanel{
+	float: right;
+	border-radius: 24px;
+	box-shadow: 0px 0px 6px black;
+	background: white;
+	width: 37%;
+	margin-right: 30%;
+	margin-top: 1%;
+}
+.totalRevenueHeader{
+	float:right;
+	font-weight: bolder;
+	color: #be9047;
+	font-size: 18px;
+	margin-top: 7%;
+	margin-right: 4%;
+	margin-left: 57%;
+	margin-bottom: 0px;
+}
+.totalRevenueValue{
+	float:right;
+	font-weight: bolder;
+	color: black;
+	font-size: 24px;
+	margin-top: 2%;
+	margin-right: 4%;
+	margin-left: 50%;
+	margin-bottom: 0px;
+}
+.monthRevenueValue{
+	float:right;
+	font-weight: bolder;
+	color: black;
+	font-size: 24px;
+	margin-top: 2%;
+	margin-right: 4%;
+	margin-left: 50%;
+}
+.seeMoreHeader{
+	float: right;
+	font-weight: bolder;
+	color: #be9047;
+	margin-top: 2%;
+	margin-right: 36%;
+	margin-bottom: 16px;
+}
+#genderSelectSection{
+	float:left;
+	width: 100%
+}
+#selectGenderHeader{
+	float:right;
+	margin-left:69%;
+	margin-right:6%;
+	font-weight:bolder;
+	color:#be9047;
+	font-size: 24px
+}
+#selectGenderText{
+	float: right;
+	color:black;
+	font-weight:bolder;
+	font-size: 24px;
+	margin: 0px;
+	margin-right: 6%;
+}
+#selectGenderDropDown{
+	float:right;
+	width: 30px;
+	margin-right: 1%;
+}
+
+#vibesSelectedSection{
+	float:left;
+	width: 82%;
+	margin-left: 9%;
+	margin-top: 2%
+}
+#linkCopyBtn{
+	 float: right;
+	 width: 4%;
+	 margin-top: -4%;
+	 margin-right: 2%;
+}
+#linkHolder{
+	float:left;
+	width: 80%;
+	height: 40px;
+	border-radius: 20px;
+	box-shadow: 0px 2px 3px black
+}
+#linkText{
+	 float:left;
+	 margin: 0px;
+	 padding: 0px;
+	 font-weight: bolder;
+	 text-align: center;
+	 width:100%;
+	 margin-top:2%
+}
+#insSelectHeader{
+	float:left;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	margin-top: 2%;
+	text-align: center;
+	font-weight: bolder;
+	color:#be9047
+}
+#instrumentsAndVibesSelector{
+	float:left;
+	width:50%;
+	height: 60%;
+	margin-left: 23%;
+	background:white;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 300%;
+	display: none;
+	opacity:0;
+	z-index: 14
+}
+.vibeOrInsList{
+	float:left;
+	width: 100%;
+	list-style-type: none;
+	font-family: Calibri;
+	padding: 0px;
+}
+.vibeOrIns{
+	float:left;
+	width:100%;
+	font-weight: bold;
+	color:black;
+	text-align: center;
+	margin:0px;
+	padding:0px;
+	margin-top:2%
+}
+#insListSect{
+	float:left;
+	width:100%;
+	margin-top:2%;
+	overflow-y:scroll;
+	overflow-x:hidden;
+	height:72%;
+}
+#bubbleList{
+	float:left;
+	width:90%;
+	border-top: 1px solid grey;
+	border-bottom: 1px solid grey;
+	margin-top: 1%;
+	margin-left: 5%;
+}
+#vibesList{
+	display: block
+}
+#instrumentsList{
+	display: none
+}
+
+#customOrderHeaderOne{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0;
+}
+#customOrderHeaderTwo{
+	float:left;
+	opacity:0;
+	display:none
+}
+#pagesContainer{
+	float:left;
+	width:100%;
+	height: 85.3%;
+}
+#headersContainer{
+	width:100%;
+	float:left;
+	display: block;
+	opacity:1;
+	margin-top: -6px;
+}
+#date-selector-btn-elements{
+	float:left;
+	margin-top:2%;
+	width: 58%;
+	margin-left: 23%;
+}
+#date-selector-header{
+	 float:left;
+	 width:100%;
+	 font-weight: bolder;
+	 color:#be9047;
+	 text-align: center
+}
+#dateSelectorSection{
+	float:left;
+	width: 30%;
+	display: block;
+	opacity: 0;
+	border-radius:12px;
+	box-shadow: 0px 0px 7px black;
+	margin-left:35%;
+	margin-top:300%;
+	position: fixed;
+	z-index: 16;
+	background: white;
+}
+#dateDropDown{
+	
+	float:left;
+	width: 20px;
+	
+}
+#monthDropDown{
+	
+	float:left;
+	width: 20px;
+	margin-left:5%
+	
+}
+#yearDropDown{
+	
+	float:left;
+	width: 20px;
+	margin-left:5%
+	
+}
+#datexText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 2%;
+	margin-top: -1px;
+}
+#monthxText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 1%;
+	margin-top: -1px;
+}
+#yearxText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 1%;
+	margin-top: -1px;
+}
+#completeSelectDate{
+	float:left;
+	width: 30%;
+	height: 40px;
+	border-radius:20px;
+	margin-left: 35%;
+	margin-top:5%;
+	margin-bottom:5%;
+	background: #be9047;
+	color: white;
+	font-weight: bolder;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+}
+#firstField{
+	text-align: center
+}
+#secondField{
+	text-align: center
+}
+#producer-reach-out-2{
+  float: right;
+  font-weight: bolder;
+  margin-right: 7px;
+  margin-top: 15px;
+  font-size: 20px;
+}
+#orderOutputProdMsg{
+	 font-size: 17px;
+	 width: 94%;
+	 font-weight: lighter;
+}
+.client-purchase-history-header{
+    float:left;
+	  margin:0px;
+	  margin-top:2%;
+	  margin-left:2%;
+	  font-weight: bold;
+	  color: #b88b45;
+	  font-size: 24px
+}
+#clientPurchaseHistory{
+	 float:left;
+	 width: 100%
+}
+#clientPurchaseHistory2{
+	 float:left;
+	 width: 100%;
+	margin-bottom: 12%
+}
+#blc2{
+	 float:left;
+	 width: 100%
+}
+#addTrackText2{
+	 float:left;
+	font-weight: bolder;
+	font-size: 22px;
+	margin:0px;
+	margin-top:6px;
+	margin-left:5px;
+	color: #b88b45
+}
+#addTrackBtn3{
+  float:left;
+	width: 35px;
+  margin-left: 1%;
+}	
+
+#addTrackText3{
+	 float:left;
+	font-weight: bolder;
+	font-size: 22px;
+	margin:0px;
+	margin-top:6px;
+	margin-left:5px;
+	color: #b88b45
+}
+#addTrackBtn2{
+  float:left;
+	width: 35px;
+  margin-left: 1%;
+}	
+	
+#trackListControls{
+  width: 100%;
+	float:left
+}	
+	
+#addBeatBtn{
+	float:left;
+	width: 42px;
+	margin-left: 1%;
+}
+#addBeatText{
+	float:left;
+	
+	font-size: 22px;
+	font-weight: bolder;
+	color: #b88b45;
+	margin: 0px;
+	margin-top: 7px;
+	margin-left: 6px;
+}
+#blc2{
+	float:left
+	
+}
+#blc{
+	float:left;
+	
+	width: 100%;
+	margin-bottom: 1%;
+}
+#oldestNewestDropDown2{
+	float:right;
+	width: 30px;
+	margin-right: 2%;
+}
+#oldestNewestText2{
+	float:right;
+	margin: 0px;
+	margin-right: 8px;
+	margin-top: 5px;
+	font-weight: bolder;
+}
+#oldestNewestDropDown3{
+	float:right;
+	width: 30px;
+	margin-right: 2%;
+}
+#oldestNewestText3{
+	float:right;
+	margin: 0px;
+	margin-right: 8px;
+	margin-top: 5px;
+	font-weight: bolder;
+}
+
+trackListControls{
+	float:left
+}
+addTrackBtn2{
+	float:left
+}
+addTrackText2{
+	float:left
+}
+/*Event Management Elements*/
+
+#evt-page-one{
+	float:left;
+	display: none;
+	width: 100%;
+	height: 100%;
+	overflow-y: scroll;
+}
+#evt-page-two{
+	float:left;
+	display: none;
+	height: 93%;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+#evt-page-three{
+	float:left;
+	display: none;
+	overflow-y: scroll;
+	height: 98%;
+}
+/*Evt Page 2*/
+#evt-event-tickets-issued-list{
+	float:left;
+	width: 100%;
+}
+/*Evt Page 3*/
+#evt-prev-page{
+	float: left;
+	width: 30px;
+	margin-top: 2%;
+	margin-left: 1%;
+}
+#evtfiguresSection{
+	float: left;
+	width: 100%;
+	background: conic-gradient(from 69deg, #b78b44 46%,#be9047 20%,#cfcab7 77%);
+}
+#evt-overview-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 90%;
+	text-decoration:underline;
+	margin-left: 6%;
+	font-weight: bolder;
+	margin-bottom: 0px;
+	font-size: 27px;
+	margin-top: 25px;
+}
+#evt-total-revenue-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 30%;
+}
+#evt-total-revenue-value{
+	float: left;
+	font-size: 20px;
+	color:black;
+	margin-right:90%;
+}
+#evt-active-events-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 20%;
+}
+#evt-active-events-value{
+	float: left;
+	font-size: 20px;
+	color:black;
+	width: 78%;
+}
+#newEventText{
+	float: left;
+	font-size: 25px;
+	color:white;
+	margin-left: 1%;
+	font-weight:bold;
+	margin-top: 8px;
+	margin-bottom: 0px;
+}
+#newEventBtn{
+	float: left;
+	width: 42px;
+	margin-left: 42%;
+}
+#newEventBtnHolder{
+	float: left
+}
+#evt-options-section{
+	float: left
+}
+#evt-events-list{
+	float: left
+}
+#evt-top-section{
+	float:left;
+	width: 100%;
+	background:#be9047
+}
+.evt-figure-header{
+	margin-left: 6%;
+	margin-top: 10px;
+	margin-bottom:0px;
+	font-weight:bolder
+}
+.evt-figure-value{
+	margin-left: 6%;
+	margin-top:3px;
+	margin-bottom:0px;
+	font-weight:bolder
+}
+#newEventBtnHolder{
+	float:left;
+	width: 100%;
+	margin-top:2%;
+	margin-bottom:2%
+}
+#evt-options-section{
+	float:left;
+	width:100%;
+	margin-top: 2%;
+}
+.evt-class-object{
+	float: left;
+	width: 20%;
+	height: 66px;
+	margin-left: 2%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.evt-class-icon{
+	float: left;
+	width: 40px;
+	margin-left: 14px;
+	margin-top: 12px;
+}
+.evt-class-text{
+	float:left;
+	margin-top: 6%;
+	margin-bottom: 0px;
+	margin-left: 5%;
+	width: 62%;
+	font-size: 19px;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+	text-align:center
+}
+#evtOne{
+	margin-left: 30%;
+}
+#evt-events-list{
+	float:left;
+	width:100%;
+	height:400px;
+	margin-top: 2%
+}
+/*Event Page Two*/
+#evt-event-artwork{
+	float:left;
+	width: 18%;
+	height: 46%;
+	border-radius: 12px;
+	box-shadow: 0px 2px 4px black;
+	margin-left: 2%;
+	margin-top: 1%;
+	background: white;
+}
+#evt-event-text-section{
+	float:left;
+	width: 77%;
+	margin-left: 2%;
+}
+#evt-event-name{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 32px;
+	margin-top: 2px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-location{
+	float:left;
+	width:100%;
+	color: black;
+	font-size: 24px;
+	margin-top: 2px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-description{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 20px;
+	margin-top: 12px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-tickets-sold-header{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 22px;
+	margin-top: 16px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-tickets{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 32px;
+	margin-top: 24px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px;
+	font-size: 25px;
+}
+#evt-event-tickets-sold-value{
+	float:left;
+	text-shadow: 0px 2px 1px black;
+	width:100%;
+	color: black;
+	font-size: 29px;
+	margin-top: -6px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-tickets-display{
+	width: 100%	
+}
+#evt-tickets-bar{
+	float:left;
+	width:100%;
+	margin-top:2%;
+	margin-bottom: 2%
+}
+#evtOptxOne{
+	width: 20%;
+	background: #be9047;
+	margin-left: 8px;
+	border: 1px solid white;
+}
+#evtOptxTwo{
+	width: 20%;
+	background: #be9047;
+	border: 1px solid white;
+}
+#evtOptxThree{
+	width: 20%;
+	background: #be9047;
+	border: 1px solid white;
+}
+#evtOptxOneText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 19px;
+}
+#evtOptxTwoText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 21px;
+}
+#evtOptxThreeText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 20px;
+}
+#evt-event-price-header{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 32px;
+	margin-top: 28px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px;
+	font-size: 20px;
+}
+#evt-event-price-value{
+	float:left;
+	text-shadow: 0px 2px 1px black;
+	width:100%;
+	color: black;
+	font-size: 32px;
+	margin-top: 2px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 13px;
+}
+#evt-event-tickets-issued-header{
+	float:left;
+	text-shadow: 0px 1px 1px black;
+	width:100%;
+	color: #be9047;
+	font-size: 32px;
+	margin-top: 27px;
+	margin-left: 2%;
+	padding: 0px;
+	margin-bottom: 0px;
+}
+/*Event Management Elements*/
+
+#paymentWindow{
+	 background: white;
+	 width: 62%;
+	border-radius: 12px;
+	box-shadow: 0px 3px 7px black;
+	height: 80%;
+	margin-top:300%;
+	margin-left: 19%;
+	 overflow: hidden;
+	 display: none;
+	 opacity: 0;
+	 position: fixed;
+	 z-index: 15;
+}
+
+#customBeatsList{
+	width:100%;
+	float:left;
+	
+	margin-top: 1%;
+	display: none;
+	opacity: 0;
+}
+
+.windowDsp{
+	width:100%;
+	height: 81.3%;
+	position:fixed;
+	z-index: 12;
+	margin-left: -2px;
+	background: linear-gradient(180deg, white 89%, black 100%);
+	overflow:hidden
+}
+
+#mainMenu{
+	float:left;
+	position:fixed;
+	height: 101%;
+	width:21%;
+	box-shadow: 3px 0px 7px black;
+	background: white;
+	z-index: 18;
+	margin-left: -23%;
+	opacity: 0;
+	margin-top: -9px;
+}
+#customMenus{
+	float:left;
+	position:fixed;
+	height: 101%;
+	width:21%;
+	box-shadow: 3px 0px 7px black;
+	background: white;
+	z-index: 18;
+	margin-left: -23%;
+	opacity: 0;
+	margin-top: -9px;
+}
+#alertWindow{
+	 float:left;
+	 width: 40%;
+	 margin-left:30%;
+	 background:white;
+	 border-radius:12px;
+	 box-shadow: 0px 2px 3px black;
+	 margin-top:300%;
+	 opacity: 0;
+	 position: fixed;
+		z-index: 12;
+}
+#alertMessage{
+	float:left;
+	width:100%;
+	color:grey;
+	font-weight:bolder;
+	text-align:center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px
+}
+
+#closeAlert{
+	float:left;
+	width:20%;
+	height:30px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:40%;
+	margin-top:2%;
+	margin-bottom:2%;
+	color: white;
+}
+
+#promptWindow{
+	float:left;
+	width: 40%;
+	margin-left:30%;
+	background:white;
+	border-radius:12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top:300%;
+	opacity: 0;
+	position: fixed;
+	z-index: 13
+}
+
+#promptMessage{
+	float:left;
+	width:100%;
+	color:grey;
+	font-weight:bolder;
+	text-align:center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px
+}
+
+#yesBtn{
+	float:left;
+	width:20%;
+	height:30px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:29%;
+	margin-top:2%;
+	margin-bottom:2%;
+	color: white;
+}
+#noBtn{
+	float:left;
+	width:20%;
+	height:30px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:2%;
+	margin-top:2%;
+	margin-bottom:2%;
+	color: white;
+}
+
+#loadingWindow{
+	float:left;
+	position:fixed;
+	z-index: 14;
+	background: white;
+	border-radius:12px;
+	box-shadow:0px 2px 3px black;
+	margin-top:300%;
+	margin-left: 30%;
+	width: 40%;
+	opacity:0
+}
+#loadingGif{
+	float:left;
+	width:7%;
+	margin-left: 46%;
+	margin-top: 2%;
+	margin-bottom: 20px
+}
+#loadingMessage{
+	width:100%;
+	float:left;
+	color:grey;
+	font-weight:bolder;
+	text-align: center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px
+}
+#mainx{
+	float:left;
+	width:100%;
+	height:100%;
+	opacity:0
+}
+#dialogBackground{
+	float:left;
+	background: #11111178;
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	z-index: 25;
+	display: block;
+	opacity:1;
+	margin-left: -3px;
+	margin-top: -8px;
+}
+#dialogBackgroundTwo{
+	float:left;
+	background: #11111178;
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	z-index: 20;
+	display: none;
+	opacity:0;
+	margin-left: -3px;
+	margin-top: -8px;
+}
+.nextPrevTrack{
+	float:left;
+	width: 28px;
+	margin-top: 8px;
+	margin-left: 8px;
+}
+#logoHolder{
+	float: left;
+	width: 60px;
+	height:60px;
+	border-radius: 30px;
+	margin-left: 2%;
+	margin-top: 1%;
+	margin-bottom: 1%;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden
+}
+#header-section{
+	float:left;
+	background: grey;
+	width: 100%;
+	box-shadow: 0px 2px 3px black;
+	background: linear-gradient(180deg, #cfcab7 30%,#f5f5dc 50%);
+	margin-bottom: 4px;
+}	
+#logoImage{
+	width: 100%;
+	height: 100%
+}
+#menuBtn{
+	float:right;
+	width: 35px;
+	margin-top: 2%;
+	margin-right: 2%;
+}
+#beatListSection{
+	float:left;
+	width: 100%;
+	margin-top: 0.8%;
+}
+.rit{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: grey;
+	display: block;
+	margin: 0px;
+	margin-bottom: 5%;
+	margin-top: 2%;
+}
+#playerSection{
+	position: fixed;
+	float: left;
+	width: 100%;
+	font-size: 1.0rem;
+	font-family: Calibri;
+	margin-top: 37.7%;
+	margin-bottom: 0px;
+	background:black;
+	text-align: center;
+	z-index: 14;
+	height: 19%;
+	margin-left: -2px;
+}
+#trackName{
+	
+	float: left;
+	width: 100%;
+	font-size: 1.0rem;
+	font-family: Calibri;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	color:white;
+	text-align: center
+}
+#prodName{
+	float: left;
+  width: 100%;
+  font-size: 0.8rem;
+  font-family: Calibri;
+  margin-top: 2px;
+  margin-bottom: 0px;
+	color:white;
+	text-align: center
+}
+#seekbar{
+	
+	float: left;
+	width: 91%;
+	margin-left: 21px;
+	margin-bottom: 0px;
+}
+#playerTime{
+	
+	float: left;
+	font-family: Calibri;
+	font-weight: bolder;
+	color: white;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	margin-left: 5px;
+}
+#controlsSection{
+	
+}
+#prevTrack{
+	
+	margin-left: 46.8%;
+}
+#playPauseBtn{
+	
+	float: left;
+	width: 35px;
+	margin-top: 5px;
+	margin-left: 9px;
+}
+#nextTrack{
+	
+}
+.buySection{
+	
+	float: left;
+	width: 9%;
+	background: linear-gradient(180deg,#ada0a0 30%, #494545 70%);
+	margin-left: 2px;
+	height: 62px;
+	opacity: 1;
+}
+
+.listObject{
+	float: left;
+	width: 96%;
+	margin-left: 2%;
+	height: 117px;
+	box-shadow: 0px 2px 7px black;
+	border-radius: 12px;
+	margin-top: 7px;
+	transition: all linear 70ms;
+	overflow: hidden;
+}
+.listObject2{
+	
+	float: left;
+	width: 96%;
+	margin-left: 2%;
+	box-shadow: 0px 2px 7px black;
+	border-radius: 12px;
+	margin-top: 1%;
+	overflow: hidden;
+}
+.listMenuBtn{
+	float: right;
+	width: 20px;
+	margin-right: 8px;
+	margin-top: 5px;
+}
+.artworkHolder{
+	
+	float: left;
+	width: 90px;
+	margin-left: 9px;
+	height: 90px;
+	border-radius: 12px;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin-top: 14px;
+}
+.artworkHolderTrack{
+	
+	float: left;
+	width: 128px;
+	height: 100%;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin: -1px;
+}
+.playsIndicator{
+	float:left;
+	width: 16px;
+	margin-left: 0%;
+	margin-top: 2px;
+}
+.playsCount{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 14px;
+	margin-left: 8px;
+	margin-top: 1px;
+	margin-bottom: 0px;
+}
+.likesIndicator{
+	float:left;
+	width: 16px;
+	margin-left: 2%;
+	margin-top: 1px;
+}
+.likesCount{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 14px;
+	margin-left: 8px;
+	margin-top: 1px;
+	margin-bottom: 0px;
+}
+.linkBtn{
+	float:left;
+	width: 16px;
+	margin-left: 2%;
+	margin-top: 1px;
+}
+.getLink{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 14px;
+	margin-left: 8px;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+
+
+
+.artworkHolder2{
+	float: left;
+	width: 80px;
+	margin-left: 9px;
+	height: 80px;
+	border-radius: 12px;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin-top: 8px;
+}
+.artworkImage{
+	
+	float: left;
+	width: 100%;
+	height: 100%;
+}
+.detailsSection{
+	
+	float: left;
+	width: 80%;
+	margin-left: 21px;
+	height: 100%;
+	background: none;
+}
+.detailsSection2{
+	
+	float: left;
+	width: 89%;
+	margin-left: 21px;
+	height: 100%;
+	background: none;
+}
+
+#profileImageHolder{
+	float:left;
+	width: 100px;
+	height: 100px;
+	margin-left: 3%;
+	margin-top: 2%;
+	border-radius: 50px;
+	box-shadow: 0px 0px 7px black;
+	overflow: hidden
+}
+
+#bty{
+	height:100%;
+	background: none;
+	border-left: 1px solid grey;
+	margin-left: 3%;
+	opacity: 1;
+}
+
+
+
+.beatPrice{
+	
+	float: left;
+	font-size: 22px;
+	color: white;
+	font-weight: bolder;
+	width: 100%;
+	text-align: center;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	text-shadow: 0px 2px 3px black;
+}
+.buyNowBtn{
+	
+	float: left;
+	border-radius: 20px;
+	height: 26px;
+	margin-top: 5px;
+	margin-left: 9%;
+	border: 3px solid white;
+	background: none;
+	color: white;
+	font-weight: bolder;
+	width: 83%;
+}
+.beatPrice2{
+	
+	float: left;
+	font-size: 1.1rem;
+	color: black;
+	font-weight: bolder;
+	width: 100%;
+	text-align: center;
+	margin-top: 28px;
+	margin-bottom: 0px;
+	font-family: Calibri
+}
+.buyNowBtn2{
+	
+	float: left;
+	border-radius: 20px;
+	height: 26px;
+	margin-top: 5px;
+	margin-left: 12%;
+	border: 3px solid black;
+	background: none;
+	color: black;
+	font-weight: bolder;
+	width: 114px;
+	font-family: Calibri
+}
+#playerBty{
+	margin-left: 35%;
+	padding-bottom: 1%;
+	margin-top: 1px;
+	height: 47px;
+	opacity: 0
+}
+
+/*Sections*/
+
+#mainPage{
+	float: left;
+	display: block;
+	opacity: 1;
+	overflow-y: scroll;
+}
+
+#specificBeatWindow{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#customBeatStore{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#customOrdersInput{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#customOrdersCollect{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#clientHistory{
+	float: left;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+}
+#zambianOffer{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#intlOffer{
+	float: left;
+	display: none;
+	opacity: 0
+}
+
+/*Custom Store Section*/
+#cs-top-header{
+	float:left;
+	background: grey;
+	width: 100%;
+	box-shadow: 0px 2px 3px black;
+	background: linear-gradient(180deg, #cfcab7 80%,#f5f5dc 100%);
+	display: block;
+	opacity: 1;
+}
+#profileImageHolder{
+	float:left;
+	width: 100px;
+	height: 100px;
+	margin-left:10px;
+	margin-top:10px;
+	border-radius:50px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden
+}
+#profileImage{
+	width: 100%;
+	height: 100%
+}
+#producerName{
+	
+	float:left;
+	font-weight: bolder;
+	font-size: 25px;
+	text-shadow: 0px 2px 3px black;
+	color: white;
+	
+	width: 86%;
+	margin-left: 1%;
+	margin-bottom: 0px;
+}
+.metricBtn{
+	float:left;
+	width: 20px;
+	margin-left: 36px;
+	margin-top: 21px;
+}
+.metricsText{
+	float:left;
+	color:white;
+	font-size: 1.2rem;
+	font-weight: bold;
+	margin-left: 7px;
+	margin-bottom: 1%;
+}
+#playAllSect{margin-top: 13px;float: left;width: 12%;}
+#playAllIcon{float: left;width: 30px;margin-left: 8%;}
+#playAllBtn{float: left;color: white;text-shadow: 0px 0px 3px black;font-weight: bold;margin-top: 5px;margin-left: 8px;}
+#metrics{float: left;width: 100%;margin-top: -15px;}
+#voteIcon{margin-left: 10%;}
+#votesCount{text-shadow: 0px 0px 6px black;}
+#playsIcon{}
+#playsCount{text-shadow: 0px 0px 6px black;}
+#connectIcon{}
+#connectBtn{text-shadow: 0px 0px 5px black;}
+#prod-menuBtn{
+	float: right;
+	width: 30px;
+	margin-right: 2%;
+	margin-top: 10px;
+}
+#editProfileimageHolder{
+	float:left;
+	width: 20px;
+	height: 20px;
+	border-radius: 9px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden;
+	position: fixed;
+	margin-left: 8%;
+	margin-top: 6%;
+	background: white;
+}
+#editProfileImage{
+	width: 18px;
+	height: 18px;
+	margin-left: 2px;
+}
+/*Client Section*/
+#client-header-section{
+	float:left;
+	width: 100%;
+	background:linear-gradient(180deg, #cfcab7 30%,#f5f5dc 50%);
+	height: 121px;
+	box-shadow: 0px 2px 7px black;
+	display: none;
+	opacity: 0;
+}
+#client-profileImageHolder{
+	float:left;
+	overflow:hidden;
+	height: 80px;
+	width: 80px;
+	border-radius: 50px;
+	box-shadow: 0px 2px 7px black;
+	margin-top: 1%;
+	margin-left:2%
+}
+#client-profileImage{
+	float:left;
+	width:100%;
+	height: 100%
+}
+#clientName{
+	float:left;
+	color: white;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	margin-top: 2.5%;
+	margin-left: 2%;
+	text-shadow: 0px 2px 4px black;
+}
+#client-menu-btn{
+	float: right;
+	margin-right: 1%;
+	margin-top: 3%;
+	width: 30px;
+}
+#client-category-section{
+	float:right;
+	width: 13%;
+}
+#client-cat-drop-down{
+	float:right;
+	width: 27px;
+	margin-right: 14%;
+	margin-top:9%;
+}
+#client-cat-text{
+	float: right;
+	margin-right: 5%;
+	font-weight: bold;
+	color: black;
+	font-size: 1.0rem;
+	margin-top: 23px;
+}
+#client-cat-drop-downx{
+	float:right;
+	width: 27px;
+	margin-right: 14%;
+	margin-top:9%;
+}
+#client-cat-textx{
+	float: right;
+	margin-right: 5%;
+	font-weight: bold;
+	color: black;
+	font-size: 1.0rem;
+	margin-top: 23px;
+}
+#client-history-list{
+	float:left;
+	width: 100%;
+	background:none;
+	display: none;
+}
+
+/*Ad Controller*/
+.addSection{
+	width:100%;
+	float:left;
+	margin-top:2%;
+}
+.addSection2{
+	width:100%;
+	float:left;
+	margin-top:7px;
+}
+
+#closeBtn{
+	float:left;
+	margin-left: 1%;
+	margin-top: 2%;
+	width: 45px;
+	display: none;
+}
+#closeBtnTwo{
+	float:left;
+	margin-left: 1%;
+	margin-top: 2%;
+	width: 45px;
+}
+#adMobSection{
+	float:left;
+	width: 60%;
+	display: block;
+	opacity: 1;
+	border-radius:12px;
+	box-shadow: 0px 0px 7px black;
+	margin-left:20%;
+	margin-top:2%;
+	position: fixed;
+	z-index: 11;
+}
+#admobCountSection{
+	float: left;
+	position:fixed;
+	background: gray;
+	color:white;
+	height: 40px;
+	width: 100px;
+	margin-left: 47%;
+}
+#adMobSecondCount{
+	width: 100%;
+	font-align:center;
+	text-shadow: 0px 0px 1px black;
+	margin-top: 10px;
+	margin-left: 15px;
+	font-weight: bolder;
+	color: white;
+}
+#orderSct{
+	float:right;
+	width: 15%;
+}
+#orderIcon{
+	float:right;
+	margin-right:15%;
+	width: 30px
+}
+#orderBtn{
+	float:right;
+	margin-right:2%;
+	color: white;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-right: 6%;
+	text-shadow: 0px 0px 8px black;
+	margin-bottom: 0px;
+}
+#editSect{
+	float:left;
+	margin-left:82%;
+	width: 18%;
+	display: none;
+}
+#editIcon{
+	float:right;
+	margin-right:15%;
+	width: 14px;
+	margin-top: 8px;
+}
+#editBtn{
+	float:right;
+	margin-right:2%;
+	color: white;
+	font-weight: bolder;
+	margin-top: 2%;
+	font-size: 20px;
+	margin-top: 7px;
+	margin-bottom: 3px;
+	text-shadow: 0px 0px 3px black;
+}
+
+#xee{
+	margin-left: 2%;
+	box-shadow: 0px 2px 3px black;
+	width: 162px;
+	height: 300px;
+	margin-top: opx;
+}
+#paymentSelectorSection{
+	
+	float: right;
+	width: 78%;
+	background: white;
+	display: none;
+	opacity: 0;
+	margin-top: -28%;
+	margin-right: 0%;
+	height: 99%;
+	overflow-y: scroll;
+}
+#paymentDetailsSection{
+	float:right;
+	width: 76%;
+	display: block;
+	opacity: 1;
+	margin-top: -25%;
+	height: 99%;
+	overflow-y: scroll;
+	margin-right: 1%;
+	overflow-x: hidden;
+}
+
+#payment-profile-image-holder{
+	width: 100px;
+	height: 100px;
+	border-radius: 50px;
+	box-shadow: 0px 2px 3px black;
+	float: left;
+	overflow: hidden;
+	margin-left: 42%;
+	margin-right: 45%;
+}
+#payment-profile-image{
+	width: 100%;
+	height: 100%
+}
+#payment-profile-ins{
+	float:left;
+	text-align: center;
+	color:grey;
+	margin-top:15px;
+	margin-bottom: 0px;
+	font-size: 1.0rem;
+	margin-left: 37%;
+	margin-right: 37%;
+}
+#selectOptionHeader{
+	width: 100%;
+	font-size: 1.0rem;
+	color: grey;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom:0px
+}
+
+.paymentOptionHolder{
+	float:left;
+	width: 140px;
+	height: 140px;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 2%;
+	margin-top: 5%;
+}
+.paymentOptionBtn{
+	float: left;
+	width: 100%;
+	height: 100%
+}
+#atmHolder{
+	margin-left: 24%;
+}
+#mtnHolder{
+	margin-right: 0%;
+}
+#amountDueHeader{
+	float: left;
+	font-weight: bolder;
+	font-size: 2.2rem;
+	margin-left: 19%;
+	margin-bottom: 0px;
+	margin-top: 37px;
+}
+#amountDueValue{
+	float: left;
+	font-weight: bolder;
+	font-size: 3.0rem;
+	margin-left: 2%;
+	color: #b88b45;
+	margin-top: 28px;
+	margin-bottom: 0px;
+}
+#transactionNarration{
+	float:left;
+	width:60%;
+	margin-left: 20%;
+	margin-bottom: 0px;
+	margin-top: 1%;
+}
+.signUpBtn{
+	width: 30%;
+	margin-left: 35%;
+	height: 38px;
+	color: white;
+	background: linear-gradient(180deg, blue 30%, #5d5dff 80%);
+	border-radius: 19px;
+	margin-top: 2%;
+	margin-right: 30%;
+	margin-bottom: 12%;
+}
+#payment_details_ins{
+	float:left;
+	width: 100%;
+	color:#b88b45;
+	text-align: center;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	margin-top: 1%;
+	margin-bottom: 0px
+}
+#payment_details_note{
+	float: left;
+	width: 60%;
+	font-size: 0.8rem;
+	margin-left: 20%;
+	text-align: center;
+	margin-top: 1%;
+	margin-right: 20%;
+}
+.inputField{
+	float:left;
+	width: 80%;
+	margin-left:10%;
+	margin-top: 2%;
+	height: 6%;
+}
+#dobSection{
+	float:right;
+	margin-right: 14%;
+}
+#mainDateText{
+	float: right;
+	font-weight: bolder;
+	margin-bottom: 0px;
+	margin-left: 20%;
+}
+#mainDateIns{
+	float: right;
+	font-weight: lighter;
+	margin-top: 0px;
+	color:grey;
+	font-size:0.9rem;
+	margin-right: ;
+}
+#countryBtnHolder{
+	float: left;
+	background: linear-gradient(180deg, blue 30%, #5d5dff 80%);
+	border-radius: 15px;
+	height: 30px;
+	margin-left: 10%;
+	margin-top: 2%;
+	width: 34%;
+}
+#countryBtn{
+	color: white;
+	width: 100%;
+	text-align: center;
+	margin-top: 4px;
+	margin-bottom:0px;
+}
+#selectDateHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 69%;
+	width: 43%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+}
+#prefCurrencyHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 10%;
+	width: 43%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+}
+#customBeatTransHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 10%;
+	width: 43%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+	margin-right: 40%;
+}
+.searchSection{
+	float:left;
+	width: 100%;
+	height: 41px;
+	background: black;
+	margin-top: 0px;
+}
+.searchSection2{
+	float:left;
+	width: 100%;
+	height: 38px;
+	background: black;
+}
+.searchField{
+	width: 65%;
+	float: left;
+	margin-left: 16%;
+	margin-top: 6px;
+	height: 58%;
+}
+.searchInitBtn{
+	float:left;
+	width:21px;
+	height:21px;
+	margin-top: 11px;
+	margin-left: 9px;
+}
+
+#beatUploadWindow{
+	float:left;
+	width: 50%;
+	height: 87%;
+	box-shadow: 0px 0px 3px black;
+	border-radius: 12px;
+	background: white;
+	margin-left: 22%;
+	margin-top: 3%;
+	overflow-y: scroll;
+	overflow-x: hidden;
+	display: none;
+	opacity: 0;
+	position: fixed;
+	z-index: 11;
+}
+.inputField{
+	float:left
+}
+.inputHeader{
+	float:left;
+	width: 80%;
+	color: #b88b45;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	margin-left: 10%;
+}
+.inputHeader3{
+	float:left;
+	width: 80%;
+	color: #b88b45;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 1.5rem;
+	margin-left: 1%;
+}
+.inputHeader2{
+	float:left;
+	width: 80%;
+	color: grey;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 0.8rem;
+	margin-left: 10%;
+	margin-top: 2px
+}
+#instrumentsSelectedSection{
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top: 2%;
+}
+.vibeInsObj{
+	float:left;
+	height: 30px;
+	background: grey;
+	border-radius: 16px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 1%;
+	margin-top: 1%;
+	margin-bottom: 1%;
+}
+.vibeInsRemove{
+	float:left;
+	height: 28px;
+	width: 28px;
+	margin-left: 3px;
+	background: white;
+	border-radius: 50%;
+	margin-top: 2px;
+	box-shadow: 0px 1px 3px black;
+}
+.vibeInsText{
+	float:left;
+	margin-top: 6px;
+	margin-bottom: 0px;
+	margin-left: 9px;
+	margin-right: 16px;
+	color: white;
+	font-weight: bold;
+}
+.vibeInsObj2{
+	float:left;
+	height: 22px;
+	background: grey;
+	border-radius: 11px;
+}
+.vibeInsRemove2{
+	float:left;
+	height: 17px;
+	width: 17px;
+	margin-left: 2px;
+	border-radius: 8.5px;
+	background: white;
+	box-shadow: 0px 0px 2px black;
+	margin-top: 2px;
+}
+.vibeInsText2{
+	float:left;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	margin-left: 4px;
+	margin-right: 16px;
+	color: white;
+	font-weight: bold;
+	font-size: 15px;
+}
+
+
+.list-track-title{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: #b88b45;
+	font-size: 19px;
+	margin-top: 4px;
+	margin-bottom:0px
+}
+.list-track-producers{
+	float: left;
+  width: 100%;
+  color: grey;
+  font-size: 1.0rem;
+	margin-top: 1px;
+	margin-bottom:0px
+}
+.list-vibes-container{
+	float:left;
+	width: 100%;
+}
+.list-instruments{
+	float:left;
+	width: 100%;
+	font-size: 16px;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+.list-command-buttons{
+	float:left;
+	width: 100%;
+}
+.request-changes-btn{
+	float:right;
+	border: 1px solid darkgreen;
+	color: darkgreen;
+	background: none;
+	font-size: 15px;
+	margin-right: 9px;
+}
+
+.fileNameDsp{
+	float:left;
+	width:60%;
+	margin-left:10%;
+	border: 1px solid black;
+	border-radius: 12px;
+	margin-top: 7px;
+}
+.fileNameText{
+	float:left;
+	margin-top: 4px;
+	margin-bottom: 4px;
+	margin-left: 8px;
+}
+#fileUploadBtn{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 20px;
+	border: none;
+	box-shadow: 0px 2px 5px black;
+	margin-left: 30%;
+	margin-top: 3%;
+	margin-bottom: 3%;
+	background: #b88b45;
+	color: white;
+	font-size: 15px;
+	font-weight: bolder;
+}
+.browseBtn{
+	float:left;
+	width: 20%;
+	height: 30px;
+	border-radius: 15px;
+	margin-top: 7px;
+	margin-left: 10px;
+	background: none;
+	border: solid 4px black;
+	font-weight: bolder;
+}
+
+#sp-artworkHolder{
+	float:left;
+	width: 250px;
+	height: 250px;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 5%;
+	overflow: hidden
+}
+#sp-details-section{
+	float:left;
+	width: 46%;
+	background:none;
+	margin-left: 4%;
+	height: 92%;
+	margin-top: 1%;
+}
+
+.sp-detail{
+	float:left;
+	width:80%;
+	margin-bottom: 0px;
+	margin-left: 1%;
+	margin-top: 0%;
+}
+
+#sp-vibes-dsp{
+	width:80%;
+	float:left;
+	margin-left: 1%;
+	margin-top: 5px;
+}
+
+#sp-ins-dsp{
+	width:80%;
+	float:left;
+	margin-left: 1%;
+	margin-top: 5px;
+}
+#sp-x1{
+	float:left;
+	width: 19%;
+	margin-left: 4%;
+}
+#sp-priceHeader{
+	 font-size: 1.2rem;
+	 margin-bottom: 0px;
+}
+#sp-priceValue{
+	 font-size: 1.8rem;
+	 width: 100%;
+	 float: left;
+	 margin-bottom: 0px;
+	 margin-top: 0px;
+	 font-weight: bolder;
+}
+#sp-buy-now{
+	float:left;
+	width: 70%;
+	height: 40px;
+	border-radius: 20px;
+	background: #b88b45;
+	border: none;
+	box-shadow: 0px 2px 6px black;
+	margin-top: 4%;
+}
+#sp-preview{
+	float:left;
+	width: 70%;
+	height: 40px;
+	border-radius: 20px;
+	background: #b88b45;
+	border: none;
+	box-shadow: 0px 2px 6px black;
+	margin-top: 1%;
+}
+.sp-prev-play{
+	float:left;
+	width: 30px;
+	margin-left:1%;
+	margin-top:2%;
+}
+.sp-prev-text{
+	float:left;
+	font-weight:bold;
+	color:white;
+	font-size: 24px;
+	margin-left:18%;
+	margin-top:2%;
+}
+#uploadHeader{
+	margin-left: 41%;
+}
+#adSection3{
+	float: left;
+	width: 18%;
+	margin-top: 9%;
+}
+#sp-artwork{
+	width: 100%;
+	height: 100%
+}
+#lower-container{
+	width: 100%;
+	overflow-y: scroll;
+	float:left;
+	height: 75%;
+}
+/*Menus*/
+#nonUserMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+#userPresentMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0;
+}
+#producerMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+#profileMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+.menu-item{
+	float: left;
+	width: 100%;
+	font-size: 1.0rem;
+	color: black;
+	font-family: Calibri;
+	margin-top: 15px;
+}
+.menu-item:hover{
+	font-size: 1.5rem;
+	color: #b88b45;
+}
+.menuHolder{
+	list-style-type: none
+}
+.initiator-profile-image-holder{
+	
+	float: left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 36%;
+	margin-top: 0px;
+	overflow: hidden
+}
+.initiator-profile-image{
+	float: left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden
+}
+.cashLogo{
+	
+	float:left;
+	width: 40px;
+	height: 40px;
+	margin-top: 20px;
+	margin-left: 6%;
+	
+}
+.responder-profile-image-holder{
+	width: 80px;
+	height: 80px;
+	border-radius: 50px;
+	float: left;
+	margin-top: 0px;
+	margin-left: 6%;
+}
+.initiator-profile-image{
+	width: 100%;
+	height: 100%;
+}
+.header-tags{
+	width: 100%;
+	float:left
+}
+.initiator-tag{
+	float:left;
+	text-align: center;
+	width: 109px;
+	margin-left: 35%;
+	margin-top: 0px;
+}
+.responder-tag{
+	float:left;
+	text-align: center;
+	width: 108px;
+	margin-left: 13%;
+	margin-top: 0px;
+}
+.greyDivider{
+	float:left;
+	width: 100%;
+	height:2px;
+	background: grey
+}
+#cashLogo{
+	float:left;
+	width: 100px;
+	height: 100px;
+	margin-left:5%
+}
+.order-details-section{
+	float:left;
+	width: 100%;
+	height: 57%;
+	overflow-y: scroll
+}
+.ins-selected-header{
+	float:left;
+	margin-bottom:0px;
+	margin-top: 23px;
+	margin-left: 3%;
+	font-weight: bolder;
+	
+	color: #b88b45;
+	margin-right: 84%;
+	font-size: 24px;
+}
+.ins-selected-header2{
+	float:left;
+	margin-bottom:0px;
+	margin-top: 24px;
+	margin-left: 3%;
+	font-weight: bolder;
+	
+	color: #b88b45;
+}
+.custom-order-instructions-input{
+	float:left;
+	width: 96%;
+	height:45%;
+	margin-top:8px;
+	margin-left: 2%
+}
+.customOrdersNote{
+	float:left;
+	width: 100%;
+	color:gray;
+	margin-top: -2%;
+	font-weight: bold;
+	text-align: center;
+	margin-bottom: 0px;
+	font-size: 0.9rem;
+}
+.contact-details-holder{
+	width: 100%;
+	float:left
+}
+.xxx3{
+	float:right;
+	width: 20px;
+	margin-right: 2%;
+	margin-top: 1%;
+}
+#producer-reach-out{
+	float:right;
+	margin-top: 15px;
+	margin-right: 1%;
+	font-weight: bold;
+}
+#completeCustomOrder{
+	float:left;
+	width: 20%;
+	height: 40px;
+	border-radius: 20px;
+	box-shadow: 0px 2px 3px black;
+	color:white;
+	border: none;
+	margin-left:40%;
+	margin-top: 7%;
+	margin-bottom: 5%;
+	background: #b88b45;
+}
+.ins-collection-details{
+	float:left;
+	width: 100%;
+	height: 61%;
+	overflow-y:scroll;
+	overflow-x: hidden;
+}
+#files-available{
+	float:left;
+	width:100%;
+	margin-top: 1%;
+}
+#files-availablex{
+	float:left;
+	width:100%;
+	margin-top: 1%;
+	margin-bottom: 2%;
+}
+.fileActualIcon{
+	float:left;
+	width: 88px;
+}
+.fileFormatText{
+	float:right;
+	background: #b88b45;
+	font-size: 18px;
+	font-weight: bold;
+	margin-top: -13px;
+	width: 47px;
+	text-align: center;
+	margin-bottom: 0px;
+}
+.fileActualIconx{
+	float:left;
+	width: 88px;
+}
+.fileFormatTextx{
+	float:right;
+	background: #b88b45;
+	font-size: 18px;
+	font-weight: bold;
+	margin-top: -13px;
+	width: 47px;
+	text-align: center;
+	margin-bottom: 0px;
+}
+#x34{
+	margin-right: 88%;
+}
+.fileIcon{
+	float:left;
+	width: 88px;
+	margin-left: 2%;
+}
+.fileIconx{
+	float:left;
+	width: 88px;
+	margin-left: 2%;
+}
+.file-uploaded-name{
+	float:left;
+	font-size: 20px;
+	color: #b88b45;
+	font-weight: bold;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 90%;
+}
+.file-uploaded-date{
+	float:left;
+	font-size: 16px;
+	color: grey;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 90%;
+}
+.file-uploaded-namex{
+	float:left;
+	font-size: 20px;
+	color: #b88b45;
+	font-weight: bold;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 90%;
+}
+.file-uploaded-datex{
+	float:left;
+	font-size: 16px;
+	color: grey;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 90%;
+}
+#downloadBtn{
+	float:left;
+	width: 40px;
+	margin-left: 30%;
+	margin-top: 2%
+}
+.downloadSection{
+	float:left;
+	width: 100%;
+	margin-top: 2%;
+	margin-bottom: 9%;
+}
+#downloadBtn{
+	width: 47px;
+	float:left;
+	margin-left: 40%;
+	margin-top: 0px;
+}
+#downloadBtnText{
+	float:left;
+	margin-top: 8px;
+	margin-bottom: 0px;
+	margin-left: 2%;
+	font-weight: bolder;
+	font-size: 24px;
+	color: #b88b45;
+}
+.order-number{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	margin-bottom: 0px;
+	margin-top: 2px;
+	margin-left: 3%;
+	font-size: 25px;
+}
+
+#currencySelectorWindow{
+	float:left;
+	width: 30%;
+	height: 64%;
+	margin-top: 273%;
+	margin-left: 35%;
+	display: none;
+	opacity: 0;
+	position: fixed;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	overflow-y: scroll;
+	z-index: 18;
+}
+
+#currencySelectHeader{
+	float:left;
+	width: 100%;
+	margin-top: 14px;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-weight: bolder;
+	text-align: center;
+}
+
+#currencyList{
+	float: left;
+	width: 100%;
+	height: 84%;
+	list-style-type: none;
+	padding: 0px;
+}
+
+.currency-list-item{
+	float:left;
+	width: 100%;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	font-family: Calibri;
+}
+
+#processCompleteWindow{
+	float:left;
+	width: 50%;
+	height: 89%;
+	margin-left: 25%;
+	margin-top: 200%;
+	position: fixed;
+	z-index: 11;
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0px 2px 7px black;
+	opacity: 0;
+	display: none;
+}
+#okayImage{
+	float:left;
+	width: 118px;
+	margin-top: 2%;
+	margin-left: 42%;
+}
+#message{
+	float:left;
+	width: 90%;
+	text-align: center;
+	color: #b88b45;
+	margin-left:5%;
+	font-size: 18px
+}
+#specialCode{
+	float:left;
+	float:left;
+	width: 90%;
+	text-align: center;
+	color: black;
+	margin-left:5%;
+	font-size: 24px;
+	font-weight: bolder;
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+#processDoneBtn{
+	float:left;
+	width: 30%;
+	text-align: center;
+	background: #b88b45;
+	margin-left:35%;
+	font-size: 24px;
+	color:white;
+	height: 40px;
+	border-radius: 20px;
+	margin-top: 2%;
+}
+#priceInputSection{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+#actualPriceSection{
+	float: left;
+	width: 300px;
+	margin-left: 62px;
+}
+#priceInput{
+	float:left;
+	height: 40px;
+	border-left: none;
+	border-right: none;
+	border-top: none;
+	border-bottom: 2px solid black;
+	margin-left: 2%;
+}
+#priceDropDown{
+	float:left;
+	width: 30px;
+	margin-top: 17px;
+	margin-left: 9px;
+}
+#freeBeatSect{
+	float: right;
+	margin-right: 8%;
+	width: 149px;
+	margin-top: 19px;
+}
+#freeBeatSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#freeBeatActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#currencyDsp{
+	float:left;
+	font-weight: bold;
+	font-size: 20px;
+	color: black;
+	margin-left: 6px;
+}
+#freeBeatIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 20px;
+	color: black;
+	margin-top: 2px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#pIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#pSect{
+	float: right;
+	margin-right: 4%;
+	width: 204px;
+	margin-top: 19px;
+}
+#pSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#pActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+
+#zIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+	margin-left: 3%;
+}
+#zSect{
+	float: left;
+	margin-left: 8%;
+	width: 240px;
+	margin-top: 19px;
+}
+#zSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#zActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#tsSect{
+	float: right;
+	margin-right: 4%;
+	width: 204px;
+	margin-top: 19px;
+}
+#tsSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#tsActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#tsIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#agreeSection{
+	float:left;
+	width: 100%;
+	margin-top:2%
+}
+#agreeSect{
+	float: right;
+	margin-right: 4%;
+	width: 400px;
+	margin-top: 19px;
+}
+#agreeIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#agreeSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#agreeActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#addStemsSection{
+	float: right;
+	margin-right: 0%;
+	width: 300px;
+	margin-top: 19px;
+}
+#addStemsSect{
+	float: right;
+	margin-right: 8%;
+	width: 219px;
+	margin-top: 19px;
+}
+#addStemsIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 4px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#addStemsSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#addStemsActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#noInstrumentalHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: gray;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	display: none;
+}
+#noInstrumentalHeader2{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: gray;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	display: none;
+}
+#loginWndow{
+	float:left;
+	border-radius: 12px;
+	margin-top: 300%;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	width: 50%;
+	height: 55%;
+	opacity: 0;
+	display: none;
+	margin-left: 22%;
+	position: fixed;
+	z-index: 14;
+}
+
+#loginIns{
+	float:left;
+	width: 100%;
+	font-size: 18px;
+	color: grey;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom: 0px
+}
+.loginInputField{
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top: 24px;
+	border-radius: 12px;
+	border: 1px solid black;
+	height: 40px;
+}
+#loginInit{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 12px;
+	background: #b88b45;
+	margin-left: 30%;
+	color: white;
+	font-weight: bolder;
+	font-size: 18px;
+	margin-top: 6%;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+}
+#forgotBtn{
+	float:left;
+	width: 100%;
+	margin-top: 4%;
+	text-align: center;
+	color: #b88b45;
+	font-weight: bold;
+}
+#credIns{
+	float:left;
+	width: 100%;
+	font-size: 16px;
+	color: grey;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 3%;
+	margin-bottom: 0px
+}
+#changeCredentialsWindow{
+	float:left;
+	border-radius: 12px;
+	margin-top: 300%;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	width: 50%;
+	height: 55%;
+	opacity: 0;
+	display: none;
+	margin-left: 22%;
+	position: fixed;
+	z-index: 14;
+}
+#credentialsProceed{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 12px;
+	background: #b88b45;
+	margin-left: 30%;
+	color: white;
+	font-weight: bolder;
+	font-size: 15px;
+	margin-top: 6%;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	font-family: Calibri;
+}
+
+#secondField{
+	display: none
+}
+#cartMenu{
+	float:left;
+	width: 100%
+}
+#producerTrackMenu{
+	float:left;
+	width: 100%
+}
+#shoppingCartHolder{
+	float:left;
+	width: 70px;
+	height: 70px;
+	position: fixed;
+	margin-left: 94.5%;
+	border-radius: 50px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	background: white;
+	z-index: 19;
+	margin-top: 35%;
+}
+#shoppingCartBtn{
+	width: 46px;
+	margin-left: 10px;
+	margin-top: 10px;
+}
+
+#shopCartTotalHeader{
+	float:right;
+	font-weight: bolder;
+	color: #b88b45;
+	font-size: 2pc;
+	font-family: Calibri;
+	margin-right: 2%;
+	margin-top: 13px;
+	margin-bottom: 0px;
+	margin-left: 80%;
+}
+#shopCartTotalValue{
+	float:right;
+	font-weight: bolder;
+	color: black;
+	font-size: 3pc;
+	font-family: Calibri;
+	margin-right: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 80%;
+}
+#shopCartList{
+	float:left;
+	width: 100%;
+	margin-top: 2%;
+}
+#shopCartProceed{
+	float:left;
+	width: 20%;
+	height: 40px;
+	border-radius: 12px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	background: #b88b45;
+	color: white;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-bottom: 2%;
+	margin-left: 40%;
+}
+#shopCartSection{
+	float:left;
+	width: 100%;
+	opacity: 0;
+	display: none;
+	overflow-y: scroll;
+}
+.previousPage{
+	float:left;
+	width: 30px;
+	margin-top: 8px;
+	margin-left: 7px;
+}
+#aboutUsSection{
+	float: left;
+	width: 65%;
+	height: 70%;
+	margin-top: 3%;
+	margin-left: 17.5%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+	background: white;
+}
+#aboutUsHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	color: #b88b45;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom: 0px;
+}
+#aboutUsDivider{
+	float: left;
+	width: 80%;
+	height: 3px;
+	border-radius: 1.5px;
+	margin-left: 10%;
+	margin-top: 2%;
+	background: #b88b45;
+}
+#aboutUsContent{
+	float:left;
+	width: 80%;
+	font-size: 16px;
+	color: black;
+	margin-left: 10%;
+}
+#signature{
+	float:left;
+	width: 100px;
+	margin-right: 11%;
+	margin-left: 12%;
+	margin-top: 7%;
+}
+#founderImageHolder{
+	float:right;
+	width: 30%;
+}
+#founderFrame{
+	float:left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden;
+	margin-left: 20%;
+}
+#founderImage{
+	float:left;
+	width: 100%;
+	height: 100%
+}
+#founderName{
+	float: left;
+	text-align: center;
+	font-size: 16px;
+	color:#b88b45;
+}
+
+#prefCurrencySection{
+	float:left;
+	width: 100%;
+}
+#customBeatTransSection{
+	float:left;
+	width: 100%;
+}
+#prefCurrencyDropDown{
+	float:left;
+	width: 20px;
+	margin-left: 10%;
+	margin-top: 2%;
+}
+#prefCurrencyText{
+	float:left;
+	font-weight: bolder;
+	color: black;
+	font-size: 20px;
+	margin-left: 1%;
+	margin-top: 13px;
+	margin-bottom: 0px;
+}
+#customBeatTransInpu{
+	
+	float:left;
+	height: 40px;
+	width: 100px;
+	border-bottom: 1px solid black;
+	font-weight: bold;
+	font-size: 24px
+}
+#customBeatTransCurrencyText{
+	float:left;
+	font-weight: bolder;
+	color: black;
+	font-size: 20px;
+	margin-left: 1%;
+	margin-top: 13px;
+	margin-bottom: 0px;
+}
+#tcBtn{
+	color:#b88b45
+}
+
+#termsAndConditions{
+	float: left;
+	width: 65%;
+	height: 85%;
+	margin-top: 3%;
+	margin-left: 17.5%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+	background: white;
+	position: fixed;
+	z-index: 18
+}
+#tcHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	color: #b88b45;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom: 0px;
+}
+#tcDivider{
+	float: left;
+	width: 80%;
+	height: 3px;
+	border-radius: 1.5px;
+	margin-left: 10%;
+	margin-top: 2%;
+	background: #b88b45;
+}
+#tcContent{
+	float:left;
+	width: 80%;
+	font-size: 16px;
+	color: black;
+	margin-left: 10%;
+}
+#timveka{
+	float:left;
+	width: 120px;
+	margin-left: 2%;
+	margin-top: 20px;
+	margin-left: 40%;
+}
+#emContainer{
+	float:left;
+	width:100%;
+	background:black;
+	margin-top: -24%;
+	overflow: hidden;
+}
+#eventMarketerPage{
+	width: 100%;
+	height:82%;
+	display: none;
+	opacity:0;
+	overflow-y: scroll;
+}
+#emBackground{
+	float:left;
+	background:white;
+	width: 100%;
+	z-index: 1;
+	height: 62.5%;
+}
+#eventVideoDsp{
+	float:left;
+	width:90%;
+	margin-left:4.5%;
+	margin-top:3%;
+}
+#eventThumnail{
+	float:left;
+	width: 101%;
+	height: 421px;
+	background: lightgrey;
+	margin-top: -25%;
+	display: block;
+}
+#startEventVideo{
+	float:left;
+	z-index: 2;
+	width: 44px;
+	display: block;
+	opacity: 1;
+	margin-left: 49%;
+	margin-top: -14%;
+}
+#buyTicketNowContainer{
+	float:left;
+	margin-left:44%;
+	width:13%;
+	height:60px;
+	background: linear-gradient(180deg, #cfcab7 30%,#f5f5dc 50%);
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	margin-top: -4%;
+	z-index: 3;
+}
+#buyTicketNowIcon{
+	float:left;
+	margin-left:5%;
+	width:37px;
+	margin-top: 11px;
+}
+#buyTicketNowText{
+	float:left;
+	width: 65%;
+	margin-left:5%;
+	font-weight: bolder;
+	color:white;
+	text-shadow: 0px 2px 3px black;
+	text-align:center;
+	padding: 0px;
+	margin-top: 17px;
+}
+#emDetailsSect{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: #a9964e;
+	font-weight: bolder;
+	font-size: 24px;
+	margin: 0px;
+	margin-top: 0px;
+	padding: 0px;
+}
+#eventNameText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	font-weight: bolder;
+	color: #b88b45;
+	margin-bottom: 3px;
+}
+#eventDescriptionText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:lighter;
+	font-size: 16px;
+	margin-top: 0px;
+}
+#eventLocationHeader{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:bolder
+}
+#eventLocationText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:lighter
+}
+#ticket-class-holder{
+	width: 65%;
+	margin-left: 18%;
+	float:left;
+	margin-top: 3%;
+	margin-bottom: 3%;
+	margin-right: 14%;
+}
+.ticket-class-object{
+	
+	float: left;
+	width: 30%;
+	height: 100px;
+	margin-left: 2%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.ticket-class-icon{
+	
+	float: left;
+	width: 60px;
+	margin-left: 14px;
+	margin-top: 21px;
+}
+.ticket-class-text{
+	float:left;
+	margin-top: 9%;
+	margin-bottom: 0px;
+	margin-left: 19%;
+	font-size: 1.9rem;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+}
+#ticketCategorySection{
+	float:left;
+	width: 32%;
+	margin-left: 33%;
+	margin-top: 2%;
+}
+#ticketOptOne{
+	margin-left: 12%;
+}
+#eventLocationHeader{
+	
+	float: left;
+	margin-top: 0%;
+	text-align: left;
+	margin-left: 4%;
+	margin-right: 80%;
+	padding: 0px;
+	margin-bottom: 0px;
+	color: #b88b45;
+}
+#eventPriceText{
+	
+	float: left;
+	margin-top: 0%;
+	text-align: left;
+	width: 12%;
+	margin-left: 4%;
+	margin-right: 80%;
+	padding: 0px;
+	margin-bottom: 0px;
+	color: black;
+	font-size: 34px;
+}
+#eventLocationText{
+	
+	text-align: left;
+	width: 80%;
+	font-size: 17px;
+	font-weight: lighter;
+	margin-top: 15px;
+	margin-bottom: 0px;
+	padding: 0px;
+	margin-left: 4%;
+	margin-bottom: 4%;
+}
+#ticketRefundNote{
+	float:left;
+	width: 80%;
+	text-align: left;
+	margin-left: 10%;
+	margin-top: 5%;
+	padding: 0px;
+	color: black;
+	margin-bottom: 12%;
+	font-weight: lighter;
+}
+
+.playlist-category-object{
+	float: left;
+	width: 184px;
+	height: 81px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.playlist-category-icon{
+	float: left;
+	width: 40px;
+	margin-left: 14px;
+	margin-top: 21px;
+}
+.playlist-category-text{
+	float:left;
+	margin-top: 19px;
+	margin-bottom: 0px;
+	margin-left: 0%;
+	width: 62%;
+	font-size: 1.9rem;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+	text-align: center;
+}
+#playlistSelectSect{
+	float:left;
+	width:100%;
+	margin-bottom: 0px;
+	margin-top: 13px;
+}
+#tplOne{
+	margin-left: 36.5%;
+}
+#playlistSelectHeader{
+	float:left;
+	font-weight: bold;
+	color: #be9047;
+	width: 100%;
+	text-align:center;
+	padding: 0px;
+	margin-top: 14px;
+	margin-bottom: 2px;
+}
+
+.producer-option-object{
+	float: left;
+	width: 197px;
+	height: 81px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+	margin-top: 17px;
+}
+.producer-option-icon{
+	float: left;
+	width: 40px;
+	margin-left: 14px;
+	margin-top: 21px;
+}
+.producer-option-text{
+	float:left;
+	margin-top: 29px;
+	margin-bottom: 0px;
+	margin-left: 0%;
+	width: 62%;
+	font-size: 15px;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+	text-align: center;
+	margin-left: 7px;
+}
+
+.client-option-object{
+	float: left;
+	width: 187px;
+	height: 81px;
+	margin-left: 11px;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.client-option-icon{
+	float: left;
+	width: 40px;
+	margin-left: 14px;
+	margin-top: 21px;
+}
+.client-option-text{
+	float:left;
+	margin-top: 24px;
+	margin-bottom: 0px;
+	margin-left: 6%;
+	width: 62%;
+	font-size: 14px;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+	text-align: center;
+}
+.ticket-option-object{
+	float: left;
+	width: 165px;
+	height: 81px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.ticket-option-icon{
+	float: left;
+	width: 40px;
+	margin-left: 14px;
+	margin-top: 21px;
+float:left;
+	margin-top: 19px;
+}
+.ticket-option-text{
+	display: block;
+	opacity: 1;
+	width: 82.5%;
+	color: #b88b45;
+	font-weight: bold;
+	margin-left: 23px;
+	margin-top: 31px;
+}
+#findMyTicketx{
+	display: none;
+	opacity: 0;
+	height: 82.5%;
+	overflow-y:scroll 
+}
+#eventMgtMain{
+	display: none;
+	opacity: 0;
+	overflow: hidden;
+}
+
+#fmtSearchSection{
+	float:left;
+	width:100%;
+	background: #be9047;
+}
+#fmtIns{
+	float:left;
+	margin-top: 12px;
+	margin-left: 15%;
+	width: 70%;
+	color: white;
+	font-weight: bold;
+	text-align: center
+}
+#fmtInput{
+	float:left;
+	float:left;
+	margin-left: 14%;
+	width: 70%;
+	border-radius: 8px;
+	border: solid 2px white;
+	color:  #be9047;
+	height: 40px;
+	text-align: center;
+	font-weight:bolder
+}.placeholder{
+	color: #be9047;
+	font-weight:bold;
+	text-align: center
+}
+#fmtResultSection{}
+.ticket-list-object{
+	
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top: 2%;
+	box-shadow: 0px 0px 11px black;
+	border-radius: 18px;
+	height: 200px;
+	
+	overflow: hidden;
+}
+.xxt-ticket-artwork{height: 100%;float: left;}
+.xxt-list-event-name-two{float: left;width: 90%;color: black;font-size: 18px;margin-bottom: 0px;text-align: left;font-weight: bolder;}
+.xxt-list-event-id{float: left;width: 90%;color: black;font-size: 18px;margin-bottom: 0px;text-align: left;margin-top: 2px;color: #be9047;font-weight: bolder;}
+.xxt-list-date{float: left;width: 90%;color: black;margin-top: 1px;font-size: 12px;margin-bottom: 0px;}
+.xxt-list-price-header-two{float: right;color: #be9047;text-align: right;margin-top: 0px;margin-bottom: 0px;font-size: 24px;margin-left: 80%;}
+.xxt-list-price-level-two{float: right;width: 76%;color: black;text-align: right;margin-top: 0px;margin-bottom: 0px;font-size: 17px;font-weight: bolder;}
+.xxt-confirmed-indicator-two{
+	float:left;
+	font-weight: bolder;
+	border: 4px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 2%;
+	font-size: 26px;
+}
+.xxt-text-details{float: left;width: 96%;height: 100%;margin-left: 32px;}
+.xxt-details-section{float: left;width: 72%;height: 100%;border-right: 5px dotted black;}
+.xxt-profile-image{float: left;width: 80px;height: 80px;border-radius: 40px;box-shadow: 0px 2px 3px black;margin: 12px;}
+.ticket-artwork{height: 100%;float: left;}
+.details-section{float: left;width: 72%;height: 100%;border-right: 5px dotted black;}
+.fmt-profile-image{float: left;width: 80px;height: 80px;border-radius: 40px;box-shadow: 0px 2px 3px black;margin: 12px;}
+.fmt-text-details{float: left;width: 79%;height: 100%;margin-left: 32px;}
+.fmt-list-name{float: left;width: 90%;color: #be4047;margin-bottom: 0px;}
+.fmt-list-event-name{float: left;width: 90%;color: black;font-size: 18px;margin-bottom: 0px;text-align: left}
+.fmt-list-event-name-two{float: left;width: 90%;color: black;font-size: 18px;margin-bottom: 0px;text-align: left;font-weight: bolder;}
+.fmt-list-event-id{float: left;width: 90%;color: black;font-size: 18px;margin-bottom: 0px;text-align: left;margin-top: 2px;color: #be9047;font-weight: bolder;}
+.fmt-list-date{float: left;width: 90%;color: black;margin-top: 1px;font-size: 12px;margin-bottom: 0px;}
+.fmt-list-identifier{float: left;width: 90%;color: #be4047;margin-top: 12px;font-weight: bolder;}
+.fmt-list-price-header{float: left;width: 90%;color: #be4047;text-align: right;margin-top: -28px;margin-bottom: 0px;font-size: 24px;}
+.fmt-list-price-header-two{float: right;color: #be9047;text-align: right;margin-top: 0px;margin-bottom: 0px;font-size: 24px;}
+.fmt-list-price-level{float: left;width: 90%;color: black;text-align: right;margin-top: 0px;margin-bottom: 0px;font-size: 12px;}
+.fmt-list-price-level-two{float: right;width: 76%;color: black;text-align: right;margin-top: 0px;margin-bottom: 0px;font-size: 17px;font-weight: bolder;}
+.fmt-list-price-value{float: left;width: 90%;color: grey;text-align: right;margin-top: 0px;margin-bottom: 0px;font-weight: bolder;font-size: 1.9rem}
+.fmt-confirmed-indicator{
+	float:left;
+	font-weight: bolder;
+	border: 2px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 2%;
+	margin-top:-28px;
+}
+.fmt-confirmed-indicator-two{
+	float:left;
+	font-weight: bolder;
+	border: 4px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 2%;
+	font-size: 26px;
+}
+#fmt-tap-ins-alert{
+	float:left;
+	width: 100%;
+	margin-bottom: 21%;
+	text-align:center
+}
+#fmtResultSection{
+	float:left;
+	width: 100%;
+}
+
+
+#fmtSearch{
+	float:left;
+	width: 30px;
+	margin-left: 2%;
+	margin-top: 36px;
+	margin-bottom: 3%;
+}
+
+#clientOptOne{
+	margin-left: 29%;
+}
+#clientOptTwoText{
+	margin-top: 30px;
+	width: auto;
+	margin-left: 16%;
+}
+#clientOptThreeText{
+	margin-top: 30px;
+	width: auto;
+	margin-left: 13%;
+}
+#clientOptionsBar{
+	float:left;
+	width: 100%;
+	margin-top:21px;
+}
+.promptBeatsBanner{
+	float:left;
+	width: 29%;
+	margin-left: 35%;
+	margin-top: 8px;
+}
+.clientWindowDsp{
+	float:left;
+	width:100%;
+}
+#addNewTrackBtnx{
+	float:left;
+	margin-left: 2%;
+	width: 30px;
+	margin-top: 2%
+}
+#addNewTrackTextx{
+	float:left;
+	margin-top: 3px;
+	color: #be9022;
+	margin:0px;
+	margin-top:38px;
+	margin-left:3px;
+	font-weight: bolder
+}
+#eventManagementPanel{
+	display: none
+}
+#producerOptOne{
+	margin-left: 24%;
+}
+/*Launch Window*/
+#launchWindowDsp{
+	float:left;
+	width: 101%;
+	height:101%;
+	position:fixed;
+	z-index: 300;
+	background: linear-gradient(180deg, white 60%, #be9047 100%);
+	display:block;
+	opacity: 1;
+	margin: -1%;
+}
+#slideOne{
+	float:left;
+	width:50%;
+	margin-top:10%;
+	margin-left:25%;
+	opacity: 0
+}
+#textSection{
+	float:left;
+	width:100%;
+	margin-top:0%;
+	margin-left:13%;
+	opacity: 1
+}
+#c1{
+	float:left;
+	margin-top:2%;
+	margin-left:10%;
+	color:white;
+	font-size:67px;
+	text-align:center;
+	padding:0px;
+	margin-left: 17%;
+	opacity: 0;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+	text-shadow: 0px 2px 3px black;
+}
+#c2{
+	float:left;
+	margin-top:2%;
+	margin-left:10%;
+	color:black;
+	font-size:67px;
+	text-align:center;
+	padding:0px;
+	margin-left:0%;
+	opacity: 0;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+}
+#c3{
+	float:left;
+	margin-top:2%;
+	margin-left:10%;
+	color:#b78b44;
+	font-size:67px;
+	text-align:center;
+	padding:0px;
+	margin-left:0%;
+	opacity: 0;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+	text-shadow: 0px 2px 3px black;
+}
+#producerAd{
+	float:left;
+	width: 100%;
+	
+}
+#getItNowBtn{
+	float:right;
+	width: 12%;
+	height:40px;
+	border-radius: 20px;
+	background: linear-gradient(190deg ,white 40%, #b78b44 100%);
+	color: black; 
+	font-weight: bolder;
+	margin-right: 1%;
+	margin-top: 5px;
+	display: none;
+}
+#plate{
+	float:right;
+	margin-top:-20%;
+	margin-right: 0%;
+	width: 254px;
+}
+#nextAdBtn{
+	float: right;
+	width: 46px;
+	margin-right: 1%;
+	margin-top: 1%;
+	display: none
+}
+
+/*General Track Listing*/
+.general-track-listing{
+	float:left;
+	width:100%;
+	border-bottom: 2px solid darkgrey;
+	border-top: 2px solid darkgrey
+}
+.general-track-artwork{
+	float:left;
+	width:150px;
+	height:150px;
+}
+.general-track-artwork-2{
+	float:left;
+	width:100px;
+	height:100px;
+}
+.general-track-details{
+	float:left;
+	width: 82%;
+	height: 100%
+}
+.general-track-details-2{
+	float:left;
+	width: 74%;
+	height: 100%
+}
+.general-track-id{
+	float:left;
+	width: 100%;
+	color:#be9047;
+	font-weight: bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 2%;
+}
+.general-track-id-2{
+	float:left;
+	width: 100%;
+	color:#be9047;
+	font-weight: bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 2%;
+}
+.general-track-date{
+	float:left;
+	width: 100%;
+	color:black;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 2px;
+}
+.general-track-date-2{
+	float:left;
+	width: 100%;
+	color:black;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 2px;
+}
+.general-track-ins-header{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	font-weight:bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 1%;
+}
+.general-track-ins-header-2{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	font-weight:bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 1%;
+}
+.general-track-ins{
+	float:left;
+	width: 100%;
+}
+.general-track-vibes-header{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	font-weight:bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 1%;
+}
+.general-track-vibes-header-2{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	font-weight:bolder;
+	margin: 0px;
+	margin-left: 2%;
+	margin-top: 1%;
+}
+.general-track-vibes{
+	float:left;
+	width: 100%;
+}
+.general-command-btns{
+	float:left;
+	width: 100%;
+}
+.general-track-selector{
+	float:left;
+	width: 3%;
+	height: 26px;
+}
+.general-track-selector-2{
+	float:left;
+	width: 3%;
+	height: 26px;
+}
+
+
+
+
+ /*Transaction list object*/
+.general-transaction-object{
+	float:left;
+	border-bottom: 1px solid darkgrey;
+	width:100%;
+	margin-top:1%;
+	border-top: 2px solid darkgrey;
+	margin-bottom: 12%;
+}
+.gto-top-section{
+	float:left;
+	border-bottom: 1px solid darkgrey;
+	width: 100%;
+}
+.gto-sender{
+	float:left;
+	width: 40px;
+	height: 40px;
+	border-radius: 20px;
+	margin-left: 46%;
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+.gto-cash-logo{
+	float:left;
+	width: 18px;
+	height: 18px;
+	margin-left: 2%;
+	margin-top: 13px;
+}
+.gto-reciever{
+	float:left;
+	width: 40px;
+	height: 40px;
+	border-radius: 20px;
+	margin-left: 2%;
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+.gto-details-section{
+	float:left;
+	width:100%
+}
+.gto-transaction-id{
+	float:left;
+	color: #be9047;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 1.5rem;
+	width: 70%;
+}
+.gto-transaction-date{
+	float:left;
+	color: black;
+	margin-left: 2%;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	font-size: 0.9rem;
+	width: 70%;
+}
+.gto-transaction-description{
+	float:left;
+	color: darkgrey;
+	margin-left: 2%;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	font-size: 1.2rem;
+	width: 85%;
+
+}
+.gto-transaction-type{
+	float:left;
+	color: darkgreen;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 1.5rem;
+	border-radius:4px;
+	border:4px solid darkgreen;
+	width: 12%;
+	text-align: center;
+	margin-right: 60%;
+}
+.gto-transaction-class-header{
+	float:left;
+	color: #be9047;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 0.9rem;
+	width: 70%;
+}
+.gto-transaction-class-value{
+	float:left;
+	color: black;
+	margin-left: 2%;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	font-size: 1.0rem;
+	width: 70%;
+}
+.gto-transaction-price-header{
+	float:right;
+	color: #be9047;
+	font-weight: bolder;
+	margin-left: 45%;
+	margin-right: 2%;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 0.9rem;
+}
+.gto-transaction-price-value{
+	float:right;
+	color: black;
+	font-weight: bolder;
+	margin-left: 45%;
+	margin-right: 2%;
+	margin-top: 0%;
+	margin-bottom: 0px;
+	font-size: 1.2rem;
+}
+.gto-transaction-comp-status{
+	float:right;
+	color: grey;
+	font-weight: bolder;
+	margin-left: 45%;
+	margin-right: 2%;
+	margin-top: 3px;
+	margin-bottom: 3%;
+	font-size: 0.9rem;
+	width: 70%;
+	text-align: right;
+}
+
+/*performance analyser*/
+#multiPurposePerformanceConsole{
+	
+	float:left;
+	width: 70%;
+	border-radius: 12px;
+	box-shadow: 0px 2px 6px black;
+	background:white;
+	margin-left: 15%;
+	margin-top:3%;
+	display:none;
+	opacity:0;
+	
+	height: 74%;
+	overflow-y: scroll;
+}
+.mtdsp-general-header{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: darkgrey;
+	margin:0px;
+	padding:0px;
+	margin-top: 2%;
+	margin-bottom: 2%;
+}
+#mtdsp_report_panel{
+	margin-right: 3%
+}
+#myearControls{
+	float:left;
+	width:23%;
+	margin-top: 2%;
+	margin-left: 39%;
+	margin-right: 38%;
+}
+#mprevYearBtn{
+	float:left;
+	width: 20px;
+	margin-left: 8%;
+}
+#myearText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#mnextYearBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#mmonthControls{
+	float:left;
+	width:25%;
+	margin-top: 2%;
+	margin-left: 38%;
+	margin-right: 37%;
+}
+#mprevMonthBtn{
+	float:left;
+	width: 20px;
+	margin-left: 12%
+}
+#mMonthText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#mnextMonthBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#mclientCredDspSect{
+	float:left;
+	width: 100%;
+	margin-top: 2%;
+	border-top: 1px inset darkgray;
+	border-bottom: 1px inset darkgrey;
+}
+#mnextClientBtn{
+	float:left;
+	width: 20px;
+	margin-left: 0%;
+	margin-top: 1%;
+}
+#mclientSelectedName{
+	float: left;
+	width: 141px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 1%;
+	margin-bottom: 0px;
+	padding: 0px;
+	margin-right: 2%;
+	font-size: 0.8rem;
+}
+#mprevClientBtn{
+	float:left;
+	width: 20px;
+	margin-left: 40%;
+	margin-top: 1%;
+}
+#mclientSelectedImage{
+	float:left;
+	width: 100px;
+	height: 100px;
+	border-radius: 50px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 3%;
+	margin-left: 46%;
+}
+#mordersCountClient{
+	float: right;
+	text-align: center;
+	font-weight: bolder;
+	margin-top: 13px;
+	margin-bottom: 0px;
+	padding: 0px;
+	color:grey;
+	width: 100%;
+	font-size: 1.2rem;
+	margin-bottom: 2%;
+}
+#mclientPerfCatSect{
+	float:left;
+	width:100%;
+	margin-top: 2%
+}
+#mprevPerfCategoryBtn{
+	float:left;
+	width: 20px;
+	margin-left: 40%;
+}
+#mclientCatText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#mnextPerfCategoryBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#mchartContainerPerformance{
+	float:left;
+	width: 100%
+}
+#mtdspListSection{
+	float:left;
+	width:100%
+}
+#multi-purpose-options-holder{
+	float:left;
+	width:100%;
+	border-top: 1px solid darkgrey;
+	border-bottom: 1px solid darkgrey;
+}
+.mtdsp-option-object{
+	float:left;
+	background: #be9047;
+	height: 40px;
+	border-radius: 12px;
+	margin-left: 2%;
+	width: 140px;
+	overflow: hidden;
+	box-shadow: 0px 2px 6px black;
+	margin-top: 12px;
+	margin-bottom:12px
+}
+.mtdsp-icon-holder{
+	float:left;
+	background: white;
+	width:40px;
+	height:100%
+}
+.mtdsp-option-icon{
+	float:left;
+	width: 80%;
+	margin-top:10%;
+	margin-left:10%
+}
+.mtdsp-option-text{
+	float: left;
+	color: white;
+	font-weight: bolder;
+	margin: 0px;
+	padding: 0px;
+	margin-top: 11px;
+	margin-left: 12px
+}
+#mtdsp-client-options-holder{
+	float:left;
+	width:100%;
+	display:block;
+}
+#mtdsp-prod-options-holder{
+	float:left;
+	width:100%;
+	display:none
+}
+#mtdsp-admin-options-holder{
+	float:left;
+	width:100%;
+	display:none
+}
+
+#internalAdsSection{
+	float:left;
+	width: 49%;
+	margin-left: 4%;
+	margin-top: 3%;
+	border: solid black 1px
+}
+#internalAdDsp{
+	float:left;
+	width:100%
+}
+
+/*By Pass Code Input Window*/
+#byPassCodeInputWindow{
+	float:left;
+	width: 50%;
+	margin-left: 21%;
+	margin-top: 300%;
+	opacity: 0;
+	display: none;
+	background: white;
+	border-radius: 12px;
+}
+#emergency-by-pass-code-header{
+	float: left;
+	width: 80%;
+	color: #be9047;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-weight: 1.2.rem;
+	margin-left:10%;
+	text-align: center;
+}
+#emergency-by-pass-code-input{
+	float:left;
+	width: 80%;
+	font-weight: bolder;
+	color: #be9047;
+	text-align: center;
+	margin-left: 10%;
+	margin-top: 2%;
+	height: 40px;
+}
+#emergency-by-pass-code-btn{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 20px;
+	margin-left: 30%;
+	margin-top: 3%;
+	margin-bottom: 10%;
+	background: #be9047;
+	color: white
+}
+
+/*Withdrawal Input Window*/
+#withdrawalInputWindow{
+	overflow: hidden;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	width: 35%;
+	margin-left: 32%;
+	margin-top: 300%;
+	display: none;
+	opacity: 0;
+	background: white;
+}
+#withdrawal-header-section{
+	float:left;
+	width:100%;
+	background: #be9047
+}
+#withdrawal-header-logo{
+	float:left;
+	width: 44px;
+	margin-left: 30%;
+	margin-top: 8px;
+}
+#withdrawal-header-text{
+	float: left;
+	color: white;
+	font-weight: bolder;
+	font-size: 1.3rem;
+	margin-left: 3%;
+	margin-top: 19px;
+}
+#withdrawalAmountValue{
+	height: 40px;
+	width: 150px;
+	float:left;
+	margin-left: 5%;
+	margin-top:2%;
+	border-radius: 12px;
+	border: 1px solid black
+}.placeholder{
+	color:darkgrey
+}
+#withdrawalCurrencyHeader{
+	float:left;
+	font-weight: bolder;
+	color:black;
+	margin-top:3%;
+	margin-left: 1%;
+	font-size: 1.3rem
+}
+#withdrawalProceedBtn{
+	float:left;
+	width:40%;
+	height:40px;
+	border-radius: 12px;
+	background: #be9047;
+	margin-top: 2%;
+	margin-bottom: 7%;
+	margin-left: 12%;
+}
+
+
+/*Change Payment Details Elements*/
+#changePaymentDetailsWindow{
+	float:left;
+	margin-top:300%;
+	opacity:0;
+	display:none;
+	margin-left:17%;
+	width:60%;
+	height: 74%;
+	background: white;
+	box-shadow: 0px 2px 7px black;
+	border-radius: 12px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+#pds-bankDetailsSection{
+	float:left;
+	width: 100%;
+	display:block;
+}
+#pds-MobileWalletDetailsSection{
+	float:left;
+	width: 100%;
+	display:none;
+}
+
+#pds-top-header-ins{
+	
+	float:left;
+	width:100%;
+	color:#be9047;
+	font-weight:bolder;
+	font-size: 1.2rem;
+	margin:0px;
+	padding:0px;
+	margin-top:5%;
+	text-align: center
+	
+	
+}
+#pds-selectors-holder{
+	float:left;
+	width:100%;
+}
+	#pds-card-option{
+		margin-left:28%;
+	}
+	.pds-header{
+		float:left;
+		width:100%;
+		margin-left:10%;
+		color: #be9047;
+		margin-bottom: 0px
+	}
+.pds-payment-option{
+	
+	float:left;
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	height: 100px;
+	width: 100px;
+	margin-top: 2%;
+	margin-bottom: 2%;
+	margin-left: 5%;
+	
+}
+.pds-payment-icon{
+	float:left;
+	width: 80px;
+	height: 80px;
+	margin-top: 10px;
+	margin-left: 10px
+}
+#pds-header{
+	float:left;
+	color:#be9047;
+	width: 100%;
+	text-align:left;
+	margin-left:4%
+}
+#pds-account-number{
+	
+	float:left;
+	width:80%;
+	height: 40px;
+	font-size: 1.0rem;
+	color: #be9047;
+	margin-top:2%;
+	margin-left: 10%
+}
+#pds-account-name{
+	float:left;
+	width:80%;
+	height: 40px;
+	font-size: 1.0rem;
+	color: #be9047;
+	margin-top:2%;
+	margin-left: 10%
+}
+#pds-account-swift-code{
+	float:left;
+	width:80%;
+	height: 40px;
+	font-size: 1.0rem;
+	color: #be9047;
+	margin-top:2%;
+	margin-left: 10%
+}
+#pds-mobile-wallet-num{
+	
+	float:left;
+	width:80%;
+	height: 40px;
+	font-size: 1.5rem;
+	color: #be9047;
+	margin-top:2%;
+	margin-left: 10%
+	
+}
+#pds-bottom-div{
+	float:left;
+	width:100%;
+}
+#pds-done{
+	
+	width: 40%;
+	height: 40px;
+	color:white;
+	background: #be9047;
+	margin-top: 2%;
+	margin-bottom: 2%;
+	margin-left: 30%
+	
+}
+
+
+
+
+
+
+
+
+
+
+/*Playlist Defaults*/
+#tplOne{
+	background: #b78b44;
+}
+#tplOneText{
+	color:white
+}
+
+}
+
+@media only screen and (max-width: 980px){
+		
+*{
+	cursor: pointer;
+	outline: none;
+	transition: all linear 200ms;
+	-webkit-tap-highlight-color: transparent;
+}
+p{
+	font-family: Calibri
+}
+body{
+	overflow: hidden;
+}
+#musicMarketingWindow{
+	float:left;
+	width:87%;
+	height: 36%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	margin-left: -5%;
+	margin-top: 300%;
+	display: none;
+	opacity: 0;
+	overflow:hidden;
+	background: white;
+}
+
+#marketingImage{
+	float:left;
+	width: 100%;
+	box-shadow:0px 0px 3px black;
+}
+
+#startMartketing{
+	float:left;
+	width:68%;
+	height: 50px;
+	margin:0px;
+	margin-left: 16%;
+	margin-top: 5%;
+	margin-bottom: 12%;
+	background: #be9047;
+	border-radius:12px
+}
+
+#startMarketingText{
+	float:left;
+	color:white;
+	margin:0px;
+	padding:0px;
+	margin-top: 5%;
+	font-weight: bolder;
+	font-size: 1.3rem;
+	margin-left: 8%;
+}
+#startMarketingIcon{
+	float:left;
+	width: 31px;
+	margin-left:10px;
+	margin-top:7px;
+}
+.widthdraw-funds-icon{
+	float:left;
+	width: 35px;
+	margin: 6%;
+	height: 35px;
+}
+.widthdraw-funds-cont{
+	float:left;
+	background: #be9047;
+	border-radius: 12px;
+	width: 66%;
+	margin-left: 17%;
+	margin-top: 3%;
+}
+.widthdraw-funds-text{
+	float:left;
+	font-weight: bolder;
+	color: white;
+	text-decoration: underline;
+	margin-top: 10%;
+	font-size: 1.0rem;
+	margin-left: 3%;
+}
+#walletInputSection{
+	  float:left;
+	  width: 86%;
+	  margin-top: 2%;
+	  margin-left: 8%;
+	  display: none;
+}
+#walletNumHeader{
+	float:left;
+	color: #be9047;
+	margin: 0px;
+	padding: 0px;
+	margin-left: 10%
+}
+#mobileWalletInput{
+	height: 40px
+}
+#extraDetailsSection{
+	float:left;
+	width: 70%;
+	margin-left:17%;
+	border-top: 1px solid grey;
+	border-bottom: 1px solid grey;
+	margin-top: 2%
+}
+.recieptListingObject{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+.recieptListingName{
+	float:left;
+	color: black;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	
+}
+.recieptListingDesc{
+	float:left;
+	width: 100%;
+	color:darkgrey;
+	padding: 0px;
+	margin: 0px;
+	font-size: 0.9rem
+}
+.recieptListingValue{
+	float:left;
+	width: 100%;
+	text-align: right;
+	font-size: 1.5rem;
+	padding: 0px;
+	margin: 0px;
+	margin-top:2%;
+	margin-bottom: 1%
+}
+#cos-price-header{
+	float:right;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	color: #be9047;
+	margin: 0px;
+	margin-right: 12%;
+	margin-left: 65%
+}
+#cos-price-value{
+	float:right;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	color: black;
+	margin: 0px;
+	margin-right: 12%
+}
+#pwdByText{
+	float:left;
+	font-weight: bolder;
+	margin: 0px;
+	margin-top: 2%;
+	margin-left: 36%;
+	margin-right: 44%;
+	font-size: 0.8rem;
+}
+#lipilaLogo{
+	width: 21%;
+	float:left;
+	margin: 0px;
+	margin-left: 44%;
+	margin-top: 1%
+}
+#closeMainMenu{
+	float: left;
+	margin-top: 8%;
+	margin-left: 47%;
+	margin-bottom: 2%;
+	width: 24px
+}
+#addFileSect{
+	float:left;
+	width: 100%;
+	text-align: center;
+	font-weight: bolder;
+	color: grey;
+	margin-bottom: 2%;
+	margin-top: 10%;
+}
+#addEventVideoBtn{
+	float:left;
+	width: 30px;
+	margin-left: 25%;
+}
+#addEventVideoText{
+	float:left;
+	margin-left: 3%;
+	margin-top: 2px;
+	font-weight: bolder;
+	font-size: 22px;
+	color: #d57734;
+}
+#eventSubAdSection{
+	float:left;
+	margin-top:5%;
+	margin-left: 9%;
+	margin-bottom: 12%;
+}
+#eventFieldIns{
+	float:left;
+	color: #be9047;
+	font-weight: bolder;
+	font-size: 16px;
+	text-align: center;
+	margin-left: 9%;
+}
+#eventName{
+	float:left;
+	color: black;
+	font-size: 12px;
+	margin-top: 0%;
+	margin-right: 10%;
+	margin-left: 4%;
+	height: 31px;
+	width: 87%;
+}
+#files-availablex{
+	 float:left;
+	 width: 100%;
+}
+.eventLabelHeader{
+	float: left;
+	font-weight: bolder;
+	color: #be9047;
+	margin-top: 3%;
+	margin-right: 38%;
+	margin-bottom: 12px;
+	margin-left: 5%;
+	font-size: 16px;
+}
+	#eventDesc{
+	float: left;
+	font-weight: bolder;
+	color: #be9047;
+	margin-top: 2%;
+	margin-bottom: 15px;
+	font-size: 13px;
+	width: 88%;
+	margin-left: 4%;
+	height: 110px;
+}
+#eventLocation{
+	float:left;
+	width: 88%;
+	margin-top: 1%;
+	margin-right: 25%;
+	border-radius: 7px;
+	margin-left: 4%;
+	margin-bottom: 44px;
+	height: 39px;
+	border: 1px solid grey;
+}
+#eventArtworkSmallDsp{
+	float:left;
+	width: 72%;
+	margin-top: 1%;
+	margin-right: 25%;
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	margin-left: 14%;
+	margin-bottom: 44px;
+}
+#eventArtworkLargeDsp{
+	float:left;
+	width: 90%;
+	margin-left: 4%;
+	box-shadow: 0px 2px 7px black;
+	margin-top: 6%;
+}
+#ticketClassPriceInputx{
+	float:left;
+	height: 34px;
+	width: 47%;
+}
+#ticketClassCategorySect{
+	float:left;
+	width: 31%;
+	margin-left: 9%;
+	margin-top: 9px;
+}
+#ticketClassCategoryDropDown{
+	float:left;
+	width: 24px;
+}
+#ticketClassCategoryText{
+	float:left;
+	padding: 0px;
+	margin: 0px;
+	font-size: 18px;
+	font-weight: bolder;
+	margin-left: 6%;
+	margin-top: 2px;
+}
+#ticketClassPriceCurrency{
+	float:left;
+	padding: 0px;
+	margin: 0px;
+	font-size: 20px;
+	font-weight: bolder;
+	margin-left: 3%;
+	margin-top: 9px;
+}
+#ticketClassPriceSect{
+	float:left;
+	width: 53%;
+	margin-left: 0%;
+}
+#ticketClassPriceInput{
+	float:left;
+	width: 100%;
+	height: 40px;
+}
+#ticketClassPriceDropDown{
+	float:left;
+	width: 28px;
+	margin-left: 4%;
+	margin-top: 7px;
+}
+#submitEventBtn{
+	float:left;
+	width: 20%;
+	background: #be9047;
+	box-shadow: 0px 2px 3px black;
+	height: 36px;
+	border-radius: 12px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 40%;
+	margin-top: 7%;
+	color: white;
+	font-weight: bolder;
+	font-size: 11px;
+	margin-right: 50%;
+}
+#cblnr1{
+	float:left;
+	width: 100%;
+	text-align: center;
+	font-weight: bolder;
+	color: grey;
+	margin-bottom: 12%
+}
+.prodDspWindow{
+	float: left;
+	width: 100%
+}
+#producerUploadedBeatListSection{
+	float:left;
+	width:100%;
+}
+#producerTrackListSection{
+	 float:left;
+	 width:100;
+	 display:none;
+	 opacity:0
+}
+.reportPanel{
+	float: right;
+	border-radius: 24px;
+	box-shadow: 0px 2px 3px black;
+	background: white;
+	width: 80%;
+	margin-right: 11%;
+	margin-top: 5%;
+}
+.totalRevenueHeader{
+	float:right;
+	font-weight: bolder;
+	color: #be9047;
+	font-size: 16px;
+	margin-top: 5%;
+	margin-right: 7%;
+	margin-left: 46%;
+	margin-bottom: 0px;
+}
+.totalRevenueValue{
+	float:right;
+	font-weight: bolder;
+	color: black;
+	font-size: 21px;
+	margin-top: 0%;
+	margin-right: 8%;
+	margin-left: 50%;
+}
+.monthRevenueValue{
+	float: right;
+	font-weight: bolder;
+	color: black;
+	margin-top: 0%;
+	margin-right: 8%;
+	margin-bottom: 0px;
+	margin-left: 50%;
+	font-size: 21px;
+}
+.seeMoreHeader{
+	float: right;
+	font-weight: bolder;
+	color: #be9047;
+	margin-top: 2%;
+	margin-right: 34%;
+	margin-bottom: 15px;
+	font-size: 13px;
+}
+#genderSelectSection{
+	float:left;
+	width: 100%
+}
+#selectGenderHeader{
+	float:right;
+	margin-left:50%;
+	margin-right:6%;
+	font-weight:bolder;
+	color:#be9047;
+	font-size: 24px;
+	margin-bottom: 0px;
+}
+#selectGenderText{
+	float: right;
+	color:black;
+	font-weight:bolder;
+	font-size: 16px;
+	margin: 0px;
+	margin-right: 6%;
+	margin-top: 3px;
+}
+#selectGenderDropDown{
+	float:right;
+	width: 23px;
+	margin-right: 2%
+}
+#vibesSelectedSection{
+	float:left;
+	width: 82%;
+	margin-left: 10%;
+	margin-top: 2%
+}
+#linkCopyBtn{
+	 float: right;
+	 width: 4%;
+	 margin-top: -4%;
+	 margin-right: 2%;
+}
+#linkHolder{
+	float:left;
+	width: 80%;
+	height: 40px;
+	border-radius: 20px;
+	box-shadow: 0px 2px 3px black
+}
+#linkText{
+	 float:left;
+	 margin: 0px;
+	 padding: 0px;
+	 font-weight: bolder;
+	 text-align: center;
+	 width:100%;
+	 margin-top:2%
+}
+#insSelectHeader{
+	float:left;
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+	margin-top: 2%;
+	text-align: center;
+	font-weight: bolder;
+	color:#be9047
+}
+#instrumentsAndVibesSelector{
+	float:left;
+	width:91%;
+	height: 60%;
+	margin-left: -7%;
+	background:white;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 300%;
+	display: none;
+	opacity:0;
+	z-index: 14;
+}
+.vibeOrInsList{
+	float:left;
+	width: 100%;
+	list-style-type: none;
+	font-family: Calibri;
+	padding: 0px;
+}
+.vibeOrIns{
+	float:left;
+	width:100%;
+	font-weight: bold;
+	color:black;
+	text-align: center;
+	margin:0px;
+	padding:0px;
+	margin-top:2%
+}
+#insListSect{
+	float:left;
+	width:100%;
+	margin-top:2%;
+	overflow-y:scroll;
+	overflow-x:hidden;
+	height:72%;
+}
+#bubbleList{
+	float:left;
+	width:90%;
+	border-top: 1px solid grey;
+	border-bottom: 1px solid grey;
+	margin-top: 1%;
+	margin-left: 5%;
+}
+#vibesList{
+	display: block
+}
+#instrumentsList{
+	display: none
+}
+
+#oldestNewestDropDown4{
+	float: right;
+	width: 24px;
+	margin-right: 10%;
+}
+#cblnr3{
+	float:left;
+	width: 100%;
+	text-align: center;
+	margin:0px;
+	color: darkgrey;
+	font-weight: bolder;
+	margin-bottom: 12%;
+}
+#ctl1{
+	float:left;
+	width: 100%;
+	text-align: center;
+	margin:0px;
+	color: darkgrey;
+	font-weight: bolder
+}
+#cblnr2{
+	float:left;
+	width: 100%;
+	text-align: center;
+	margin:0px;
+	color: darkgrey;
+	font-weight: bolder;
+	margin-bottom: 12%;
+}
+#oldestNewestText4{
+	float:right;
+	font-size: 12px;
+	font-weight: bolder;
+	color: black;
+	margin: 0px;
+	margin-top: 4px;
+	margin-right: 2%;
+}
+#customOrderHeaderOne{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0;
+}
+#customOrderHeaderTwo{
+	float:left;
+	opacity:0;
+	display:none
+}
+#pagesContainer{
+	float:left;
+	width:100%;
+	height: 64%;
+}
+#headersContainer{
+	width:100%;
+	float:left;
+	display: block;
+	opacity:1;
+}
+#date-selector-btn-elements{
+	float:left;
+	margin-top:2%;
+	width: 88%;
+	margin-left: 15%;
+}
+#date-selector-header{
+	 float:left;
+	 width:100%;
+	 font-weight: bolder;
+	 color:#be9047;
+	 text-align: center
+}
+#dateSelectorSection{
+	float:left;
+	width: 92%;
+	display: block;
+	opacity: 0;
+	border-radius:12px;
+	box-shadow: 0px 0px 7px black;
+	margin-left: 3%;
+	margin-top:300%;
+	position: fixed;
+	z-index: 16;
+	background: white;
+}
+#dateDropDown{
+	
+	float:left;
+	width: 20px;
+	
+}
+#monthDropDown{
+	
+	float:left;
+	width: 20px;
+	margin-left:5%
+	
+}
+#yearDropDown{
+	
+	float:left;
+	width: 20px;
+	margin-left:5%
+	
+}
+#datexText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 2%;
+	margin-top: -1px;
+}
+#monthxText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 1%;
+	margin-top: -1px;
+}
+#yearxText{
+	float:left;
+	font-weight: bolder;
+	font-size:18px;
+	margin:0px;
+	margin-left: 1%;
+	margin-top: -1px;
+}
+#completeSelectDate{
+	float:left;
+	width: 30%;
+	height: 33px;
+	border-radius:20px;
+	margin-left: 35%;
+	margin-top:5%;
+	margin-bottom:5%;
+	background: #be9047;
+	color: white;
+	font-weight: bolder;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+}
+#firstField{
+	text-align: center
+}
+#secondField{
+	text-align: center
+}
+#producer-reach-out-2{
+  float: right;
+  font-weight: bolder;
+  margin-right: 7px;
+  margin-top: 15px;
+  font-size: 20px;
+}
+#orderOutputProdMsg{
+	 font-size: 17px;
+	 width: 94%;
+	 font-weight: lighter;
+}
+.client-purchase-history-header{
+    float:left;
+    margin:0px;
+    margin-top:2%;
+    margin-left: 8%;
+    font-weight: bold;
+    color: #b88b45;
+    font-size: 20px;
+    margin-right: 28%;
+    width: 60%;
+}
+#clientPurchaseHistory{
+	 float:left;
+	 width: 100%
+}
+#clientPurchaseHistory2{
+	 float:left;
+	 width: 100%;
+	margin-bottom: 12%
+}
+
+#blc2{
+	 float:left;
+	 width: 49%;
+}
+#addTrackText2{
+	 float:left;
+	 font-weight: bolder;
+	 font-size: 18px;
+	 margin:0px;
+	 margin-top: 3px;
+	 margin-left:10px;
+	 color: #b88b45;
+	 margin-right: 50%;
+}
+#addTrackBtn3{
+  float:left;
+  width: 24px;
+  margin-left: 5%;
+}	
+#addTrackText3{
+	 float:left;
+	 font-weight: bolder;
+	 font-size: 18px;
+	 margin:0px;
+	 margin-top: 3px;
+	 margin-left:10px;
+	 color: #b88b45;
+	 margin-right: 50%;
+}
+#addTrackBtn2{
+  float:left;
+  width: 24px;
+  margin-left: 5%;
+}	
+	
+#trackListControls{
+  width: 100%;
+	float:left
+}	
+	
+#addBeatBtn{
+	float:left;
+	width: 42px;
+	margin-left: 1%;
+}
+#addBeatText{
+	float:left;
+	
+	font-size: 22px;
+	font-weight: bolder;
+	color: #b88b45;
+	margin: 0px;
+	margin-top: 7px;
+	margin-left: 6px;
+}
+#blc2{
+	float: right;
+}
+#blc{
+	float:left;
+	
+	width: 100%;
+	margin-bottom: 1%;
+}
+#oldestNewestDropDown2{
+	float:right;
+	width: 24px;
+	margin-right: 6%;
+	margin-top: 2px;
+}
+#oldestNewestText2{
+	float:right;
+	margin: 0px;
+	margin-right: 8px;
+	margin-top: 5px;
+	font-weight: bolder;
+	font-size: 14px;
+}
+#oldestNewestDropDown3{
+	float:right;
+	width: 24px;
+	margin-right: 9%;
+}
+#oldestNewestText3{
+	float:right;
+	margin: 0px;
+	margin-right: 8px;
+	margin-top: 4px;
+	font-weight: bolder;
+	font-size: 13px;
+}
+
+trackListControls{
+	float:left
+}
+addTrackBtn2{
+	float:left
+}
+addTrackText2{
+	float:left
+}
+#producerOptionsBar{
+	float:left;
+	margin-left: 1.5%
+}
+/*Event Management Elements*/
+
+#evt-page-one{
+	float:left;
+	display: none;
+	width: 100%;
+	height: 100%;
+	overflow-y: scroll;
+}
+#evt-page-two{
+	float:left;
+	display: none;
+	height: 100%;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+#evt-page-three{
+	float:left;
+	display: none
+}
+/*Evt Page 2*/
+#evt-event-tickets-issued-list{
+	float:left;
+	width: 100%;
+}
+/*Evt Page 3*/
+#evt-prev-page{
+	float: left;
+	width: 30px;
+	margin-top: 2%;
+	margin-left: 3%;
+}
+#evtfiguresSection{
+	float: left;
+	width: 100%;
+	background: conic-gradient(from 69deg, #b78b44 46%,#be9047 20%,#cfcab7 77%);
+}
+#evt-overview-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 43%;
+	text-decoration:underline;
+	margin-left: 3%;
+	font-weight: bolder;
+	margin-bottom: 0px;
+	font-size: 24px;
+	margin-top: 32px;
+}
+#evt-total-revenue-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 30%;
+}
+#evt-total-revenue-value{
+	float: left;
+	font-size: 20px;
+	color:black;
+	margin-right:90%;
+}
+#evt-active-events-header{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-right: 20%;
+}
+#evt-active-events-value{
+	float: left;
+	font-size: 20px;
+	color:black;
+	width: 78%;
+}
+#newEventText{
+	float: left;
+	font-size: 20px;
+	color:white;
+	margin-left: 1%;
+	font-weight:bold;
+	margin-top: 11px;
+}
+#newEventBtn{
+	float: left;
+	width: 42px;
+	margin-left: 25%;
+}
+#newEventBtnHolder{
+	float: left
+}
+#evt-options-section{
+	float: left
+}
+#evt-events-list{
+	float: left
+}
+#evt-top-section{
+	float:left;
+	width: 100%;
+	background:#be9047
+}
+.evt-figure-header{
+	margin-left: 10%;
+	margin-top: 10px;
+	margin-bottom:0px;
+	font-weight:bolder
+}
+.evt-figure-value{
+	margin-left: 10%;
+	margin-top:3px;
+	margin-bottom:0px;
+	font-weight:bolder
+}
+#newEventBtnHolder{
+	float:left;
+	width: 100%;
+	margin-top:2%;
+	margin-bottom:2%
+}
+#evt-options-section{
+	float:left;
+	width:100%;
+	margin-top: 2%;
+}
+.evt-class-object{
+	float: left;
+	width: 28%;
+	height: 54px;
+	margin-left: 2%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.evt-class-icon{
+	float: left;
+	width: 33px;
+	margin-left: 5px;
+	margin-top: 11px;
+}
+.evt-class-text{
+	float:left;
+	margin-top: 19px;
+	margin-bottom: 0px;
+	margin-left: 5%;
+	font-size: 12px;
+	color: #be9047;
+	text-align:center
+}
+#evtOne{
+	margin-left: 13%;
+	width: 35%;
+}
+#evtTwo{
+	margin-left: 3%;
+	width: 33%;
+}
+#evttwotext{
+	margin-top:0px
+}
+#evt-events-list{
+	float:left;
+	width:100%;
+	height:400px;
+	margin-top: 2%
+}
+/*Event Page Two*/
+#evt-event-artwork{
+	float:left;
+	width: 70%;
+	border-radius: 12px;
+	box-shadow: 0px 2px 4px black;
+	margin-left: 15%;
+	margin-top: 5%;
+	background: white;
+}
+#evt-event-text-section{
+	float:left;
+	width: 97%;
+	margin-left: 2%;
+}
+#evt-event-name{
+	float:left;
+	width: 97%;
+	color: white;
+	font-size: 26px;
+	margin-top: 17px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-location{
+	float:left;
+	width: 90%;
+	color: black;
+	font-size: 23px;
+	margin-top: 2px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-description{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 15px;
+	margin-top: 12px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-tickets-sold-header{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 21px;
+	margin-top: 23px;
+	margin-left: 0%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-event-tickets{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 32px;
+	margin-top: 8px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px;
+	font-size: 20px;
+}
+#evt-event-tickets-sold-value{
+	float:left;
+	text-shadow: 0px 2px 1px black;
+	width:100%;
+	color: black;
+	font-size: 39px;
+	margin-top: -6px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px
+}
+#evt-tickets-display{
+	width: 100%	
+}
+#evt-tickets-bar{
+	float:left;
+	width:100%;
+	margin-top:1%;
+	margin-bottom: 2%
+}
+#evtOptxOne{
+	width: ;
+	background: #be9047;
+	margin-left: 6px;
+	border: 3px solid white;
+}
+#evtOptxTwo{
+	width: ;
+	background: #be9047;
+	border: 3px solid white;
+}
+#evtOptxThree{
+	background: #be9047;
+	border: 3px solid white;
+}
+#evtOptxOneText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 22px;
+}
+#evtOptxTwoText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 23px;
+}
+#evtOptxThreeText{
+	color: white;
+	width: 57%;
+	margin-left: 0px;
+	margin-top: 23px;
+}
+#evt-event-price-header{
+	float:left;
+	width:100%;
+	color: white;
+	font-size: 32px;
+	margin-top: 28px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 0px;
+	font-size: 20px;
+}
+#evt-event-price-value{
+	float:left;
+	text-shadow: 0px 2px 1px black;
+	width:100%;
+	color: black;
+	font-size: 32px;
+	margin-top: 2px;
+	margin-left: 1%;
+	padding: 0px;
+	margin-bottom: 13px;
+}
+#evt-event-tickets-issued-header{
+	float:left;
+	text-shadow: 0px 2px 1px black;
+	width:100%;
+	color: #be9047;
+	font-size: 23px;
+	margin-top: 27px;
+	margin-left: 5%;
+	padding: 0px;
+	margin-bottom: 0px;
+}
+/*Event Management Elements*/
+#paymentWindow{
+	 background: white;
+	 width: 92%;
+	 border-radius: 12px;
+	 box-shadow: 0px 3px 7px black;
+	 height: 80%;
+	 margin-top:5%;
+	 margin-left: 3%;
+	 overflow: hidden;
+	 display: none;
+	 opacity: 1;
+	 position: fixed;
+	 z-index: 15;
+}
+
+#customBeatsList{
+	width:100%;
+	float:left;
+	
+	margin-top: 1%;
+}
+
+.windowDsp{
+	width:100%;
+	height: 100%;
+	z-index: 12;
+	margin-top: 0px;
+	margin-left: 0px;
+	background: linear-gradient(180deg, white 89%, black 100%);
+	float: left;
+}
+
+#mainMenu{
+	float:left;
+	position:fixed;
+	height: 101%;
+	width: 62%;
+	box-shadow: 3px 0px 7px black;
+	background: white;
+	z-index: 18;
+	margin-left: -62%;
+	opacity: 0;
+	margin-top: -9px;
+}
+#customMenus{
+	float:left;
+	position:fixed;
+	height: 101%;
+	width:21%;
+	box-shadow: 3px 0px 7px black;
+	background: white;
+	z-index: 18;
+	margin-left: -23%;
+	opacity: 0;
+	margin-top: -9px;
+	display: none;
+}
+#alertWindow{
+	 float:left;
+	 width: 80%;
+	 margin-left:10%;
+	 background:white;
+	 border-radius:12px;
+	 box-shadow: 0px 2px 3px black;
+	 margin-top:300%;
+	 opacity: 0;
+	 position: fixed;
+		z-index: 12;
+}
+#alertMessage{
+	float:left;
+	width:95%;
+	color:grey;
+	font-weight:bolder;
+	text-align:center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	margin-left: 2%;
+	font-size: 0.9rem;
+}
+
+#closeAlert{
+	float:left;
+	width:30%;
+	height: 25px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:35%;
+	margin-top:2%;
+	margin-bottom:4%;
+	color: white;
+	font-size: 0.9rem;
+}
+
+#promptWindow{
+	float:left;
+	width: 80%;
+	margin-left:10%;
+	background:white;
+	border-radius:12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top:300%;
+	opacity: 0;
+	position: fixed;
+	z-index: 13
+}
+
+#promptMessage{
+	float:left;
+	width:95%;
+	color:grey;
+	font-weight:bolder;
+	text-align:center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 1.8rem;
+	margin-left: 2%;
+}
+
+#yesBtn{
+	float:left;
+	width:20%;
+	height:46px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:29%;
+	margin-top:2%;
+	margin-bottom:2%;
+	color: white;
+	font-size: 1.7rem;
+}
+#noBtn{
+	float:left;
+	width:20%;
+	height:46px;
+	border-radius:15px;
+	border:none;
+	box-shadow: 0px 2px 3px black;
+	background:grey;
+	margin-left:2%;
+	margin-top:2%;
+	margin-bottom:2%;
+	color: white;
+	font-size: 1.7rem;
+}
+
+#loadingWindow{
+	float:left;
+	position:fixed;
+	z-index: 14;
+	background: white;
+	border-radius:12px;
+	box-shadow:0px 2px 3px black;
+	margin-top:300%;
+	margin-left: 8%;
+	width: 80%;
+	opacity:0
+}
+#loadingGif{
+	float:left;
+	width:17%;
+	margin-left: 42%;
+	margin-top: 2%;
+	margin-bottom: 20px
+}
+#loadingMessage{
+	float:left;
+	color:grey;
+	font-weight:bolder;
+	text-align: center;
+	padding: 0px;
+	margin-top: 2%;
+	margin-bottom: 0px;
+	font-size: 1.0rem;
+	margin-left: 40%;
+}
+#mainx{
+	float:left;
+	width:100%;
+	height:75.3%;
+	opacity:0;
+	margin-left: -3%;
+	position: fixed;
+	overflow: hidden;
+	margin-top: -8px;
+}
+#dialogBackground{
+	float:left;
+	background: #11111178;
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	z-index: 25;
+	display: block;
+	opacity:1;
+	margin-left: -2%;
+	margin-top: -8px;
+}
+#dialogBackgroundTwo{
+	float:left;
+	background: #11111178;
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	z-index: 20;
+	display: none;
+	opacity:0;
+	margin-left: -2%;
+	margin-top: -8px;
+}
+.nextPrevTrack{
+	float:left;
+	width: 21px;
+	margin-top: 10px;
+	margin-left: 8px;
+}
+#logoHolder{
+	float: left;
+	width: 40px;
+	height: 40px;
+	border-radius: 50px;
+	margin-left: 4%;
+	margin-top: 1%;
+	margin-bottom: 1%;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden
+}
+#header-section{
+	float:left;
+	background: grey;
+	width: 99%;
+	box-shadow: 0px 2px 3px black;
+	background: linear-gradient(180deg, #cfcab7 30%,#f5f5dc 50%);
+	margin-left: -1%;
+}	
+#logoImage{
+	width: 100%;
+	height: 100%
+}
+#menuBtn{
+	float:right;
+	width: 28px;
+	margin-top: 3%;
+	margin-right: 3%;
+}
+#beatListSection{
+	float:left;
+	width: 100%;
+	margin-top: 0.8%;
+}
+#resultIndicator{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: grey;
+	display: none;
+}
+#playerSection{
+	width: 102%;
+	font-size: 1.0rem;
+	font-family: Calibri;
+	margin-bottom: 0px;
+	background:black;
+	text-align: center;
+	z-index: 18;
+	height: 16%;
+	margin-left: -8px;
+	float: left;
+	margin-top: 21%;
+	padding-bottom: 30%;
+}
+#trackName{
+	float: left;
+	width: 100%;
+	font-size: 0.8rem;
+	font-family: Calibri;
+	margin-top: 31px;
+	margin-bottom: 0px;
+	color:white;
+	text-align: center
+}
+#prodName{
+	float: left;
+	width: 100%;
+	font-size: 0.7rem;
+	font-family: Calibri;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	color:white;
+	text-align: center
+}
+#seekbar{
+	float: left;
+	width: 73%;
+	margin-left: 3%;
+	margin-bottom: 0px;
+}
+#playerTime{
+	float: left;
+	font-family: Calibri;
+	font-weight: bolder;
+	color: white;
+	margin-top: 5px;
+	margin-bottom: 0px;
+	font-size: 0.6rem;
+	margin-left: 11px;
+}
+#controlsSection{
+}
+#prevTrack{
+	margin-left: 38%;
+}
+#playPauseBtn{
+	float: left;
+	width: 31px;
+	margin-top: 5px;
+	margin-left: 9px;
+}
+#nextTrack{
+	
+}
+.buySection{
+	
+	float: left;
+	width: 14%;
+	background: linear-gradient(180deg,#ada0a0 30%, #494545 70%);
+	margin-left: 2px;
+	height: 62px;
+	opacity: 1;
+}
+
+.listObject{
+	float: left;
+	width: 94%;
+	margin-left: 2%;
+	box-shadow: 0px 2px 7px black;
+	border-radius: 12px;
+	margin-top: 7px;
+	transition: all linear 70ms;
+	overflow: hidden;
+}
+.listObject2{
+	float: left;
+	width: 89%;
+	margin-left: 5%;
+	height: 101px;
+	box-shadow: 0px 2px 7px black;
+	border-radius: 12px;
+	margin-top: 7px;
+}
+.listMenuBtn{
+	float: right;
+	width: 17px;
+	margin-right: 8px;
+	margin-top: 5px;
+}
+.artworkHolder{
+	
+	float: left;
+	width: 50px;
+	margin-left: 9px;
+	height: 50px;
+	border-radius: 12px;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin-top: 30px;
+	margin-bottom: 30px;
+}
+.artworkHolderTrack{
+	
+	float: left;
+	width: 108px;
+	height: 100%;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin: -1px;
+}
+.playsIndicator{
+	float:left;
+	width: 12px;
+	margin-left: 2%;
+	margin-top: 2px;
+}
+.playsCount{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 12px;
+	margin-left: 8px;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+.likesIndicator{
+	float:left;
+	width: 13px;
+	margin-left: 8%;
+	margin-top: 1px;
+}
+.likesCount{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 12px;
+	margin-left: 7px;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+.linkBtn{
+	float:left;
+	width: 15px;
+	margin-left: 6%;
+	margin-top: 2px;
+}
+.getLink{
+	float:left;
+	font-weight:bold;
+	color:grey;
+	font-size: 12px;
+	margin-left: 8px;
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+
+
+.artworkHolder2{
+	float: left;
+	width: 80px;
+	margin-left: 9px;
+	height: 80px;
+	border-radius: 12px;
+	box-shadow: 0px 3px 7px black;
+	overflow: hidden;
+	margin-top: 8px;
+}
+.artworkImage{
+	
+	float: left;
+	width: 100%;
+	height: 100%;
+}
+.detailsSection{
+	float: left;
+	width: 48%;
+	margin-left: 21px;
+	height: 100%;
+	background: none;
+}
+.detailsSection2{
+	float: left;
+	width: 54%;
+	margin-left: 4%;
+	height: 100%;
+	background: none;
+}
+
+#profileImageHolder{
+	float:left;
+	width: 80px;
+	height: 80px;
+	margin-left: 27%;
+	margin-top: 4%;
+	border-radius: 40px;
+	box-shadow: 0px 0px 7px black;
+	overflow: hidden
+}
+
+#bty{
+	background: none;
+	margin-left: 1%;
+	opacity: 1;
+	width: 26%;
+}
+
+
+
+.beatPrice{
+	float: left;
+	font-size: 12px;
+	color: white;
+	font-weight: bolder;
+	width: 100%;
+	text-align: center;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	text-shadow: 0px 2px 3px black;
+}
+.buyNowBtn{
+	float: left;
+	border-radius: 20px;
+	height: 26px;
+	margin-top: 2px;
+	margin-left: 9%;
+	border: 3px solid white;
+	background: none;
+	color: white;
+	font-weight: bolder;
+	width: 80%;
+	font-size: 9px;
+}
+.beatPrice2{
+	
+	float: left;
+	font-size: 17px;
+	color: black;
+	font-weight: bolder;
+	width: 100%;
+	text-align: center;
+	margin-top: 62px;
+	margin-bottom: 0px;
+	font-family: Calibri
+}
+.buyNowBtn2{
+	
+	float: left;
+	border-radius: 20px;
+	height: 28px;
+	margin-top: 5px;
+	margin-left: 8%;
+	border: 2px solid black;
+	background: none;
+	color: black;
+	font-weight: bolder;
+	width: 90%;
+	font-family: Calibri;
+	font-size: 10px;
+}
+#playerBty{
+	margin-left: 9%;
+	padding-bottom: 1%;
+	margin-top: 1px;
+	height: 46px;
+	opacity: 1;
+	width: 25%;
+	opacity: 0;
+}
+
+/*Sections*/
+
+#mainPage{
+	float: left;
+	display: block;
+	opacity: 1;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+#specificBeatWindow{
+	float: left;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+}
+#customBeatStore{
+	float: left;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+}
+#customOrdersInput{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#customOrdersCollect{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#clientHistory{
+	float: left;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+}
+#zambianOffer{
+	float: left;
+	display: none;
+	opacity: 0
+}
+#intlOffer{
+	float: left;
+	display: none;
+	opacity: 0
+}
+
+/*Custom Store Section*/
+#cs-top-header{
+	float:left;
+	background: grey;
+	width: 100%;
+	box-shadow: 0px 2px 3px black;
+	background: linear-gradient(180deg, #cfcab7 80%,#f5f5dc 100%);
+	display: block;
+}
+#profileImageHolder{
+}
+#profileImage{
+	width: 100%;
+	height: 100%
+}
+#producerName{
+	float:left;
+	font-weight: bolder;
+	font-size: 1.5rem;
+	text-shadow: 0px 2px 3px black;
+	color: white;
+	width: 89%;
+	margin-left: 4%;
+	font-size: 0.9rem;
+	margin-right: 4%;
+	text-align: center;
+	margin-bottom: 0px;
+	margin-top: 7px;
+}
+.metricBtn{
+	float:left;
+	width: 21px;
+	margin-left: 36px;
+	margin-top: 2%;
+}
+.metricsText{
+	float:left;
+	color:white;
+	font-size: 0.8rem;
+	font-weight: bold;
+	margin-left: 7px;
+	margin-top: 14px;
+	margin-bottom: 13px;
+}
+#playAllSect{margin-top: -13px;}
+#playAllIcon{float: left;width: 21px;margin-left: 6%;}
+#playAllBtn{float: left;color: white;text-shadow: 0px 0px 3px black;font-weight: bold;margin-top: 5px;margin-left: 8px;font-size: 15px;margin-bottom: 0px;margin-top: 3px;}
+#metrics{float: left;width: 100%;margin-top: -2px;}
+#voteIcon{margin-left: 5%;}
+#votesCount{text-shadow: 0px 0px 6px black;}
+#playsIcon{margin-top: 3%;}
+#playsCount{text-shadow: 0px 0px 6px black;}
+#connectIcon{margin-top: 3%;}
+#connectBtn{text-shadow: 0px 0px 6px black;}
+#prod-menuBtn{
+	float: right;
+	width: 30px;
+	margin-right: 5%;
+	margin-top: 8px;
+}
+#editProfileimageHolder{
+	width: 24px;
+	height: 27px;
+	margin-left: -21px;
+	margin-top: 17%;
+	background: white;
+	float: left;
+	border-radius: 30px;
+	box-shadow: 0px 2px 4px black;
+}
+#editProfileImage{
+	width: 18px;
+	margin-top: 4px;
+	margin-left: 4px;
+}
+/*Client Section*/
+#client-header-section{
+	float:left;
+	width: 100%;
+	background:linear-gradient(180deg, #cfcab7 30%,#f5f5dc 50%);
+	box-shadow: 0px 2px 7px black;
+	display: block;
+	opacity: 1;
+	margin-bottom: 5px;
+}
+#client-profileImageHolder{
+	float:left;
+	overflow:hidden;
+	height: 60px;
+	width: 60px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 7px black;
+	margin-top: 4%;
+	margin-left: 32%;
+	margin-bottom: 1%;
+}
+#client-profileImage{
+	float:left;
+	width:100%;
+	height: 100%
+}
+#clientName{
+	float:left;
+	color: white;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	margin-top: 3.5%;
+	margin-left: 0%;
+	text-shadow: 0px 2px 4px black;
+	font-size: 16px;
+	width: 100%;
+	text-align: center;
+	margin-bottom: 5px;
+}
+#client-menu-btn{
+	float: right;
+	margin-right: 5%;
+	margin-top: -30%;
+	width: 22px;
+}
+#client-category-section{
+	float:left;
+	width: 100%;
+}
+#client-cat-drop-down{
+	float:right;
+	width: 26px;
+	margin-right: 7%;
+	margin-top:10px;
+}
+#client-cat-text{
+	float: right;
+	margin-right: 2%;
+	font-weight: bold;
+	color: black;
+	font-size: 14px;
+	margin-top: 14px;
+}
+#client-cat-drop-downx{
+	float:right;
+	width: 26px;
+	margin-right: 8%;
+	margin-top: 4%;
+}
+#client-cat-textx{
+	float: right;
+	margin-right: 2%;
+	font-weight: bold;
+	color: black;
+	font-size: 0.9rem;
+	margin-top: 19px;
+}
+#client-history-list{
+	float:left;
+	width: 100%;
+	height: 64%;
+	background:none;
+	display: none;
+}
+
+/*Ad Controller*/
+.addSection{
+	width:100%;
+	float:left;
+	margin-top:4%;
+}
+.addSection2{
+	width:100%;
+	float:left;
+	margin-top:11%;
+}
+
+#closeBtn{
+	float:left;
+	margin-left: 1%;
+	margin-top: 2%;
+	width: 32px;
+	display: none;
+}
+#closeBtnTwo{
+	float:left;
+	margin-left: 1%;
+	margin-top: 2%;
+	width: 32px;
+}
+#adMobSection{
+	float:left;
+	width: 90%;
+	display: block;
+	opacity: 1;
+	border-radius:12px;
+	box-shadow: 0px 0px 7px black;
+	margin-left:2%;
+	margin-top:13%;
+	position: fixed;
+	z-index: 11;
+}
+#admobCountSection{
+	float: left;
+	position:fixed;
+	background: gray;
+	color:white;
+	height: 39px;
+	width: 200px;
+	margin-left: 25%;
+}
+#adMobSecondCount{
+	width: 100%;
+	font-align:center;
+	text-shadow: 0px 0px 1px black;
+	margin-top: 12px;
+	margin-left: 32%;
+	font-weight: bolder;
+	color: white;
+	font-size: 15px;
+}
+#orderSct{
+	float:right;
+	width: 64%;
+	margin-top: 4%;
+}
+#orderIcon{
+	float:right;
+	margin-right:10%;
+	width: 21px;
+}
+#orderBtn{
+	float:right;
+	margin-right:2%;
+	color: white;
+	font-weight: bolder;
+	margin-top: 1%;
+	margin-right: 3%;
+	text-shadow: 0px 0px 4px black;
+	margin-bottom: 0px;
+	font-size: 14px;
+}
+#editSect{
+	float:left;
+	margin-left:16%;
+	width: 77%;
+	margin-bottom: 1%;
+	display: none;
+}
+#editIcon{
+	float:right;
+	margin-right:unset;
+	width: 30px;
+	margin-top: 8px;
+}
+#editBtn{
+	float:right;
+	margin-right:5%;
+	color: white;
+	font-weight: bolder;
+	margin-top: 2%;
+	font-size: 23px;
+	margin-top: 7px;
+	margin-bottom: 3px;
+	text-shadow: 0px 0px 6px black;
+	display: ;
+}
+
+#xee{
+	margin-left: 30%;
+	box-shadow: 0px 2px 3px black;
+	width: 162px;
+	height: 300px;
+	margin-top: 26px;
+	float: left;
+	display: none;
+}
+#paymentSelectorSection{
+	
+	float: left;
+	width: 100%;
+	background: white;
+	display: none;
+	opacity: 0;
+	margin-top: 0px;
+	margin-right: 0%;
+	height: 100%;
+}
+#paymentDetailsSection{
+	float:left;
+	width: 100%;
+	display: block;
+	opacity: 1;
+	margin-top: 0px;
+	height: 99%;
+	overflow-y: scroll;
+	margin-right: 1%;
+	overflow-x: hidden;
+}
+
+#payment-profile-image-holder{
+	width: 100px;
+	height: 100px;
+	border-radius: 100px;
+	box-shadow: 0px 2px 3px black;
+	float: left;
+	overflow: hidden;
+	margin-left: 36%;
+	margin-right: 45%;
+}
+#payment-profile-image{
+	width: 100%;
+	height: 100%
+}
+#payment-profile-ins{
+	float:left;
+	text-align: center;
+	color:grey;
+	margin-top:15px;
+	margin-bottom: 0px;
+	font-size: 14px;
+	margin-left: 27%;
+}
+	#producerAccountSection{
+		float:left;
+		width: 100%;
+		margin-top:2%
+	}
+#selectOptionHeader{
+	width: 100%;
+	font-size: 17px;
+	color: grey;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom:0px
+}
+
+.paymentOptionHolder{
+	float:left;
+	width: 80px;
+	height: 80px;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 3%;
+	margin-top: 5%;
+}
+.paymentOptionBtn{
+	float: left;
+	width: 100%;
+	height: 100%
+}
+#atmHolder{
+	margin-left: 12%;
+}
+#mtnHolder{
+	margin-right: 0px;
+}
+#amountDueHeader{
+	float: left;
+	font-weight: bolder;
+	font-size: 17px;
+	margin-left: 19%;
+	margin-bottom: 0px;
+	margin-top: 45px;
+}
+#amountDueValue{
+	float: left;
+	font-weight: bolder;
+	font-size: 27px;
+	margin-left: 2%;
+	color: #b88b45;
+	margin-top: 38px;
+	margin-bottom: 0px;
+}
+#transactionNarration{
+	width: 82%;
+	margin-left: 11%;
+	border-radius: 19px;
+	margin-top: 2%;
+	margin-right: 2%;
+	font-size: 14px;
+	margin-bottom: 2%;
+	float: left;
+	color: black;
+	font-weight: lighter;
+}
+.signUpBtn{
+	float:left;
+	width: 60%;
+	color:white;
+	text-align: center;
+	font-weight: bolder;
+	font-size: 14px;
+	margin-top: 1%;
+	margin-bottom: 30%;
+	margin-left: 20%;
+	height: 7%;
+	border-radius: 49px;
+	background: #b88b45;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 5%;
+}
+#payment_details_ins{
+	float:left;
+	width: 100%;
+	color:#b88b45;
+	text-align: center;
+	font-weight: bolder;
+	font-size: 16px;
+	margin-top: 1%;
+	margin-bottom: 0px
+}
+#payment_details_note{
+	float: left;
+	width: 60%;
+	font-size: 11px;
+	margin-left: 20%;
+	text-align: center;
+	margin-top: 1%;
+	margin-right: 20%;
+}
+.inputField{
+	float:left;
+	width: 80%;
+	margin-left:10%;
+	margin-top: 2%;
+	height: 6%;
+	font-size: 12px;
+}
+#dobSection{
+	float:right;
+	width: 30%;
+	margin-right: 8%;
+}
+#mainDateText{
+	float: right;
+	font-weight: bolder;
+	width: 100%;
+	margin-bottom: 0px;
+	font-size: 16px;
+	margin-top: 2%;
+}
+#mainDateIns{
+	float: right;
+	font-weight: lighter;
+	margin-top: 0px;
+	color:grey;
+	font-size:13px;
+	margin-right: 6%;
+}
+#countryBtnHolder{
+	float: left;
+	background: linear-gradient(180deg, blue 30%, #5d5dff 80%);
+	border-radius: 15px;
+	height: 40px;
+	margin-left: 10%;
+	margin-top: 5%;
+	width: 42%;
+	margin-bottom: 4%;
+}
+#countryBtn{
+	color: white;
+	width: 100%;
+	text-align: center;
+	margin-top: 10px;
+	margin-bottom:0px;
+	font-size: 15px;
+	font-weight: bolder;
+}
+#selectDateHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 55%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-size: 17px;
+}
+#prefCurrencyHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 10%;
+	width: 74%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-size: 14px;
+}
+#customBeatTransHeader{
+	float:left;
+	font-weight: bolder;
+	margin-top: 2%;
+	margin-left: 10%;
+	width: 74%;
+	margin-top: 5%;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-size: 14px;
+}
+	#customBeatTransInput{
+		float:left;
+		height: 30px;
+		border: none;
+		border-bottom: 2px solid black;
+		width:100px;
+		font-size: 1.2rem;
+		margin-left: 10%
+	}
+.searchSection{
+	float:left;
+	width: 100%;
+	height: 42px;
+	background: black;
+	margin-top: 0px;
+}
+.searchSection2{
+	float:left;
+	width: 100%;
+	height: 42px;
+	background: black;
+	margin-top: 0%;
+}
+.searchField{
+	width: 82%;
+	float: left;
+	margin-left: 3.5%;
+	margin-top: 6px;
+	height: 24px;
+	font-size: 12px;
+}
+.searchInitBtn{
+	float:left;
+	width: 20px;
+	margin-top: 12px;
+	margin-left: 6px;
+}
+
+#beatUploadWindow{
+	float:left;
+	width: 92%;
+	height: 87%;
+	box-shadow: 0px 0px 3px black;
+	border-radius: 12px;
+	background: white;
+	margin-left: 2%;
+	margin-top: 3%;
+	overflow-y: scroll;
+	overflow-x: hidden;
+	display: none;
+	opacity: 0;
+	position: fixed;
+	z-index: 11;
+}
+#firstNameInput{
+	margin-top: 5%;
+}
+.inputField{
+	float:left
+}
+.inputHeader{
+	float:left;
+	width: 80%;
+	color: #b88b45;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	margin-left: 10%;
+}
+.inputHeader3{
+	float:left;
+	width: 90%;
+	color: #b88b45;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 23px;
+	margin-left: 1%;
+}
+.inputHeader2{
+	float:left;
+	width: 80%;
+	color: grey;
+	margin-bottom: 0px;
+	font-weight: bolder;
+	font-size: 0.8rem;
+	margin-left: 10%;
+	margin-top: 2px
+}
+#instrumentsSelectedSection{
+	float:left;
+	width: 82%;
+	margin-left: 10%;
+	margin-top: 2%;
+}
+.vibeInsObj{
+	float:left;
+	height: 24px;
+	background: grey;
+	border-radius: 13px;
+	margin-top: 2%;
+	margin-left: 4px;
+}
+.vibeInsRemove{
+	float:left;
+	height: 20px;
+	width: 20px;
+	margin-left: 3px;
+	background: white;
+	border-radius: 14px;
+	margin-top: 2px;
+}
+.vibeInsText{
+	float:left;
+	margin-top: 3px;
+	margin-bottom: 0px;
+	margin-left: 4px;
+	margin-right: 16px;
+	color: white;
+	font-weight: bold;
+	font-size: 15px;
+}
+.vibeInsObj2{
+	float:left;
+	height: 14px;
+	background: grey;
+	border-radius: 15px;
+}
+.vibeInsRemove2{
+	float:left;
+	height: 12px;
+	width: 12px;
+	margin-left: 2px;
+	border-radius: 6px;
+	background: white;
+	box-shadow: 0px 0px 2px black;
+	margin-top: 1px;
+}
+.vibeInsText2{
+	float:left;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	margin-left: 4px;
+	margin-right: 9px;
+	color: white;
+	font-weight: bold;
+	font-size: 11px;
+}
+
+
+.list-track-title{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: #b88b45;
+	font-size: 0.8rem;
+	margin-top: 14px;
+	margin-bottom:0px
+}
+.list-track-producers{
+	float: left;
+  width: 100%;
+  color: grey;
+  font-size: 0.7rem;
+	margin-top: 1px;
+	margin-bottom:0px
+}
+.list-vibes-container{
+	float:left;
+	width: 100%;
+}
+.list-instruments{
+	float:left;
+	width: 100%;
+	font-size: 0.6rem;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+.list-command-buttons{
+	float:left;
+	width: 100%;
+	margin-top: 2%;
+}
+.request-changes-btn{
+	float:right;
+	border: 1px solid darkgreen;
+	color: darkgreen;
+	background: none;
+	font-size: 76%;
+	margin-right: 79px;
+	margin-top: 12px;
+	margin-bottom: 8%;
+	height: 27px;
+}
+
+.fileNameDsp{
+	float:left;
+	width:60%;
+	margin-left:10%;
+	border: 1px solid black;
+	border-radius: 12px;
+	margin-top: 7px;
+}
+.fileNameText{
+	float:left;
+	margin-top: 4px;
+	margin-bottom: 4px;
+	margin-left: 8px;
+}
+#fileUploadBtn{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 20px;
+	border: none;
+	box-shadow: 0px 2px 5px black;
+	margin-left: 30%;
+	margin-top: 3%;
+	margin-bottom: 3%;
+	background: #b88b45;
+	color: white;
+	font-size: 15px;
+	font-weight: bolder;
+}
+.browseBtn{
+	float:left;
+	width: 20%;
+	height: 30px;
+	border-radius: 15px;
+	margin-top: 7px;
+	margin-left: 10px;
+	background: none;
+	border: solid 4px black;
+	font-weight: bolder;
+}
+
+#sp-artworkHolder{
+	float:left;
+	width: 89%;
+	height: 80%;
+	border-radius: 12px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 5%;
+	overflow: hidden;
+	margin-left: 0%;
+}
+#sp-details-section{
+	float:left;
+	width: 100%;
+	background:none;
+	margin-left: 4%;
+	height: 80%;
+	margin-top: 1%;
+}
+
+.sp-detail{
+	float:left;
+	width:199%;
+	margin-bottom: 0px;
+	margin-left: 1%;
+	font-size: 20px;
+	margin-top: 0px;
+}
+
+#sp-vibes-dsp{
+	width:80%;
+	float:left;
+	margin-left: 1%;
+	margin-top: 5px;
+}
+
+#sp-ins-dsp{
+	width:80%;
+	float:left;
+	margin-left: 1%;
+	margin-top: 5px;
+}
+#sp-x1{
+	float:left;
+	width: 100%;
+	margin-left: 4%;
+}
+#sp-priceHeader{
+	 font-size: 21px;
+	 margin-bottom: 0px;
+}
+#sp-priceValue{
+	 font-size: 31px;
+	 width: 100%;
+	 float: left;
+	 margin-bottom: 0px;
+	 margin-top: 0px;
+	 font-weight: bolder;
+	 margin-left: 1%;
+}
+#sp-buy-now{
+	float:left;
+	width: 70%;
+	height: 48px;
+	border-radius: 20px;
+	background: #b88b45;
+	border: none;
+	box-shadow: 0px 2px 6px black;
+	margin-top: 13%;
+	font-size: 17px;
+	margin-left: 12%;
+	font-weight: bolder;
+}
+#sp-preview{
+	float:left;
+	width: 70%;
+	height: 40px;
+	border-radius: 20px;
+	background: #b88b45;
+	border: none;
+	box-shadow: 0px 2px 6px black;
+	margin-top: 13%;
+}
+
+.sp-prev-play{
+	float:left;
+	width: 30px;
+	margin-left:1%;
+	margin-top:1%;
+}
+.sp-prev-text{
+	float:left;
+	font-weight:bold;
+	color:white;
+	font-size: 24px;
+	margin-left:1%;
+	margin-top:1%;
+}
+#uploadHeader{
+	margin-left: 28%;
+}
+#adSection3{
+	float: left;
+	width: 18%;
+	margin-top: 9%;
+}
+#sp-artwork{
+	width: 100%;
+	height: 100%
+}
+#lower-container{
+	width: 100%;
+	height: 62%;
+	float: left;
+}
+/*Menus*/
+#nonUserMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+#userPresentMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0;
+}
+#producerMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+#profileMenu{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
+}
+.menu-item{
+	float: left;
+	width: 100%;
+	font-size: 1.0rem;
+	color: black;
+	font-family: Calibri;
+	margin-top: 33px;
+}
+.menu-item:hover{
+	font-size: 1.2rem;
+	color: #b88b45;
+}
+.menuHolder{
+	list-style-type: none
+}
+.initiator-profile-image-holder{
+	
+	float: left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 15%;
+	margin-top: 2%;
+	overflow: hidden
+}
+.initiator-profile-image{
+	float: left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden
+}
+.cashLogo{
+	
+	float:left;
+	width: 48px;
+	margin-top: 6%;
+	margin-left: 6%;
+	
+}
+.responder-profile-image-holder{
+	float: left;
+	width: 80px;
+	height: 80px;
+	border-radius: 40px;
+	box-shadow: 0px 2px 3px black;
+	margin-left: 6%;
+	margin-top: 2%;
+	overflow: hidden
+}
+.initiator-profile-image{
+	width: 100%;
+	height: 100%;
+}
+.header-tags{
+	width: 100%;
+	float:left
+}
+.initiator-tag{
+	float:left;
+	text-align: center;
+	width: 115px;
+	margin-left: 11%;
+	font-size: 1.0rem;
+}
+.responder-tag{
+	float:left;
+	text-align: center;
+	width: 115px;
+	margin-left: 15%;
+	font-size: 1.0rem;
+}
+.greyDivider{
+	float:left;
+	width: 100%;
+	height:2px;
+	background: grey
+}
+#cashLogo{
+	float:left;
+	width: 100px;
+	height: 100px;
+	margin-left:5%
+}
+.order-details-section{
+	float:left;
+	width: 100%;
+	height: 57%;
+	overflow-y: scroll
+}
+.ins-selected-header{
+	float:left;
+	margin-bottom:0px;
+	margin-top: 13px;
+	font-weight: bolder;
+	
+	color: #b88b45;
+	margin-left: 4%;
+	font-size: 17px;
+	margin-right: 48%;
+}
+.ins-selected-header2{
+	float:left;
+	margin-bottom:0px;
+	margin-top: 24px;
+	margin-left: 3%;
+	font-weight: bolder;
+	
+	color: #b88b45;
+	font-size: 1.0rem;
+}
+.custom-order-instructions-input{
+	float:left;
+	width: 91%;
+	height:45%;
+	margin-top:8px;
+	margin-left: 2%
+}
+.customOrdersNote{
+	float:left;
+	width: 90%;
+	color:gray;
+	margin-top: 5px;
+	font-weight: bold;
+	text-align: center;
+	margin-bottom: 0px;
+	font-size: 0.7rem;
+	margin-left: 5%;
+}
+.contact-details-holder{
+	width: 100%;
+	float:left
+}
+.xxx3{
+	float:right;
+	width: 26px;
+	margin-right: 6%;
+	margin-top: 3%;
+}
+#producer-reach-out{
+	float:right;
+	margin-top: 17px;
+	margin-right: 2%;
+	font-weight: bold;
+	font-size: 0.8rem;
+}
+#completeCustomOrder{
+	float:left;
+	width: 40%;
+	height: 38px;
+	border-radius: 20px;
+	box-shadow: 0px 2px 3px black;
+	color:white;
+	border: none;
+	margin-left:30%;
+	margin-top: 7%;
+	margin-bottom: 5%;
+	background: #b88b45;
+	font-size: 1.0rem;
+}
+.ins-collection-details{
+	float:left;
+	width: 100%;
+	height: 61%;
+	overflow-y:scroll
+}
+#files-available{
+	float:left;
+	width:100%;
+	margin-top: 4%;
+}
+.fileActualIcon{
+	float:left;
+	width: 66px;
+}
+.fileFormatText{
+	float:right;
+	background: #b88b45;
+	font-size: 14px;
+	font-weight: bold;
+	margin-top: -13px;
+	width: 47px;
+	text-align: center;
+	margin-bottom: 0px;
+	margin-right: 17%;
+}
+.fileActualIconx{
+	float:left;
+	width: 66px;
+}
+.fileFormatTextx{
+	float:right;
+	background: #b88b45;
+	font-size: 14px;
+	font-weight: bold;
+	margin-top: -13px;
+	width: 47px;
+	text-align: center;
+	margin-bottom: 0px;
+	margin-right: 17%;
+}
+#x34{
+	margin-right: 2%;
+}
+.fileIcon{
+	float:left;
+	width: 88px;
+	margin-left: 2%;
+}
+.fileIconx{
+	float:left;
+	width: 88px;
+	margin-left: 2%;
+}
+.file-uploaded-name{
+	float:left;
+	font-size: 20px;
+	color: #b88b45;
+	font-weight: bold;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 73%;
+}
+.file-uploaded-date{
+	float:left;
+	font-size: 16px;
+	color: grey;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	width: 74%;
+}
+#downloadBtn{
+	float:left;
+	width: 40px;
+	margin-left: 30%;
+	margin-top: 2%
+}
+.downloadSection{
+	float:left;
+	width: 100%;
+	margin-top: 11%;
+	margin-bottom: 9%;
+}
+#downloadBtn{
+	width: 36px;
+	float:left;
+	margin-left: 23%;
+	margin-top: 0px;
+}
+#downloadBtnText{
+	float:left;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	margin-left: 2%;
+	font-weight: bolder;
+	font-size: 24px;
+	color: #b88b45;
+}
+.order-number{
+	float:left;
+	width: 90%;
+	font-weight: bolder;
+	margin-bottom: 0px;
+	margin-top: 2px;
+	margin-left: 4%;
+	font-size: 22px;
+}
+
+#currencySelectorWindow{
+	float:left;
+	width: 90%;
+	height: 64%;
+	margin-top: 273%;
+	margin-left: 4%;
+	display: none;
+	opacity: 0;
+	position: fixed;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	overflow-y: scroll;
+	z-index: 18;
+}
+
+#currencySelectHeader{
+	float:left;
+	width: 100%;
+	margin-top: 14px;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-weight: bolder;
+	text-align: center;
+}
+
+#currencyList{
+	float: left;
+	width: 100%;
+	height: 84%;
+	list-style-type: none;
+	padding: 0px;
+}
+
+.currency-list-item{
+	float:left;
+	width: 100%;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	font-family: Calibri;
+}
+
+#processCompleteWindow{
+	float:left;
+	width: 85%;
+	margin-left: 5%;
+	margin-top: 200%;
+	position: fixed;
+	z-index: 11;
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0px 2px 7px black;
+	opacity: 0;
+	display: none;
+}
+#okayImage{
+	float:left;
+	width: 118px;
+	margin-top: 2%;
+	margin-left: 31%;
+}
+#message{
+	float:left;
+	width: 90%;
+	text-align: center;
+	color: #b88b45;
+	margin-left:5%;
+	font-size: 13px;
+}
+#specialCode{
+	float:left;
+	float:left;
+	width: 90%;
+	text-align: center;
+	color: black;
+	margin-left:5%;
+	font-size: 24px;
+	font-weight: bolder;
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+#processDoneBtn{
+	float:left;
+	width: 30%;
+	text-align: center;
+	background: #b88b45;
+	margin-left:35%;
+	font-size: 16px;
+	color:white;
+	height: 40px;
+	border-radius: 20px;
+	margin-top: 2%;
+	margin-bottom: 7%;
+}
+#priceInputSection{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+#actualPriceSection{
+	float: left;
+	width: 300px;
+	margin-left: 62px;
+}
+#priceInput{
+	float:left;
+	height: 40px;
+	border-left: none;
+	border-right: none;
+	border-top: none;
+	border-bottom: 2px solid black;
+	margin-left: 7%;
+	width: 29%;
+}
+#priceDropDown{
+	float:left;
+	width: 30px;
+	margin-top: 17px;
+	margin-left: 9px;
+}
+#freeBeatSect{
+	float: right;
+	margin-right: 8%;
+	width: 149px;
+	margin-top: 19px;
+}
+#freeBeatSwitch{
+	float:left;
+	width: 60px;
+	height:30px;
+	border-radius: 15px;
+	background: grey;
+	margin-left: 6%;
+}
+#freeBeatActuator{
+	float:left;
+	width:30px;
+	height: 30px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#currencyDsp{
+	float:left;
+	font-weight: bold;
+	font-size: 20px;
+	color: black;
+	margin-left: 6px;
+}
+#freeBeatIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 20px;
+	color: black;
+	margin-top: 2px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#pIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 14px;
+	color: black;
+	margin-top: 6px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#pSect{
+	float: right;
+	margin-right: 3%;
+	width: 42%;
+	margin-top: 42px;
+}
+#pSwitch{
+	float:left;
+	width: 45px;
+	height:24px;
+	border-radius: 25px;
+	background: grey;
+	margin-left: 6%;
+	margin-top: 2%;
+}
+#pActuator{
+	float:left;
+	width:23px;
+	height: 23px;
+	border-radius:13px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#zIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 15px;
+	color: black;
+	margin-top: 6px;
+	color: grey;
+	margin-bottom: 0px;
+	margin-left: 9px;
+}
+#zSect{
+	float: left;
+	margin-left: 0%;
+	width: 43%;
+	margin-top: 12%;
+}
+#zSwitch{
+	float:left;
+	width: 47px;
+	height:24px;
+	border-radius: 25px;
+	background: grey;
+	margin-left: 6%;
+	margin-top: 2%;
+}
+#zActuator{
+	float:left;
+	width:23px;
+	height: 23px;
+	border-radius:13px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#tsSect{
+	float: right;
+	margin-right: 6%;
+	width: 54%;
+	margin-top: 4%;
+}
+#tsSwitch{
+	float:left;
+	width: 55px;
+	height: 27px;
+	border-radius: 25px;
+	background: grey;
+	margin-left: 6%;
+}
+#tsActuator{
+	float:left;
+	width: 26px;
+	height: 26px;
+	border-radius:25px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#tsIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 15px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+}
+#agreeSection{
+	float:left;
+	width: 99%;
+	margin-top:2%;
+	margin-left: 13%;
+}
+#agreeSect{
+	float: right;
+	margin-right: -1%;
+	width: 105%;
+	margin-top: 19px;
+}
+#agreeIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 15px;
+	color: black;
+	margin-top: 5px;
+	color: grey;
+	margin-bottom: 0px;
+	width: 70%;
+}
+#agreeSwitch{
+	float:left;
+	width: 45px;
+	height:24px;
+	border-radius: 25px;
+	background: grey;
+	margin-left: 0%;
+	margin-top: 2%;
+}
+#agreeActuator{
+	float:left;
+	width:23px;
+	height: 23px;
+	border-radius:15px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#addStemsSection{
+	float: right;
+	margin-right: 0%;
+	width: 300px;
+	margin-top: 19px;
+}
+#addStemsSect{
+	float: right;
+	margin-right: 8%;
+	width: 69%;
+	margin-top: 19px;
+}
+#addStemsIndicator{
+	float:left;
+	font-weight: bold;
+	font-size: 16px;
+	color: black;
+	margin-top: 13px;
+	color: grey;
+	margin-bottom: 0px;
+	font-size: 1.0rem;
+}
+#addStemsSwitch{
+	float:left;
+	width: 58px;
+	height: 30px;
+	border-radius: 25px;
+	background: grey;
+	margin-left: 5%;
+	margin-top: 3%;
+}
+#addStemsActuator{
+	float:left;
+	width: 30px;
+	height: 30px;
+	border-radius:25px;
+	box-shadow: 0px 0px 3px black;
+	background: linear-gradient(135deg, lightgray 30%, white 80%);
+}
+#noInstrumentalHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: gray;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	display: none;
+}
+#noInstrumentalHeader2{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	color: gray;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	text-align: center;
+	display: none;
+}
+#loginWndow{
+	float:left;
+	border-radius: 12px;
+	margin-top: 300%;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	width: 86%;
+	height: 72%;
+	opacity: 0;
+	display: none;
+	margin-left: 5%;
+	position: fixed;
+	z-index: 14;
+}
+
+#loginIns{
+	float:left;
+	width: 100%;
+	font-size: 18px;
+	color: grey;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 32%;
+	margin-bottom: 0px;
+	font-size: 0.9rem;
+}
+.loginInputField{
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top: 24px;
+	border-radius: 12px;
+	border: 1px solid black;
+	height: 38px;
+	font-size: 14px;
+}
+#loginInit{
+	float:left;
+	width: 40%;
+	height: 35px;
+	border-radius: 12px;
+	background: #b88b45;
+	margin-left: 30%;
+	color: white;
+	font-weight: bolder;
+	font-size: 1rem;
+	margin-top: 6%;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+}
+#forgotBtn{
+	float:left;
+	width: 100%;
+	margin-top: 10%;
+	text-align: center;
+	color: #b88b45;
+	font-weight: bold;
+	font-size: 1.0rem;
+}
+#credIns{
+	float:left;
+	width: 100%;
+	font-size: 16px;
+	color: grey;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 3%;
+	margin-bottom: 0px
+}
+#changeCredentialsWindow{
+	float:left;
+	border-radius: 12px;
+	margin-top: 300%;
+	background: white;
+	box-shadow: 0px 2px 3px black;
+	width: 50%;
+	height: 55%;
+	opacity: 0;
+	display: none;
+	margin-left: 22%;
+	position: fixed;
+	z-index: 14;
+}
+#credentialsProceed{
+	float:left;
+	width: 40%;
+	height: 40px;
+	border-radius: 12px;
+	background: #b88b45;
+	margin-left: 30%;
+	color: white;
+	font-weight: bolder;
+	font-size: 15px;
+	margin-top: 6%;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	font-family: Calibri;
+}
+
+#secondField{
+	display: none
+}
+#cartMenu{
+	float:left;
+	width: 100%
+}
+#producerTrackMenu{
+	float:left;
+	width: 100%
+}
+#shoppingCartHolder{
+	float:left;
+	width: 40px;
+	height: 40px;
+	position: fixed;
+	margin-left: 81%;
+	border-radius: 20px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	background: white;
+	z-index: 19;
+	margin-top: 133%;
+}
+#shoppingCartBtn{
+	width: 28px;
+	margin-left: 4px;
+	margin-top: 5px;
+}
+
+#shopCartTotalHeader{
+	float:right;
+	font-weight: bolder;
+	color: #b88b45;
+	font-size: 20px;
+	font-family: Calibri;
+	margin-right: 7%;
+	margin-top: 13px;
+	margin-bottom: 0px;
+	margin-left: 80%;
+}
+#shopCartTotalValue{
+	float:right;
+	font-weight: bolder;
+	color: black;
+	font-size: 25px;
+	font-family: Calibri;
+	margin-right: 7%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	margin-left: 80%;
+}
+#shopCartList{
+	float:left;
+	width: 100%;
+	margin-top: 2%;
+}
+#shopCartProceed{
+	float:left;
+	width: 40%;
+	height: 44px;
+	border-radius: 12px;
+	border: none;
+	box-shadow: 0px 2px 3px black;
+	background: #b88b45;
+	color: white;
+	font-weight: bolder;
+	margin-top: 8%;
+	margin-bottom: 12%;
+	margin-left: 30%;
+	font-size: 14px;
+}
+#shopCartSection{
+	float:left;
+	width: 100%;
+	opacity: 0;
+	display: none;
+	overflow-y: scroll;
+	margin-top: 0px;
+	margin-left: -2%;
+	width: 102%;
+}
+.previousPage{
+	float:left;
+	width: 24px;
+	margin-top: 2%;
+	margin-left: 3%;
+}
+#aboutUsSection{
+	float: left;
+	width: 90%;
+	height: 80%;
+	margin-top: 3%;
+	margin-left: -5%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+	background: white;
+}
+#aboutUsHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	font-size: 2.0rem;
+	color: #b88b45;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom: 0px;
+}
+#aboutUsDivider{
+	float: left;
+	width: 80%;
+	height: 3px;
+	border-radius: 1.5px;
+	margin-left: 10%;
+	margin-top: 2%;
+	background: #b88b45;
+}
+#aboutUsContent{
+	float:left;
+	width: 80%;
+	font-size: 16px;
+	color: black;
+	margin-left: 10%;
+	font-size: 1rem;
+}
+#signature{
+	float:left;
+	width: 93px;
+	margin-right: 41%;
+	margin-left: 37%;
+	margin-top: -1%;
+}
+#founderImageHolder{
+	float:right;
+	width: 30%;
+	margin-top: 0%;
+	margin-right: 45%;
+}
+#founderFrame{
+	float:left;
+	width: 180px;
+	height: 180px;
+	border-radius: 90px;
+	box-shadow: 0px 2px 3px black;
+	overflow: hidden;
+	margin-left: 1%;
+}
+#founderImage{
+	float:left;
+	width: 100%;
+	height: 100%
+}
+#founderName{
+	float: left;
+	text-align: center;
+	font-size: 16px;
+	color:#b88b45;
+	margin-left: 19%;
+	width: 140px;
+}
+
+#prefCurrencySection{
+	float:left;
+	width: 100%;
+}
+#prefCurrencyDropDown{
+	float:left;
+	width: 26px;
+	margin-left: 10%;
+	margin-top: 2%;
+}
+#prefCurrencyText{
+	float:left;
+	font-weight: bolder;
+	color: black;
+	font-size: 17px;
+	margin-left: 2%;
+	margin-top: 9px;
+	margin-bottom: 0px;
+}
+#customBeatTransCurrencyText{
+	float:left;
+	font-weight: bolder;
+	color: black;
+	font-size: 20px;
+	margin-left: 1%;
+	margin-top: 13px;
+	margin-bottom: 0px;
+}
+#customBeatTransInpu{
+	float:left;
+	height: 40px;
+	width: 100px;
+	border-bottom: 1px solid black;
+	font-weight: bold;
+	font-size: 24px
+}
+#tcBtn{
+	color:#b88b45
+}
+
+#termsAndConditions{
+	float: left;
+	width: 65%;
+	height: 85%;
+	margin-top: 3%;
+	margin-left: 17.5%;
+	box-shadow: 0px 2px 4px black;
+	border-radius: 12px;
+	display: none;
+	opacity: 0;
+	overflow-y: scroll;
+	background: white;
+	position: fixed;
+	z-index: 18
+}
+#tcHeader{
+	float:left;
+	width: 100%;
+	font-weight: bolder;
+	font-size: 1.2rem;
+	color: #b88b45;
+	text-align: center;
+	margin-top: 2%;
+	margin-bottom: 0px;
+}
+#tcDivider{
+	float: left;
+	width: 80%;
+	height: 3px;
+	border-radius: 1.5px;
+	margin-left: 10%;
+	margin-top: 2%;
+	background: #b88b45;
+}
+#tcContent{
+	float:left;
+	width: 80%;
+	font-size: 16px;
+	color: black;
+	margin-left: 10%;
+}
+#timveka{
+	float:left;
+	width: 23%;
+	margin-left: 2%;
+	margin-top: 8px;
+	margin-left: 24%;
+}
+#emContainer{
+	float:left;
+	width:100%;
+	background:black;
+	margin-top: -53%;
+	overflow: hidden;
+	display: block;
+}
+#eventMarketerPage{
+	width: 100%;
+	height:82%;
+	display: none;
+	opacity:0;
+	overflow-y: scroll;
+}
+#emBackground{
+	float:left;
+	background:white;
+	width: 100%;
+	z-index: 1;
+	height: 29%;
+}
+#eventVideoDsp{
+	float:left;
+	width:87%;
+	margin-left:4.5%;
+	margin-top:5%;
+	height: 78%;
+}
+#eventThumnail{
+	float:left;
+	width: 101%;
+	height: 248px;
+	background: lightgrey;
+	margin-top: -55%;
+	display: block;
+	margin-left: -1%;
+	display: block;
+}
+#startEventVideo{
+	float:left;
+	z-index: 2;
+	width: 43px;
+	display: block;
+	opacity: 1;
+	margin-left: 43%;
+	margin-top: -37%;
+	display: block;
+}
+#buyTicketNowContainer{
+	float:left;
+	margin-left:35%;
+	width:26%;
+	height:39px;
+	background: linear-gradient(180deg, #cfcab7 50%,#f5f5dc 80%);
+	box-shadow: 0px 2px 3px black;
+	border-radius: 12px;
+	margin-top: -12%;
+	z-index: 3;
+}
+#buyTicketNowIcon{
+	float:left;
+	margin-left:5%;
+	width:23px;
+	margin-top: 10px;
+	border-radius: 15px;
+}
+#buyTicketNowText{
+	float:left;
+	width: 65%;
+	margin-left:0%;
+	font-weight: bolder;
+	color:white;
+	text-shadow: 0px 2px 3px black;
+	text-align:center;
+	padding: 0px;
+	margin-top: 13px;
+	font-size: 12px;
+}
+#emDetailsSect{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color: #a9964e;
+	font-weight: bolder;
+	font-size: 24px;
+	margin: 0px;
+	margin-top: 0px;
+	padding: 0px;
+}
+#eventNameText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	font-weight: bolder;
+	color: #b88b45;
+	margin-bottom: 0px;
+}
+#eventDescriptionText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:lighter;
+	font-size: 16px;
+}
+#eventLocationHeader{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:bolder
+}
+#eventLocationText{
+	float:left;
+	width: 100%;
+	text-align: center;
+	color:black;
+	font-weight:lighter
+}
+#ticket-class-holder{
+	width: 65%;
+	margin-left: 18%;
+	float:left;
+	margin-top: 3%;
+	margin-bottom: 12%;
+}
+.ticket-class-object{
+	
+	float: left;
+	width: 66%;
+	height: 67px;
+	margin-left: 11%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+	margin-top: 6%;
+}
+.ticket-class-icon{
+	
+	float: left;
+	width: 28px;
+	margin-left: 14px;
+	margin-top: 21px;
+}
+.ticket-class-text{
+	float:left;
+	margin-top: 13%;
+	margin-bottom: 0px;
+	margin-left: 11%;
+	width: 62%;
+	font-size: 21px;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+}
+#ticketCategorySection{
+	float:left;
+	width: 100%;
+	margin-top: 9%;
+}
+#ticketOptOne{
+	margin-left: 3%;
+}
+#eventLocationHeader{
+	float: left;
+	margin-top: 9%;
+	text-align: left;
+	width: 92%;
+	margin-left: 4%;
+	margin-right: 80%;
+	padding: 0px;
+	margin-bottom: 0px;
+	color: #b88b45;
+	font-size: 17px;
+}
+#eventPriceText{
+	
+	float: left;
+	margin-top: 0%;
+	text-align: left;
+	width: 51%;
+	margin-left: 4%;
+	margin-right: 80%;
+	padding: 0px;
+	margin-bottom: 0px;
+	color: black;
+	font-size: 34px;
+}
+#eventLocationText{
+	
+	text-align: left;
+	width: 80%;
+	font-size: 17px;
+	font-weight: lighter;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	padding: 0px;
+	margin-left: 4%;
+}
+#ticketRefundNote{
+	float:left;
+	width: 80%;
+	text-align: left;
+	margin-left: 10%;
+	margin-top: 5%;
+	padding: 0px;
+	color: black;
+	margin-bottom: 24%;
+	font-weight: lighter;
+	font-size: 15px;
+}
+
+.playlist-category-object{
+	float: left;
+	width: 26%;
+	height: 46px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.playlist-category-icon{
+	float: left;
+	width: 19px;
+	margin-left: 6px;
+	margin-top: 14px;
+}
+.playlist-category-text{
+	float:left;
+	margin-top: 15px;
+	margin-bottom: 0px;
+	margin-left: 0%;
+	width: 62%;
+	font-size: 0.8rem;
+	text-shadow: 0px 2px 1px black;
+	color: #be9047;
+	text-align: center;
+}
+#playlistSelectSect{
+	float:left;
+	width:96%;
+	margin-bottom: 0px;
+	margin-top: 1px;
+}
+#tplOne{
+	margin-left: 25%;
+}
+#playlistSelectHeader{
+	float:left;
+	font-weight: bold;
+	color: #be9047;
+	width: 100%;
+	text-align:center;
+	padding: 0px;
+	margin-top: 4px;
+	margin-bottom: 2px;
+	font-size: 14px;
+}
+
+.producer-option-object{
+	float: left;
+	width: 46%;
+	height: 74px;
+	margin-left: 1%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+	margin-top: 17px;
+}
+.producer-option-icon{
+	float: left;
+	width: 37px;
+	margin-left: 8px;
+	margin-top: 17px;
+}
+.producer-option-text{
+	float:left;
+	margin-top: 24px;
+	margin-bottom: 0px;
+	margin-left: 0%;
+	width: 62%;
+	font-size: 13px;
+	text-shadow: 0px 2px 2px black;
+	color: #be9047;
+	text-align: center;
+	margin-left: -2px;
+}
+
+.client-option-object{
+	float: left;
+	width: 29%;
+	height: 52px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+}
+.client-option-icon{
+	float: left;
+	width: 22px;
+	margin-left: 8px;
+	margin-top: 13%;
+}
+.client-option-text{
+	float:left;
+	margin-top: 10px;
+	margin-bottom: 0px;
+	margin-left: 2%;
+	font-size: 11px;
+	text-shadow: 0px 1px 1px black;
+	color: #be9047;
+	text-align: left;
+	width: 66%;
+}
+.ticket-option-object{
+	float: left;
+	width: 164px;
+	height: 54px;
+	margin-left: 1.5%;
+	border-radius: 12px;
+	border: 1px solid #b78b44;
+	margin-left: 4%;
+}
+.ticket-option-icon{
+	float: left;
+	width: 30px;
+	margin-left: 8px;
+	margin-top: 21px;
+	float:left;
+	margin-top: 11px;
+}
+.ticket-option-text{
+	display: block;
+	opacity: 1;
+	width: 66.5%;
+	color: #b88b45;
+	font-weight: bold;
+	margin-left: 51px;
+	margin-top: 17px;
+	font-size: 17px;
+}
+#findMyTicketx{
+	display: none;
+	opacity: 0;
+	height: 86.5%;
+	overflow-y:scroll 
+}
+#eventMgtMain{
+	display: none;
+	opacity: 0;
+	overflow-y:scroll 
+}
+
+#fmtSearchSection{
+	float:left;
+	width:100%;
+	background: #be9047;
+}
+#fmtIns{
+	float:left;
+	margin-top: 12px;
+	margin-left: 12%;
+	width: 75%;
+	color: white;
+	font-weight: bold;
+	text-align: center;
+	font-size: 0.9rem;
+}
+#fmtInput{
+	float:left;
+	float:left;
+	margin-left: 5%;
+	width: 75%;
+	border-radius: 8px;
+	border: solid 2px white;
+	color:  #be9047;
+	height: 30px;
+	text-align: center;
+	font-weight:bolder;
+	font-size: 13px;
+}.placeholder{
+	color: #be9047;
+	font-weight:bold;
+	text-align: center
+}
+#fmtResultSection{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+
+.ticket-list-object{
+	float:left;
+	width: 89%;
+	margin-left: 4%;
+	margin-top: 7%;
+	box-shadow: 0px 0px 7px black;
+	border-radius: 18px;
+	overflow: hidden;
+}
+.ticket-list-object-container{
+	float:left;
+	width:100%
+}
+
+#noTicketResults{
+	float: left;
+	width:100%;
+	margins: 0px;
+	margin-top: 2%;
+	color:darkgray;
+	font-weight: bolder;
+	display: none;
+}
+
+.xxt-text-details{float: left;width: 100%;height: 100%;margin-left: 0;}
+.xxt-list-event-name-two{float: left;width: 90%;color: black;font-size: 14px;margin-bottom: 0px;text-align: left}
+.xxt-list-event-id{float: left;width: 90%;color: #9e6e6e;font-size: 28px;margin-bottom: 0px;text-align: left;margin-top: 0px;font-weight: bolder;font-size: 17px;}
+.xxt-list-date{float: left;width: 90%;color: black;margin-top: 1px;font-size: 13px;margin-bottom: 0px;}
+.xxt-list-price-header-two{float: right;color: #be4047;text-align: right;margin-top: 21px;margin-bottom: 0px;font-size: 18px;margin-right: 2%;font-weight: bold;}
+.xxt-list-price-level-two{float: right;width: 90%;color: black;text-align: right;margin-top: 0px;margin-bottom: 12%;font-size: 12px;margin-right: 2%;}
+.xxt-confirmed-indicator-two{
+	float:left;
+	font-weight: bolder;
+	border: 2px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 0%;
+	margin-top:-61px;
+	font-size: 18px;
+	margin-right: 2%;
+}
+.xxt-details-section{float: left;width: 71%;height: 100%;margin-left: 3%;}
+
+.ticket-artwork{height: 75px;float: left;border-radius: 17px;box-shadow: 0px 2px 3px;}
+.details-section{float: left;width: 71%;height: 100%;margin-left: 3%;}
+.fmt-profile-image{float: left;width: 80px;height: 80px;border-radius: 40px;box-shadow: 0px 2px 3px black;margin: 12px;display: none;}
+.fmt-text-details{float: left;width: 100%;height: 100%;margin-left: 0;}
+.fmt-list-name{float: left;width: 90%;color: #be4047;margin-bottom: 0px;font-size: 14px;margin-top: 0px;}
+.fmt-list-event-name{float: left;width: 90%;color: black;font-size: 12px;margin-bottom: 0px;text-align: left}
+.fmt-list-event-name-two{float: left;width: 90%;color: black;font-size: 14px;margin-bottom: 0px;text-align: left}
+.fmt-list-event-id{float: left;width: 90%;color: #9e6e6e;font-size: 28px;margin-bottom: 0px;text-align: left;margin-top: 0px;font-weight: bolder;font-size: 17px;}
+.fmt-list-date{float: left;width: 90%;color: black;margin-top: 1px;font-size: 13px;margin-bottom: 0px;}
+.fmt-list-identifier{float: left;width: 90%;color: #be4047;font-weight: bolder;font-size: 17px;margin-top: 2px;}
+.fmt-list-price-header{float: right;color: #be4047;text-align: right;margin-bottom: 0px;font-size: 19px;margin-right: 2%;}
+.fmt-list-price-header-two{float: right;color: #be4047;text-align: right;margin-top: 21px;margin-bottom: 0px;font-size: 18px;margin-right: 2%;font-weight: bold;}
+.fmt-list-price-level{float: right;width: 90%;color: black;text-align: right;margin-top: -7px;margin-bottom: 0px;font-size: 15px;margin-right: 2%;}
+.fmt-list-price-level-two{float: right;width: 90%;color: black;text-align: right;margin-top: 0px;margin-bottom: 12%;font-size: 12px;margin-right: 2%;}
+.fmt-list-price-value{float: right;width: 90%;color: grey;text-align: right;margin-top: -7px;margin-bottom: 7px;font-weight: bolder;font-size: 17px;}
+.fmt-confirmed-indicator{
+	float:left;
+	font-weight: bolder;
+	border: 2px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 0%;
+	margin-top: -72px;
+	font-size: 14px;
+	margin-right: 2%;
+}
+.fmt-confirmed-indicator-two{
+	float:left;
+	font-weight: bolder;
+	border: 2px solid #c29137;
+	border-radius:4px;
+	color: #c29137;
+	background:none;
+	margin-left: 0%;
+	margin-top:-61px;
+	font-size: 18px;
+	margin-right: 2%;
+}
+#fmt-tap-ins-alert{
+	float:left;
+	width: 100%;
+	margin-bottom: 21%;
+	text-align:center;
+	font-size: 14px;
+}
+#fmtResultSection{
+	float:left;
+	width: 100%;
+}
+
+
+#fmtSearch{
+	float:left;
+	width: 24px;
+	margin-left: 2%;
+	margin-top: 16px;
+	margin-bottom: 3%;
+}
+
+#clientOptOne{
+	margin-left: 4%;
+}
+#clientOptTwoText{
+	margin-top: 18px;
+	width: auto;
+	margin-left: 13%;
+}
+#clientOptThreeText{
+	margin-top: 18px;
+	width: auto;
+	margin-left: 11%;
+}
+#clientOptionsBar{
+	float:left;
+	width: 100%;
+	margin-top:21px;
+}
+.promptBeatsBanner{
+	float:left;
+	width: 87%;
+	margin-left: 7%;
+	margin-top: 8px;
+}	
+.clientWindowDsp{
+	float:left;
+	width:100%;
+}
+#addNewTrackBtnx{
+	float:left;
+	margin-left: 2%;
+	width: 28px;
+	margin-top: 2%
+}
+#addNewTrackTextx{
+	float:left;
+	margin-top: 3px;
+	color: #be9022;
+	margin:0px;
+	margin-top:15px;
+	margin-left:5px;
+	font-weight: bolder;
+	font-size: 14px;
+}
+#eventManagementPanel{
+	display: none
+}
+#producerOptOne{
+	margin-left: 1%;
+}
+/*Launch Window*/
+#launchWindowDsp{
+	float:left;
+	width: 101%;
+	height:101%;
+	position:fixed;
+	z-index: 300;
+	background: linear-gradient(180deg, white 40%, #be9047 100%);
+	display:block;
+	opacity: 1;
+	margin: -2%;
+}
+#slideOne{
+	float:left;
+	width:65%;
+	margin-top: 64%;
+	margin-left:16.25%;
+	opacity: 0;
+}
+#textSection{
+	float:left;
+	margin-top:2%;
+	margin-left: 16%;
+	opacity: 1
+}
+#c1{
+	float:left;
+	margin-top:2%;
+	margin-left:10%;
+	color:white;
+	font-size: 25px;
+	text-align:center;
+	padding:0px;
+	margin-left:0%;
+	opacity: 0;
+	margin-top: 1px;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+	text-shadow: 0px 2px 2px black;
+}
+#c2{
+	float:left;
+	margin-top:2%;
+	margin-left:10%;
+	color:black;
+	font-size: 25px;
+	text-align:center;
+	padding:0px;
+	margin-left:0%;
+	opacity: 0;
+	margin-top: 1%;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+}
+#c3{
+	float:left;
+	margin-top:2%;
+	margin-left:0%;
+	color:#b78b44;
+	font-size: 25px;
+	text-align:center;
+	padding:0px;
+	opacity: 0;
+	opacity: 0;
+	margin-top: 2px;
+	margin-bottom: 0px;
+	font-family: Calibri;
+	font-weight: bolder;
+	text-shadow: 0px 1px 1px black;
+}
+#producerAd{
+	float:left;
+	width: 78%;
+	margin-top: 2%;
+	margin-left: 11%;
+}
+#getItNowBtn{
+	float:right;
+	width: 43%;
+	height: 25px;
+	border-radius: 20px;
+	background: linear-gradient(190deg ,white 40%, #b78b44 100%);
+	color: black;
+	font-weight: bolder;
+	margin-right: 30%;
+	margin-top: 5px;
+	display: none;
+	font-size: 10px;
+}
+#plate{
+	float:right;
+	margin-right: 28%;
+	width: 45%;
+}
+#nextAdBtn{
+	float: right;
+	width: 32px;
+	margin-right: 8%;
+	margin-top: 2%;
+	display: none
+}
+/*performance analyser*/
+#multiPurposePerformanceConsole{
+	
+	float:left;
+	width: 70%;
+	border-radius: 12px;
+	box-shadow: 0px 2px 6px black;
+	background:white;
+	margin-left: 15%;
+	margin-top:3%;
+	display:none;
+	opacity:0;
+	
+}
+#yearControls{
+	float:left;
+	width:100%;
+	margin-top: 2%
+}
+#prevYearBtn{
+	float:left;
+	width: 20px;
+	margin-left: 12%
+}
+#yearText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#nextYearBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#monthControls{
+	float:left;
+	width:100%;
+	margin-top: 2%
+}
+#prevMonthBtn{
+	float:left;
+	width: 20px;
+	margin-left: 12%
+}
+#monthText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#nextMonthBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#clientCredDspSect{
+	float:left;
+	width: 100%;
+	margin-top: 2%
+}
+#nextClientBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#clientSelectedName{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#prevClientBtn{
+	float:left;
+	width: 20px;
+	margin-left: 12%
+}
+#clientSelectedImage{
+	float:left;
+	width: 100px;
+	height: 100px;
+	border-radius: 50px;
+	box-shadow: 0px 2px 3px black;
+	margin-top: 3%;
+	margin-left: 15%
+}
+#ordersCountClient{
+	float: right;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+	color:grey
+}
+#clientPerfCatSect{
+	float:left;
+	width:100%;
+	margin-top: 2%
+}
+#prevPerfCategoryBtn{
+	float:left;
+	width: 20px;
+	margin-left: 12%
+}
+#clientCatText{
+	float: left;
+	width: 150px;
+	text-align: center;
+	font-weight: bolder;
+	margin-left: 2%;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding: 0px;
+}
+#nextPerfCategoryBtn{
+	float:left;
+	width: 20px;
+	margin-left: 2%
+}
+#chartContainerPerformance{}
+
+
+
+
+
+/*Playlist Defaults*/
+#tplOne{
+	background: #b78b44;
+}
+#tplOneText{
+	color:white
+}
+}
