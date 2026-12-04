@@ -724,7 +724,7 @@ async function filterTicketData(tickets,input,passedEvents){
 	
 	return output
 }
-unction generateTicketId(){
+function generateTicketId(){
 	let output = null 
 	
 	let blueprint = "TMVC-"
