@@ -3360,7 +3360,7 @@ setInterval(async()=>{
 	let withdrawals = getWithdrawalsRecord.body
 	//check pending disbursals
 	
-	pendingDisbursements.forEach((transaction)=>{
+	pendingDisbursements.forEach(async(transaction)=>{
 		const params = new URLSearchParams({
 		  referenceId: transaction.transactionId,
 		});
