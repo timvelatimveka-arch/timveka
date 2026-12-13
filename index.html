@@ -61,6 +61,10 @@
 						</div>
 					</div>
 					
+					<p class="main-playlist-header" id="topPoolHeader">Top Tracks</p>
+					<div id="topBeatListSection"></div>
+					
+					<p class="main-playlist-header" id="mainPoolHeader">All Tracks</p>
 					<div id="beatListSection"></div>
 					
 				</div>
@@ -116,10 +120,17 @@
 							<img id="producerPoolSearch" class="searchInitBtn" src="Images/search.png"/>
 						</div>
 						
+						<div class="linkHolder2">
+							<p id="linkText_xx_prod" class="linkText2">https://timveka.site/T10101</p>
+							<img id="linkCopyBtn_xx_prod" class="linkCopyBtn2" src="Images/copy.png"/>
+						</div>
+						
 						<div class="reportPanel">
 							<div id="prod-withdraw-btn"class="widthdraw-funds-cont" onclick="withdrawFunds()">
 								<img id="prod-withdraw-icon" onclick="withdrawFunds()" class="widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
 								<p id="prod-withdraw-text" onclick="withdrawFunds()" class="widthdraw-funds-text">Withdraw Funds</p>
+								<p id="prod-withdraw-value-text" onclick="withdrawFunds()" class="widthdraw-funds-value-text">0.0 ZMW</p>
+								
 							</div>
 							<p class="totalRevenueHeader">Annual Revenue</p>
 							<p id="prodAnnualRevenue" class="totalRevenueValue">0.00 ZMW</p>
@@ -272,34 +283,112 @@
 					<div class="greyDivider"></div>
 					<div class="ins-collection-details">
 					
-						<div class="contact-details-holder">
-							<img class="xxx3" src="Images/whatsappblack.png"/>
-							<p id="producer-reach-out-2">+260 XXX XXXXXX</p>
-						</div>
-						<p class="ins-selected-header">Order Number</p>
-						<p id="orderOutputOrderNumber" class="order-number">Order Number</p>
-						<p class="ins-selected-header">Notes from producer</p>
-						<p id="orderOutputProdMsg" class="order-number">Producer Message</p>
-						<p class="ins-selected-header">Instrumental</p>
-						<p id="noInstrumentalHeader2">No Instrumental Selected</p>
-						<div id="orderOutputTrack" class="track-dsp-mpds">
+						<div id="collect-section-client">
+							<div class="contact-details-holder">
+								<img class="xxx3" src="Images/whatsappblack.png"/>
+								<p id="producer-reach-out-2">+260 XXX XXXXXX</p>
+							</div>
 							
-						</div>
-						
-						<p class="ins-selected-header" id="x34">Files Attached</p>
-						<div id="files-available">
-						
-							<div class="fileIcon">
+							<div class="markers-section">
+								<div class="collect-prod-done-indicator">
+									<img class="collect-prod-done-img" src="Images/checked.png"/>
+									<p class="collect-prod-done-text">Completed</p>
+								</div>
+								<div class="collect-prod-rejected-indicator">
+									<img class="collect-prod-rejected-img" src="Images/closeorange.png"/>
+									<p class="collect-prod-rejected-text">Rejected</p>
+								</div>
+							</div>
 							
-								<img class="fileActualIcon" src="Images/file.png" />
-								<p class="fileFormatText">.zip</p>
+							<input id="markCompleteSwitch" type="checkbox"/>
+							<p id="markCompleteText">Mark as complete</p>
+							<input id="markRejectedSwitch" type="checkbox"/>
+							<p id="markRejectedText">Mark as rejected</p>
+							
+							<p class="ins-selected-header">Order Number</p>
+							<p id="orderOutputOrderNumber" class="order-number">Order Number</p>
+							<p class="ins-selected-header">Correspondence</p>
+							<div id="orderOutputProdMsgs" class="collectionsMsgDsp">
+							
+								<div class="general-msg-container">
+									<img class="general-msg-sender"/>
+									<div class="general-msg-sender-details">
+										<p class="general-msg-sender-name">Name</p>
+										<p class="general-msg-date-sent">dd/mm/yyyy at mm:hh</p>
+									</div>
+									<img class="general-msg-menu-btn" src="Images/menuinactive.png"/>
+									<p class="general-msg-text">Message Text</p>
+								</div>
 							
 							</div>
-							<p id="zipFileName" class="file-uploaded-name">File Name</p>
-							<p id="zipDateUploaded" class="file-uploaded-date">Uploaded on dd/mm/yyyy</p>
+							<p class="collect-prod-no-track-header">No Messages</p>
+							
+							<button class="newMessageBtn">+ New Message</button>
+							
+							
+							<p class="ins-selected-header">Instrumental</p>
+							<div id="orderOutputTrack" class="track-dsp-mpds">
+								
+							</div>
+							<p id="noInstrumentalHeader2">No Instrumental Selected</p>
+							
+							<div id="files-available">
+								<p class="ins-selected-header" id="x34">Files Attached</p>
+							
+								<div class="fileIcon">
+								
+									<img class="fileActualIcon" src="Images/file.png" />
+									<p class="fileFormatText">.zip</p>
+								
+								</div>
+								<p id="zipFileName" class="file-uploaded-name">File Name</p>
+								<p id="zipDateUploaded" class="file-uploaded-date">Uploaded on dd/mm/yyyy</p>
+							
+							</div>
+						</div>
+						<div id="collect-section-prod">
+							<div class="markers-section">
+								<div class="collect-prod-done-indicator">
+									<img class="collect-prod-done-img" src="Images/checked.png"/>
+									<p class="collect-prod-done-text">Completed</p>
+								</div>
+								<div class="collect-prod-rejected-indicator">
+									<img class="collect-prod-rejected-img" src="Images/closeorange.png"/>
+									<p class="collect-prod-rejected-text">Rejected</p>
+								</div>
+							</div>
+							
+							<p class="collect-prod-track-header">Selected Track</p>
+							<div id="collect-prod-track-dsp"></div>
+							<p class="collect-prod-no-track-header">No Track Attached</p>
+							<p class="ins-selected-header">Correspondence</p>
+							<div id="collect-prod-notes-dsp" class="collectionsMsgDsp"></div>
+							<p class="collect-prod-no-track-header">No Messages</p>
+							<button class="newMessageBtn">+ New Message</button>
+							<div id="producer-files-input">
+							
+								
+							
+								<p id="producer-files-header">Select Files to Upload</p>
+							
+								<p id="prod-input-notes-header">Notes</p>
+							
+								<textarea id="prod-sect-notes-input"></textarea>
+							
+								<input id="x-file-input-ins"type="file" accept=".zip,.wav,.mp3" hidden/>
+								
+								<div id="file-name-dsp-section">
+								
+									<p id="file-name-dsp-text">Select Submission files (.zip/.wav/.mp3)</p>
+									<button id="x-file-browse-btn" onclick="runProducerOrderFileInput()">Browse</button>
+								
+								</div>
+								
+								<button id="prod-submit-btn">Submit Work</button>
+								
+							</div>
 						
 						</div>
-					
 						<div class="downloadSection">
 						
 							<img id="downloadBtn" src="Images/downloadactive.png" />
@@ -323,19 +412,24 @@
 						<img id="client-menu-btn" src="Images/menuinactive.png"/>
 						
 					</div>
-					
+					<div class="linkHolder2">
+						<p id="linkText_xx_client" class="linkText2">https://timveka.site/T10101</p>
+						<img id="linkCopyBtn_xx_client" class="linkCopyBtn2" src="Images/copy.png"/>
+					</div>
 					<img id="buyBeatsRightNow" class="promptBeatsBanner" src="Images/buyBeatsBanner.png"/>
-					<div class="reportPanel">
+					<div class="reportPanel" id="clientReportPanel">
 						
 							<div class="widthdraw-funds-cont"  onclick="withdrawFunds()" id="client-withdraw-btn">
 								<img id="client-withdraw-icon"  onclick="withdrawFunds()" class="widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
 								<p id="client-withdraw-text" onclick="withdrawFunds()" class="widthdraw-funds-text">Withdraw Funds</p>
+								<p id="client-withdraw-value-text" onclick="withdrawFunds()" class="widthdraw-funds-value-text">0.0 ZMW</p>
 							</div>
 						
 							<p class="totalRevenueHeader">Annual Revenue</p>
 							<p id="clientAnnualRevenue" class="totalRevenueValue">0.00 ZMW</p>
 							<p class="totalRevenueHeader">Monthly Revenue</p>
 							<p id="clientMonthlyRevenue" class="monthRevenueValue">0.00 ZMW</p>
+							<button class="addFundsBtn">+ Add Funds</button>
 							<p class="seeMoreHeader" onclick="openPerformanceConsole()">See more details</p>
 						
 						</div>
@@ -418,9 +512,9 @@
 					
 					<div id="sp-details-section">
 
-						<div id="linkHolder">
-							<p id="linkText">https://timveka.site/T10101</p>
-							<img id="linkCopyBtn" src="Images/copy.png"/>
+						<div class="linkHolder">
+							<p id="linkText_xx" class="linkText">https://timveka.site/T10101</p>
+							<img id="linkCopyBtn_xx" class="linkCopyBtn" src="Images/copy.png"/>
 						</div>
 
 						<p class="inputHeader3">Track Name</p>
@@ -499,6 +593,7 @@
 						<li id="loginOne"class="menu-item">Login</li>
 						<li id="aboutUsOne" class="menu-item">About Us</li>
 						<li id="findMyTicket" class="menu-item">Find My Ticket</li>
+						<li id="contactUsBtn" class="menu-item">Contact Us</li>
 					</ul>
 					<ul id="userPresentMenu" class="menuHolder">
 						<li id="homeBtnTwo" class="menu-item">Home</li>
@@ -506,6 +601,7 @@
 						<li id="profileBtn" class="menu-item">My Profile</li>
 						<li id="aboutUsTwo" class="menu-item">About Us</li>
 						<li id="findMyTicket2" class="menu-item">Find My Ticket</li>
+						<li id="contactUsBtn2" class="menu-item">Contact Us</li>
 					</ul>
 					
 					<ul id="profileMenu" class="menuHolder">
@@ -735,10 +831,10 @@
 						  };
 						</script>
 						<script src="https://bellnewyork.org/22/8b2cfb3529269cf4277cb8d7cca64536"></script>
-						<p id="noTicketsHeader" class="rit">No data available</p>
 						<div id="evt-event-tickets-issued-list">
 							
 						</div>
+						<p id="noTicketsHeader" class="rit">No data available</p>
 					</div>
 					<div id="evt-page-three" class="evt-page-dsp">
 						<img id="evt-prev-page-three" src="Images/back.png" class="previousPage"/>
@@ -1050,6 +1146,7 @@
 					<div class="m_widthdraw-funds-cont"  onclick="withdrawFunds()" id="mtdsp-withdraw-btn">
 						<img id="mtdsp-withdraw-icon"  onclick="withdrawFunds()" class="m_widthdraw-funds-icon" src="Images/withdrawal_active.png"/>
 						<p id="mtdsp-withdraw-text" onclick="withdrawFunds()" class="m_widthdraw-funds-text">Withdraw Funds</p>
+						<p id="mtdsp-withdraw-value-text" onclick="withdrawFunds()" class="widthdraw-funds-value-text">0.0 ZMW</p>
 					</div>
 				
 					<p class="totalRevenueHeader">Available Funds</p>
@@ -1064,72 +1161,116 @@
 				<div id="multi-purpose-options-holder">
 					<div id="mtdsp-client-options-holder">
 						
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+						<div id="mtdsp_client_opt_one_btn" class="mtdsp-option-object">
+							<div id="mtdsp_client_icon_one_holder" class="mtdsp-icon-holder">
+								<img id="mtdsp_client_icon_one" class="mtdsp-option-icon" src="Images/top_tracks_icon.png"/>
 							</div>
-							<p class="mtdsp-option-text">Top Tracks</p>
+							<p id="mtdsp_client_text_one" class="mtdsp-option-text">Top Tracks</p>
 						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+						<div id="mtdsp_client_opt_two_btn" class="mtdsp-option-object">
+							<div id="mtdsp_client_icon_two_holder" class="mtdsp-icon-holder">
+								<img id="mtdsp_client_icon_two" class="mtdsp-option-icon" src="Images/purchases_icon.png"/>
 							</div>
-							<p class="mtdsp-option-text">Purchases</p>
+							<p id="mtdsp_client_text_two" class="mtdsp-option-text">Purchases</p>
 						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+						<div id="mtdsp_client_opt_three_btn" class="mtdsp-option-object">
+							<div id="mtdsp_client_icon_three_holder" class="mtdsp-icon-holder">
+								<img id="mtdsp_client_icon_three" class="mtdsp-option-icon" src="Images/sales_icon.png"/>
 							</div>
-							<p class="mtdsp-option-text">Sales</p>
+							<p id="mtdsp_client_text_three" class="mtdsp-option-text">Sales</p>
 						</div>
-						
+						<div id="mtdsp_client_opt_four_btn" class="mtdsp-option-object">
+							<div id="mtdsp_client_icon_four_holder" class="mtdsp-icon-holder">
+								<img id="mtdsp_client_icon_four" class="mtdsp-option-icon" src="Images/income_icon.png"/>
+							</div>
+							<p id="mtdsp_client_text_four" class="mtdsp-option-text">Deposits</p>
+						</div>
+						<div id="mtdsp_client_opt_five_btn" class="mtdsp-option-object">
+							<div id="mtdsp_client_icon_five_holder" class="mtdsp-icon-holder">
+								<img id="mtdsp_client_icon_five" class="mtdsp-option-icon" src="Images/withdraw_icon.png"/>
+							</div>
+							<p id="mtdsp_client_text_five" class="mtdsp-option-text">Withdrawals</p>
+						</div>
 					</div>
 					<div id="mtdsp-prod-options-holder">
-					
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+						<div style="float:left; width:3000px">
+							<div id="mtdsp_prod_opt_one_btn" class="mtdsp-option-object">
+								<div class="mtdsp-icon-holder" id="mtdsp_prod_icon_one_holder">
+									<img id="mtdsp_prod_icon_one" class="mtdsp-option-icon" src="Images/top_tracks_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_one" class="mtdsp-option-text">Top Tracks and Beats</p>
 							</div>
-							<p class="mtdsp-option-text">Top Tracks and Beats</p>
-						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+							<div id="mtdsp_prod_opt_two_btn"  class="mtdsp-option-object">
+								<div class="mtdsp-icon-holder" id="mtdsp_prod_icon_two_holder">
+									<img  id="mtdsp_prod_icon_two" class="mtdsp-option-icon" src="Images/customers_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_two" class="mtdsp-option-text">Your Customers</p>
 							</div>
-							<p class="mtdsp-option-text">Your Customers</p>
-						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+							<div id="mtdsp_prod_opt_three_btn" class="mtdsp-option-object">
+								<div class="mtdsp-icon-holder" id="mtdsp_prod_icon_three_holder">
+									<img id="mtdsp_prod_icon_three" class="mtdsp-option-icon" src="Images/purchases_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_three" class="mtdsp-option-text">Purchases</p>
 							</div>
-							<p class="mtdsp-option-text">Purchases</p>
-						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+							<div id="mtdsp_prod_opt_four_btn" class="mtdsp-option-object">
+								<div id="mtdsp_prod_icon_four_holder" class="mtdsp-icon-holder">
+									<img  id="mtdsp_prod_icon_four" class="mtdsp-option-icon" src="Images/sales_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_four" class="mtdsp-option-text">Sales</p>
 							</div>
-							<p class="mtdsp-option-text">Sales</p>
+							<div id="mtdsp_prod_opt_five_btn" class="mtdsp-option-object">
+								<div id="mtdsp_prod_icon_five_holder" class="mtdsp-icon-holder">
+									<img  id="mtdsp_prod_icon_five" class="mtdsp-option-icon" src="Images/income_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_five" class="mtdsp-option-text">Deposits</p>
+							</div>
+							<div id="mtdsp_prod_opt_six_btn" class="mtdsp-option-object">
+								<div id="mtdsp_prod_icon_six_holder" class="mtdsp-icon-holder">
+									<img  id="mtdsp_prod_icon_six" class="mtdsp-option-icon" src="Images/withdraw_icon.png"/>
+								</div>
+								<p id="mtdsp_prod_text_six" class="mtdsp-option-text">Withdrawals</p>
+							</div>
 						</div>
 					
 					</div>
 					<div id="mtdsp-admin-options-holder">
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+						<div style="float:left; width: 2000px">
+							<div id="mtdsp_admin_opt_one_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_one_holder" class="mtdsp-icon-holder" id="mtdsp_admin_icon_one_holder">
+									<img id="mtdsp_admin_icon_one" class="mtdsp-option-icon" src="Images/top_tracks_icon.png"/>
+								</div>
+								<p id="mtdsp_admin_text_one" class="mtdsp-option-text">Top Tracks</p>
 							</div>
-							<p class="mtdsp-option-text">Top Users</p>
-						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+							<div id="mtdsp_admin_opt_two_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_two_holder" class="mtdsp-icon-holder" id="mtdsp_admin_icon_two_holder">
+									<img id="mtdsp_admin_icon_two" class="mtdsp-option-icon" src="Images/top_tracks_icon.png"/>
+								</div>
+								<p id="mtdsp_admin_text_two" class="mtdsp-option-text">Top Beats</p>
 							</div>
-							<p class="mtdsp-option-text">Income Log</p>
-						</div>
-						<div class="mtdsp-option-object">
-							<div class="mtdsp-icon-holder">
-								<img class="mtdsp-option-icon" />
+							<div id="mtdsp_admin_opt_three_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_three_holder" class="mtdsp-icon-holder" id="mtdsp_admin_icon_three_holder">
+									<img  id="mtdsp_admin_icon_three"  class="mtdsp-option-icon" src="Images/income_icon.png"/>
+								</div>
+								<p id="mtdsp_admin_text_three" class="mtdsp-option-text">Income Log</p>
 							</div>
-							<p class="mtdsp-option-text">Messages</p>
+							<div id="mtdsp_admin_opt_four_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_four_holder" class="mtdsp-icon-holder" id="mtdsp_admin_icon_four_holder">
+									<img id="mtdsp_admin_icon_four" class="mtdsp-option-icon" src="Images/withdraw_icon.png"/>
+								</div>
+								<p id="mtdsp_admin_text_four" class="mtdsp-option-text">All Disbursals</p>
+							</div>
+							<div id="mtdsp_admin_opt_five_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_five_holder" class="mtdsp-icon-holder">
+									<img id="mtdsp_admin_icon_five" class="mtdsp-option-icon" src="Images/income_icon.png"/>
+								</div>
+								<p id="mtdsp_admin_text_five" class="mtdsp-option-text">User Deposits</p>
+							</div>
+							<div id="mtdsp_admin_opt_six_btn" class="mtdsp-option-object">
+								<div id="mtdsp_admin_icon_six_holder" class="mtdsp-icon-holder">
+									<img id="mtdsp_admin_icon_six" class="mtdsp-option-icon"  src="Images/messages_icon.png"/>
+								</div>
+								<p  id="mtdsp_admin_text_six" class="mtdsp-option-text">Messages</p>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -1143,58 +1284,77 @@
 						<p id="mordersCountClient">1 Order</p>
 					</div>
 				</div>
-				<div id="mclientPerfCatSect">
-					<img id="mprevPerfCategoryBtn" src="Images/back.png"/>
-					<p id="mclientCatText">Category</p>
-					<img id="mnextPerfCategoryBtn" src="Images/foward.png"/>
-				</div>
-				<canvas id="mchartContainerPerformance">
-				</canvas>
-				<div id="mtdspListSection">
-					<div class="general-transaction-object">
-						<div class="gto-top-section">
-							<img class="gto-sender" src="Images/man.png"/>
-							<img class="gto-cash-logo" src="Images/cashtransfer.png"/>
-							<img class="gto-reciever" src="Images/man.png"/>
-						</div>
-						<div class="gto-details-section">
-							<p class="gto-transaction-id">TransactionIdD</p>
-							<p class="gto-transaction-date">DD/MM/YYYY</p>
-							<p class="gto-transaction-description">Description</p>
-							<p class="gto-transaction-type">DEPOSIT</p>
-							<p class="gto-transaction-class-header">Classification</p>
-							<p class="gto-transaction-class-value">Classification</p>
-							<p class="gto-transaction-price-header">Value</p>
-							<p class="gto-transaction-price-value">0.00</p>
-							<p class="gto-transaction-comp-status">Status: Pending</p>
-						</div>
+				<div id="mtdsp-chart-section">
+					<div id="mclientPerfCatSect">
+						<img id="mprevPerfCategoryBtn" src="Images/back.png"/>
+						<p id="mclientCatText">Category</p>
+						<img id="mnextPerfCategoryBtn" src="Images/foward.png"/>
 					</div>
+					<canvas id="mchartContainerPerformance">
+					</canvas>
+				</div>
+				<div id="mtdsp-search-section">
+					<div id="mtdsp-search-bar">
+						<input id="mtdsp-search-input" placeholder="Type in your text here"/>
+						<img id="mtdsp-search-btn" src="Images/search.png"/>
+					</div>
+					<img id="mtdsp-loader" src="Images/loading.gif"/>
+				</div>
+				
+				<div id="mtdsp-list-section">
+				
+					<p id="mtdsp-custom-list-header">List Header</p>
 					
-					<div class="general-track-listing">
-					
-						<img class="general-track-artwork" src="Images/logo.jpg"/>
-						<div class="general-track-details">
-							<p class="general-track-id">Track ID</p>
-							<p class="general-track-date">Uploaded DD/MM/YYYY</p>
-							<p class="general-track-ins-header">Instruments</p>
-							<div class="general-track-ins">
+					<div id="mtdspListSection">
+						<div class="general-transaction-object">
+							<div class="gto-top-section">
+								<img class="gto-sender" src="Images/man.png"/>
+								<img class="gto-cash-logo" src="Images/cashtransfer.png"/>
+								<img class="gto-reciever" src="Images/man.png"/>
 							</div>
-							<p class="general-track-vibes-header">Vibes</p>
-							<div class="general-track-vibes">
-							</div>
-							<div class="general-command-btns">
+							<div class="gto-details-section">
+								<p class="gto-transaction-id">TransactionIdD</p>
+								<p class="gto-transaction-date">DD/MM/YYYY</p>
+								<p class="gto-transaction-description">Description</p>
+								<p class="gto-transaction-type">DEPOSIT</p>
+								<p class="gto-transaction-class-header">Classification</p>
+								<p class="gto-transaction-class-value">Classification</p>
+								<p class="gto-transaction-price-header">Value</p>
+								<p class="gto-transaction-price-value">0.00</p>
+								<p class="gto-transaction-comp-status">Status: Pending</p>
 							</div>
 						</div>
-						<input class="general-track-selector" type="checkbox"/>
-					
+						
+						<div class="general-track-listing">
+						
+							<img class="general-track-artwork" src="Images/logo.jpg"/>
+							<div class="general-track-details">
+								<p class="general-track-id">Track ID</p>
+								<p class="general-track-date">Uploaded DD/MM/YYYY</p>
+								<p class="general-track-ins-header">Instruments</p>
+								<div class="general-track-ins">
+								</div>
+								<p class="general-track-vibes-header">Vibes</p>
+								<div class="general-track-vibes">
+								</div>
+								<p class="general-track-ranking">#1</p>
+							</div>
+							<input class="general-track-selector" type="checkbox"/>
+						
+						</div>
+						
 					</div>
-					
 				</div>
+				<p id="mtdsp-no-list-data">No Data Available</p>
 			</div>
 		
 			<div id="beatUploadWindow">
 				<p id="uploadHeader" class="inputHeader">Upload Instrumental</p>
 			
+				<input id="beat-upload-artwork-input" type="file" accept=".png,.jpg,.JPEG" hidden/>
+				<img id="uploadArtworkDsp" src="Images/xxt2.png" />
+				<p id="uploadArtworkHdr">Tap to select artwork</p>
+				
 				<input id="beatnameInput" placeholder="Title" class="inputField"/>
 				<input id="genreInput" placeholder="Genre" class="inputField"/>
 				<input id="descriptionInput" placeholder="Description" class="inputField"/>
@@ -1209,18 +1369,18 @@
 					
 				</div>
 				
-				<input id="prodNameInput" placeholder="Main Producer Name" class="inputField"/>
+				<input id="prodNameInputx" placeholder="Main Producer Name" class="inputField"/>
 				<input id="coProdNameInput" placeholder="Co-Producers (optional)" class="inputField"/>
 				
 				<div id="untaggedInputSection">
-					<p class="inputHeader">Select Untagged Instrumental</p>
+					<p class="inputHeader">Select Untagged Instrumental (.WAV)</p>
 					<input id="untaggedFile" type="file" accept=".wav" hidden/>
 					<div class="fileNameDsp">
 						<p id="untaggedFileName" class="fileNameText">File name</p>
 					</div>
 					<button id="browseUntagged" class="browseBtn">Browse</button>
 				</div>
-				<p id="taggedHeader" class="inputHeader">Select Tagged Instrumental</p>
+				<p id="taggedHeader" class="inputHeader">Select Tagged Instrumental (.MP3)</p>
 				<input id="taggedFile" type="file" accept=".mp3" hidden/>
 				<div class="fileNameDsp">
 					<p id="taggedFileName" class="fileNameText">File name</p>
@@ -1321,21 +1481,7 @@
 			
 			</div>
 		
-			<div id="dateSelectorSection">
 			
-				<p id="date-selector-header">Select Date</p>
-				<div id="date-selector-btn-elements">
-				
-					<img id="dateDropDown" src="Images/down.png" />
-					<p id="datexText">1</p>
-					<img id="monthDropDown" src="Images/down.png" />
-					<p id="monthxText">January</p>
-					<img id="yearDropDown" src="Images/down.png" />
-					<p id="yearxText">1</p>
-				</div>
-				<button id="completeSelectDate">Done</button>
-			
-			</div>
 		
 			<div id="musicMarketingWindow">
 			
@@ -1351,7 +1497,15 @@
 				<div id="mpts-header-section">
 					<p id="mpts-header">Select Track</p>
 				</div>
-				<p id="mpts-no-data-header">No Tracks Available</p>
+				<div id="mtpts-search-box">
+					<input id="mtpts-input" placeholder="Search tracks by ID,Name,Instruments or Vibe"/>
+					<img id="mtpts-search-btn" src="Images/search.png"/>
+				</div>
+				<img id="mtpts-loader" src="Images/loading.gif"/>
+				<div id="select-all-section">
+					<input id="select-all-switch" type="checkbox"/>
+					<p id="select-all-text">Select All</p>
+				</div>
 				<div id="mpts-actual-list">
 					<div class="general-track-listing">
 					
@@ -1372,6 +1526,7 @@
 					
 					</div>
 				</div>
+				<p id="mpts-no-data-header">No Tracks Available</p>
 			</div>
 		
 			<div id="changePaymentDetailsWindow">
@@ -1419,6 +1574,29 @@
 				<p id="withdrawalCurrencyHeader">USD</p>
 				<button id="withdrawalProceedBtn" onclick="launchWithdrawal()">Proceed</button>
 			
+			</div>
+		
+			<div id="messaging-window">
+				<div id="mw-top-section">
+					<img class="mw-image-icon" id="mw-sender" src="Images/man.png"/>
+					<p id="mw-to-header">to</p>
+					<img class="mw-image-icon" id="mw-reciever" src="Images/man.png"/>
+				</div>
+				<div id="mw-subject-section">
+					<p id="mw-subject-header">Subject</p>
+					<input id="mw-subject-input-field" placeholder="Type in Subject Info here"/>
+					<input id="mw-email-input-field" placeholder="Type in Email Address here"/>
+					<input id="mw-phone-input-field" placeholder="Type in Phone Number here"/>
+					<div id="mw-content-dsp">
+					</div>
+					<button id="mw-attach-content-btn">+ Attach Information</button>
+				</div>
+				<textarea
+					id="mw-text-main-input"
+				>
+				</textarea>
+				
+				<button id="mw-send-btn">Send</button>
 			</div>
 		
 		</div>
@@ -1550,7 +1728,20 @@
 				</div>
 			
 			</div>
+			<div id="dateSelectorSection">
 			
+				<p id="date-selector-header">Select Date</p>
+				<div id="date-selector-btn-elements">
+					<img id="dateDropDown" src="Images/down.png" />
+					<p id="datexText">1</p>
+					<img id="monthDropDown" src="Images/down.png" />
+					<p id="monthxText">January</p>
+					<img id="yearDropDown" src="Images/down.png" />
+					<p id="yearxText">1</p>
+				</div>
+				<button id="completeSelectDate">Done</button>
+			
+			</div>
 			
 		</div>
 	<script src="node_modules/socket.io/client-dist/socket.io.js"></script>

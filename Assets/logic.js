@@ -1,4 +1,8 @@
 
+let messagingRecieverId = "System"
+let messagingSenderId = null
+let mwUserEngaged = false
+let mwMode = -1
 
 let contentId = null
 let mtp_email_regex = new RegExp("(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(oldestNewestText2?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)])")
@@ -41,7 +45,8 @@ let ordinaryActive = false
 let spBeatEvent = false
 
 let orderBeatEngaged = false
-
+let uploadedBeatArtwork = null
+let selectedArtworkInput = document.getElementById("beat-upload-artwork-input")
 let prevTrackEngaged = true
 let nextTrackEngaged = true
 let categorySelectorEngaged = false
@@ -91,6 +96,7 @@ let lastIndex = null
 let dialogActive = true
 let dialogActiveTwo = false
 let musicMarketingActive = false
+let messagingActive = false
 let mptsActive = false
 let alertActive = false
 let promptActive = false
@@ -542,7 +548,7 @@ const orderFileName = document.getElementById("zipFileName")
 const orderDateUploaded = document.getElementById("zipDateUploaded")
 const orderDownloadButton = document.getElementById("downloadBtn")
 const orderDownloadText = document.getElementById("downloadBtnText")
-const orderOutputProdMsg = document.getElementById("orderOutputProdMsg")
+const orderOutputProdMsg = document.getElementById("orderOutputProdMsgs")
 const buyBeatsRightNow = document.getElementById("buyBeatsRightNow")
 const buyTicketsRightNow = document.getElementById("buyTicketsRightNow")
 
@@ -576,8 +582,8 @@ const openVibeSel = document.getElementById("ovs1")
 const openInsSel = document.getElementById("ovs2")
 
 
-const linkText = document.getElementById("linkText")
-const linkCopyBtn = document.getElementById("linkCopyBtn")
+const linkText = document.getElementById("linkText_xx")
+const linkCopyBtn = document.getElementById("linkCopyBtn_xx")
 const previewTrackBtn = document.getElementById("sp-preview")
 const spBuyNow = document.getElementById("sp-buy-now")
 
@@ -608,7 +614,7 @@ const producerSalesOldestNewestText = document.getElementById("oldestNewestText2
 const beatnameInput = document.getElementById("beatnameInput")
 const genreInput = document.getElementById("genreInput")
 const descriptionInput = document.getElementById("descriptionInput")
-const prodNameInputx = document.getElementById("prodNameInput")
+const prodNameInputx = document.getElementById("prodNameInputx")
 const coProdNameInput = document.getElementById("coProdNameInput")
 const untaggedFile = document.getElementById("untaggedFile")
 const browseUntagged = document.getElementById("browseUntagged")
@@ -623,7 +629,9 @@ const taggedHeader = document.getElementById("taggedHeader")
 const taggedFile = document.getElementById("taggedFile")
 const beatPriceInput = document.getElementById("priceInput")
 const actualPriceSection = document.getElementById("actualPriceSection")
+const freeBeatSect= document.getElementById("freeBeatSect")
 
+const evtPageTwoArtwork = document.getElementById("evt-event-artwork")
 const evtPageTwoName = document.getElementById("evt-event-name")
 const evtPageTwoLocation = document.getElementById("evt-event-location")
 const evtPageTwoDesc = document.getElementById("evt-event-description")
@@ -713,9 +721,11 @@ const _yearText = document.getElementById("myearText")
 const _nextYearBtn = document.getElementById("mnextYearBtn")
 const _monthControls = document.getElementById("mmonthControls")
 const _prevMonthBtn = document.getElementById("mprevMonthBtn")
-const _monthText = document.getElementById("mmonthText")
+const _monthText = document.getElementById("mMonthText")
 const _nextMonthBtn = document.getElementById("mnextMonthBtn")
 const _clientCredDspSect = document.getElementById("mclientCredDspSect")
+const _chartSection = document.getElementById("mtdsp-chart-section")
+const _listSection = document.getElementById("mtdsp-list-section")
 const _nextClientBtn = document.getElementById("mnextClientBtn")
 const _clientSelectedName = document.getElementById("mclientSelectedName")
 const _prevClientBtn = document.getElementById("mprevClientBtn")
@@ -727,6 +737,97 @@ const _clientCatText = document.getElementById("mclientCatText")
 const _nextPerfCategoryBtn = document.getElementById("mnextPerfCategoryBtn")
 const _chartContainerPerformance = document.getElementById("mchartContainerPerformance")
 const mtdsp_client_options = document.getElementById("mtdsp-client-options-holder")
+const mtdsp_prod_options = document.getElementById("mtdsp-prod-options-holder")
+const mtdsp_admin_options = document.getElementById("mtdsp-admin-options-holder")
+
+/* Admin Option Sections */
+
+//Client Options Section 
+const mtdspClientOptOneBtn = document.getElementById("mtdsp_client_opt_one_btn")
+const mtdspClientOptTwoBtn = document.getElementById("mtdsp_client_opt_two_btn")
+const mtdspClientOptThreeBtn = document.getElementById("mtdsp_client_opt_three_btn")
+const mtdspClientOptFourBtn = document.getElementById("mtdsp_client_opt_four_btn")
+const mtdspClientOptFiveBtn = document.getElementById("mtdsp_client_opt_five_btn")
+
+const mtdspClientIconOneHolder = document.getElementById("mtdsp_client_icon_one_holder")
+const mtdspClientIconTwoHolder= document.getElementById("mtdsp_client_icon_two_holder")
+const mtdspClientIconThreeHolder= document.getElementById("mtdsp_client_icon_three_holder")
+const mtdspClientIconFourHolder = document.getElementById("mtdsp_client_icon_four_holder")
+const mtdspClientIconFiveHolder = document.getElementById("mtdsp_client_icon_five_holder")
+
+const mtdspClientIconOne = document.getElementById("mtdsp_client_icon_one")
+const mtdspClientIconTwo = document.getElementById("mtdsp_client_icon_two")
+const mtdspClientIconThree = document.getElementById("mtdsp_client_icon_three")
+const mtdspClientIconFour = document.getElementById("mtdsp_client_icon_four")
+const mtdspClientIconFive = document.getElementById("mtdsp_client_icon_five")
+
+const mtdspClientTextOne = document.getElementById("mtdsp_client_text_one")
+const mtdspClientTextTwo = document.getElementById("mtdsp_client_text_two")
+const mtdspClientTextThree = document.getElementById("mtdsp_client_text_three")
+const mtdspClientTextFour = document.getElementById("mtdsp_client_text_four")
+const mtdspClientTextFive = document.getElementById("mtdsp_client_text_five")
+
+//Producer Options Section 
+
+const mtdspProdOptOneBtn = document.getElementById("mtdsp_prod_opt_one_btn")
+const mtdspProdOptTwoBtn = document.getElementById("mtdsp_prod_opt_two_btn")
+const mtdspProdOptThreeBtn = document.getElementById("mtdsp_prod_opt_three_btn")
+const mtdspProdOptFourBtn = document.getElementById("mtdsp_prod_opt_four_btn")
+const mtdspProdOptFiveBtn = document.getElementById("mtdsp_prod_opt_five_btn")
+const mtdspProdOptSixBtn = document.getElementById("mtdsp_prod_opt_six_btn")
+		   
+const mtdspProdIconOneHolder = document.getElementById("mtdsp_prod_icon_one_holder")
+const mtdspProdIconTwoHolder= document.getElementById("mtdsp_prod_icon_two_holder")
+const mtdspProdIconThreeHolder= document.getElementById("mtdsp_prod_icon_three_holder")
+const mtdspProdIconFourHolder = document.getElementById("mtdsp_prod_icon_four_holder")
+const mtdspProdIconFiveHolder = document.getElementById("mtdsp_prod_icon_five_holder")
+const mtdspProdIconSixHolder = document.getElementById("mtdsp_prod_icon_six_holder")
+		   
+const mtdspProdIconOne = document.getElementById("mtdsp_prod_icon_one")
+const mtdspProdIconTwo = document.getElementById("mtdsp_prod_icon_two")
+const mtdspProdIconThree = document.getElementById("mtdsp_prod_icon_three")
+const mtdspProdIconFour = document.getElementById("mtdsp_prod_icon_four")
+const mtdspProdIconFive = document.getElementById("mtdsp_prod_icon_five")
+const mtdspProdIconSix = document.getElementById("mtdsp_prod_icon_six")
+		   
+const mtdspProdTextOne = document.getElementById("mtdsp_prod_text_one")
+const mtdspProdTextTwo = document.getElementById("mtdsp_prod_text_two")
+const mtdspProdTextThree = document.getElementById("mtdsp_prod_text_three")
+const mtdspProdTextFour = document.getElementById("mtdsp_prod_text_four")
+const mtdspProdTextFive = document.getElementById("mtdsp_prod_text_five")
+const mtdspProdTextSix = document.getElementById("mtdsp_prod_text_six")
+
+//Producer Options Section 
+
+const mtdspAdminOptOneBtn = document.getElementById("mtdsp_admin_opt_one_btn")
+const mtdspAdminOptTwoBtn = document.getElementById("mtdsp_admin_opt_two_btn")
+const mtdspAdminOptThreeBtn = document.getElementById("mtdsp_admin_opt_three_btn")
+const mtdspAdminOptFourBtn = document.getElementById("mtdsp_admin_opt_four_btn")
+const mtdspAdminOptFiveBtn = document.getElementById("mtdsp_admin_opt_five_btn")
+const mtdspAdminOptSixBtn = document.getElementById("mtdsp_admin_opt_six_btn")
+		   
+const mtdspAdminIconOneHolder = document.getElementById("mtdsp_admin_icon_one_holder")
+const mtdspAdminIconTwoHolder= document.getElementById("mtdsp_admin_icon_two_holder")
+const mtdspAdminIconThreeHolder= document.getElementById("mtdsp_admin_icon_three_holder")
+const mtdspAdminIconFourHolder = document.getElementById("mtdsp_admin_icon_four_holder")
+const mtdspAdminIconFiveHolder = document.getElementById("mtdsp_admin_icon_five_holder")
+const mtdspAdminIconSixHolder = document.getElementById("mtdsp_admin_icon_six_holder")
+		   
+const mtdspAdminIconOne = document.getElementById("mtdsp_admin_icon_one")
+const mtdspAdminIconTwo = document.getElementById("mtdsp_admin_icon_two")
+const mtdspAdminIconThree = document.getElementById("mtdsp_admin_icon_three")
+const mtdspAdminIconFour = document.getElementById("mtdsp_admin_icon_four")
+const mtdspAdminIconFive = document.getElementById("mtdsp_admin_icon_five")
+const mtdspAdminIconSix = document.getElementById("mtdsp_admin_icon_six")
+		   
+const mtdspAdminTextOne = document.getElementById("mtdsp_admin_text_one")
+const mtdspAdminTextTwo = document.getElementById("mtdsp_admin_text_two")
+const mtdspAdminTextThree = document.getElementById("mtdsp_admin_text_three")
+const mtdspAdminTextFour = document.getElementById("mtdsp_admin_text_four")
+const mtdspAdminTextFive = document.getElementById("mtdsp_admin_text_five")
+const mtdspAdminTextSix = document.getElementById("mtdsp_admin_text_six")
+
+
 //With drawal buttons
 
 const clientWithdrawBtn = document.getElementById("client-withdraw-btn")
@@ -737,16 +838,64 @@ const prodWithdrawIcon = document.getElementById("prod-withdraw-icon")
 const prodWithdrawText = document.getElementById("prod-withdraw-text")
 const byPassCodeHeaderx = document.getElementById("emergency-by-pass-code-header")
 const byPassCodeInputx = document.getElementById("emergency-by-pass-code-input")
-const initByPassProceed = document.getElementById("withdrawalAmountValue.value")
+const initByPassProceed = document.getElementById("emergency-by-pass-code-btn")
 
-const prodAnnualRevenue = document.getElementById("withdrawalAmountValue.value")
-const prodMonthlyRevenue = document.getElementById("withdrawalAmountValue.value")
+const prodAnnualRevenue = document.getElementById("prodAnnualRevenue")
+const prodMonthlyRevenue = document.getElementById("prodMonthlyRevenue")
+const prodFundsAvailable = document.getElementById("prod-withdraw-value-text")
+const clientReportPanel = document.getElementById("clientReportPanel")
 const clientAnnualRevenue = document.getElementById("clientAnnualRevenue")
 const clientMonthlyRevenue  = document.getElementById("clientMonthlyRevenue")
+const clientFundsAvailable  = document.getElementById("client-withdraw-value-text")
 const mtdsp_availFunds = document.getElementById("mtdsp_availFunds")
+const mtdsp_availFundsValue = document.getElementById("mtdsp-withdraw-value-text")
 const mtdsp_AnnualRevenue  = document.getElementById("mtdsp_AnnualRevenue")
 const mtdsp_MonthlyRevenue  = document.getElementById("mtdsp_MonthlyRevenue")
- 
+
+const messagingWindow = document.getElementById("messaging-window")
+const mwSender = document.getElementById("mw-sender")
+const mwReciever = document.getElementById("mw-reciever")
+const mwSubjectInput = document.getElementById("mw-subject-input-field")
+const mwEmailAddressInput = document.getElementById("mw-email-input-field")
+const mwContactNumInput = document.getElementById("mw-phone-input-field")
+const mwContentDsp = document.getElementById("mw-content-dsp")
+const mwAttachContent = document.getElementById("mw-attach-content-btn")
+const mwMainTextInput = document.getElementById("mw-text-main-input")
+const mwSendBtn = document.getElementById("mw-send-btn")
+
+const contactUsBtn2 = document.getElementById("contactUsBtn")
+const contactUsBtn = document.getElementById("contactUsBtn2")
+
+const fileNameDspText = document.getElementById("file-name-dsp-text")
+const xFileBrowseBtn = document.getElementById("x-file-browse-btn")
+const producerFilesInputSect = document.getElementById("producer-files-input")
+const xFileInputIns = document.getElementById("x-file-input-ins")
+const collectSectionClient = document.getElementById("collect-section-client")
+const collectSectionProd = document.getElementById("collect-section-prod")
+const copyProdLinkText = document.getElementById("linkText_xx_prod")
+const copyProdLinkBtn = document.getElementById("linkCopyBtn_xx_prod")
+const copyClientLinkText = document.getElementById("linkText_xx_client")
+const copyClientLinkBtn = document.getElementById("linkCopyBtn_xx_client")
+
+const addFundsBtns = document.getElementsByClassName("addFundsBtn")
+
+const uploadHeader = document.getElementById("uploadHeader")
+
+const uploadArtworkDsp = document.getElementById("uploadArtworkDsp")
+const uploadArtworkHdr = document.getElementById("uploadArtworkHdr")
+
+
+for(var i=0;i<addFundsBtns.length;i++){
+	let button = addFundsBtns[i]
+	button.addEventListener("mousedown",()=>{
+		button.style.background = "#be9047"
+		button.style.color = "white"
+	})
+	button.addEventListener("mouseup",()=>{
+		button.style.background = "none"
+		button.style.color = "#be9047"
+	})
+}
 
 clientWithdrawBtn.addEventListener("mousedown",()=>{switchWithdrawElements(0,0)})
 clientWithdrawText.addEventListener("mousedown",()=>{switchWithdrawElements(0,0)})
@@ -761,6 +910,7 @@ prodWithdrawIcon.addEventListener("mousedown",()=>{switchWithdrawElements(0,1)})
 prodWithdrawBtn.addEventListener("mouseup",()=>{switchWithdrawElements(1,1)})
 prodWithdrawText.addEventListener("mouseup",()=>{switchWithdrawElements(1,1)})
 prodWithdrawIcon.addEventListener("mouseup",()=>{switchWithdrawElements(1,1)})
+
 
 startMarketing.addEventListener("mousedown",()=>{
 	startMartketing.style.background = "none"
@@ -793,9 +943,410 @@ startMarketingIcon.addEventListener("mouseup",()=>{
 	startMartketingIcon.src = "Images/music_marketing_active.png"
 })
 
+
+
 currentPage = mainPage
 seekbar.value = 0
 
+
+
+async function uploadBeatArtwork(trackId){
+	let output = false
+	if(userData){		
+		try{
+			let form = new FormData()
+			form.append("file",selectedArtworkInput.files[0])
+			form.append("userData",JSON.stringify(userData))
+			form.append("trackId",trackId)
+			
+			let req = await fetch("/upload-track-artwork",{
+				"method":"POST",
+				"body":form
+			})
+			
+			let res = await req.json()
+			
+			let status = res.status 
+			
+			if(status === "success"){
+				output = true
+			}
+			
+		}catch(error){
+			console.log(error)
+		}
+	}
+	return output
+}
+
+async function processArtistTopTracks(user){
+	
+	let output = []
+	
+	let reqBody = {
+		"userId":user.userId,
+		"songs":user.songs,
+		"catalogue":user.catalogue
+	}
+	let req = await fetch("/get-user-top-tracks",{
+		"method":"POST",
+		"body":JSON.stringify(reqBody),
+		"headers":{"Content-Type":"application/json"}
+	})
+	let res = await req.json()
+	let status = res.status 
+	if(status === "success"){
+		let outputArray = res.data
+		outputArray.forEach((track)=>{				
+			output.push(track)
+		})
+	}
+	
+	return output
+	
+}
+
+async function loadUserTopTracks(){
+	
+	_clientCredDspSect.style.display = "none"
+	_chartSection.style.display = "block"
+	_listSection.style.display = "block"
+	
+	//load top tracks 
+	
+	let user = await getUserData(userData.userId)
+	
+	if(user.accountType === "Artist"){
+		let topTracks = await processArtistTopTracks(user)
+	}
+	else if(user.accountType === "Producer"){
+		let topTracks = await processArtistTopTracks(user)
+	}
+	else{
+		//empty
+	}
+	
+}
+
+function swapAdminOptions(section,option){
+	if(section == 1){
+		if(option == 1){
+			mtdspClientOptOneBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspClientOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			loadUserTopTracks()
+		}
+		if(option == 2){
+			mtdspClientOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptTwoBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspClientOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 3){
+			mtdspClientOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptThreeBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspClientOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 4){
+			mtdspClientOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFourBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspClientOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 5){
+			mtdspClientOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspClientOptFiveBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+		}
+	}
+	if(section == 2){
+		if(option == 1){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+			loadUserTopTracks()
+		}
+		if(option == 2){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 3){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 4){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 5){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 6){
+			mtdspProdOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspProdOptSixBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+		}
+	}
+	if(section == 3){
+		if(option == 1){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 2){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 3){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 4){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 5){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 6px black"
+		}
+		if(option == 6){
+			mtdspAdminOptOneBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptTwoBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptThreeBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFourBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptFiveBtn.style["box-shadow"] = "0px 0px 6px black"
+			mtdspAdminOptSixBtn.style["box-shadow"] = "0px 0px 18px #be9047"
+		}
+	}
+}
+
+async function sendMessageProcess(){
+	let proceed = false
+	let reqBody = null 
+	let url = null
+	if(mwUserEngaged == false){
+		if(mwSubjectInput.value === null || mwSubjectInput.value === ""){
+			alert("Subject input cannot be empty")
+		}
+		else{
+			
+			if(mwContactNumInput.value === null || mwContactNumInput.value === "" ){
+				alert("Contact Number input cannot be empty")
+			}else{
+				if(mwEmailAddressInput.value === null || mwEmailAddressInput.value === ""){
+					alert("Email address input cannot be empty")
+				}else{
+					let test = mtp_email_regex.test(mwEmailAddressInput.value)
+					if(test == false){
+						alert("Invalid email address input")
+					}else{
+						
+						if(mwMode == 0){
+							url = "/send-message-system-inbox"
+							reqBody = {
+								"id":null,
+								"senderId":null,
+								"recieverId":null,
+								"emailAddress":mwEmailAddressInput.value,
+								"phoneNumber":mwContactNumInput.value,
+								"message":mwMainTextInput.text,
+								"date":await getServerTime(),
+								"subject":mwSubjectInput.value,
+								"attachedData":selectedAttachedData,
+								"accessorId": null
+							}
+						}else if(mwMode == 1){
+							url = "/send-internal-user-message"
+							reqBody = {
+								"id":null,
+								"senderId":messagingSenderId,
+								"recieverId":messagingRecieverId,
+								"emailAddress":mwEmailAddressInput.value,
+								"phoneNumber":mwContactNumInput.value,
+								"message":mwMainTextInput.text,
+								"date":await getServerTime(),
+								"subject":mwSubjectInput.value,
+								"attachedData":selectedAttachedData,
+								"accessorId": userData.userId
+							}
+						}else{
+							url = "/send-message-user-inbox"
+							reqBody = {
+								"id":null,
+								"senderId":messagingSenderId,
+								"recieverId":messagingRecieverId,
+								"emailAddress":mwEmailAddressInput.value,
+								"phoneNumber":mwContactNumInput.value,
+								"message":mwMainTextInput.text,
+								"date":await getServerTime(),
+								"subject":mwSubjectInput.value,
+								"attachedData":selectedAttachedData,
+								"accessorId": adminData.adminId
+							}
+						}
+						proceed = true
+					}
+				}
+			}
+		}
+	}else{
+		if(mwSubjectInput.value === null || mwSubjectInput.value === ""){
+			alert("Subject input cannot be empty")
+		}
+		else{
+			
+			if(mwMode == 0){
+				url = "/send-message-system-inbox"
+				reqBody = {
+					"id":null,
+					"senderId":null,
+					"recieverId":null,
+					"emailAddress":mwEmailAddressInput.value,
+					"phoneNumber":mwContactNumInput.value,
+					"message":mwMainTextInput.text,
+					"date":await getServerTime(),
+					"subject":mwSubjectInput.value,
+					"attachedData":selectedAttachedData,
+					"accessorId": null
+				}
+			}else if(mwMode == 1){
+				url = "/send-internal-user-message"
+				reqBody = {
+					"id":null,
+					"senderId":messagingSenderId,
+					"recieverId":messagingRecieverId,
+					"emailAddress":mwEmailAddressInput.value,
+					"phoneNumber":mwContactNumInput.value,
+					"message":mwMainTextInput.text,
+					"date":await getServerTime(),
+					"subject":mwSubjectInput.value,
+					"attachedData":selectedAttachedData,
+					"accessorId": userData.userId
+				}
+			}else{
+				url = "/send-message-user-inbox"
+				reqBody = {
+					"id":null,
+					"senderId":messagingSenderId,
+					"recieverId":messagingRecieverId,
+					"emailAddress":mwEmailAddressInput.value,
+					"phoneNumber":mwContactNumInput.value,
+					"message":mwMainTextInput.text,
+					"date":await getServerTime(),
+					"subject":mwSubjectInput.value,
+					"attachedData":selectedAttachedData,
+					"accessorId": adminData.adminId
+				}
+			}
+			proceed = true
+			
+		}
+	}
+	
+	if(proceed == true){
+		closeMessagingWindow()
+		setTimeout(async()=>{
+			openLoader()
+			
+			setTimeout(async()=>{
+				
+				let req = await fetch(url,{
+					"method":"POST",
+					"body":JSON.stringify(reqBody),
+					"headers":{"Content-Type":"application/json"}
+				})
+				
+				let res = await req.json()
+				
+				let status = res.status 
+				
+				if(status === "success"){
+					alert("Your message has been sent successfully")
+					setTimeout(()=>{
+						closeLoader()
+					},400)
+				}else{
+					alert("Something went wrong. Please try again later.")
+					setTimeout(()=>{
+						closeLoader()
+					},400)
+				}
+				
+			},300)
+			
+		},400)
+	}
+	
+}
+
+function changeCollectionSectionPages(index){
+	if(index == 0){
+		collectSectionClient.style.display = "block"
+		collectSectionProd.style.display = "none"
+	}
+	if(index == 1){
+		collectSectionClient.style.display = "none"
+		collectSectionProd.style.display = "block"
+	}
+}
+
+function runProducerOrderFileInput(){
+	xFileInputIns.click()
+}
+
+xFileInputIns.addEventListener("change",()=>{
+	fileNameDspText.innerHTML = xFileInputIns.files[0].name
+})
 
 function switchWithdrawElements(mode,set){
 	
@@ -977,7 +1528,11 @@ function loadTrackSelectorList(tracks){
 		currentSelectorIds.push(`${track.id}`)
 		let artwork = document.createElement("img")
 		artwork.setAttribute("class","general-track-artwork-2")
-		let getImage = await fetch("/get-artwork/"+track.id)
+		let getImage = await fetch("/get-artwork/",{
+			"method":"POST",
+			"body":JSON.stringify({"id":track.artworkId}),
+			"headers":{"Content-Type":"application/json"}
+		})
 		if(getImage.status == 200){
 			let blob = await getImage.blob()
 			let image = URL.createObjectURL(blob)
@@ -1009,6 +1564,105 @@ function loadTrackSelectorList(tracks){
 		listContainer.appendChild(container)
 	})
 	mptsActualList.innerHTML = listContainer
+}
+
+function loadMTDSPTrackList(view,tracks){
+	
+	view.innerHTML = null
+	let listContainer = document.createElement("div")
+	tracks.forEach(async(track)=>{
+		let container = document.createElement("div")
+		container.setAttribute("class","general-track-listing")
+		let selector = document.createElement("input")
+		selector.setAttribute("class","general-track-selector")
+		selector.setAttribute("id",`${track.id}`)
+		selector.addEventListener("click",()=>{
+			if(currentSelectedTracks.includes(track.id)){
+				let index = currentSelectedTracks.indexOf(track.id)
+				currentSelectedTracks.splice(index,1)
+				selector.checked = false
+			}else{
+				currentSelectedTracks.push(track.id)
+				selector.checked = true
+			}
+		})
+		currentSelectorIds.push(`${track.id}`)
+		let artwork = document.createElement("img")
+		artwork.setAttribute("class","general-track-artwork")
+		let getImage = await fetch("/get-artwork",{
+			"method":"POST",
+			"body":JSON.stringify({"userId":userData.userId}),
+			"headers":{"Content-Type":"application/json"}
+		})
+		if(getImage.status == 200){
+			let blob = await getImage.blob()
+			let image = URL.createObjectURL(blob)
+			artworkImage.src = image
+		}else{
+			artworkImage.src = "Images/logo.jpg"
+		}
+		let detailsSection = document.createElement("div")
+		detailsSection.setAttribute("class","general-track-details")
+		let trackTitle = document.createElement("p")
+		trackTitle.setAttribute("class","general-track-id")
+		let trackRanking = document.createElement("p")
+		trackRanking.setAttribute("class","general-track-id")
+		let producerName = document.createElement("p")
+		producerName.setAttribute("class","general-track-date")
+		let trackIns = document.createElement("p")
+		trackIns.setAttribute("class","general-track-ins-header")
+		let trackVibes = document.createElement("p")
+		trackVibes.setAttribute("class","general-track-vibes-header")
+		trackTitle.innerHTML = track.title
+		trackRanking.innerHTML = track.rank
+		producerName.innerHTML = track.producers 
+		trackIns.innerHTML = `${track.instruments}`
+		trackVibes.innerHTML = `${track.vibes}`
+		detailsSection.appendChild(trackTitle)
+		detailsSection.appendChild(producerName)
+		detailsSection.appendChild(trackIns)
+		detailsSection.appendChild(trackVibes)
+		container.appendChild(artwork)
+		container.appendChild(detailsSection)
+		container.appendChild(selector)
+		listContainer.appendChild(container)
+	})
+	view.innerHTML = listContainer
+}
+
+function evaluateTransactionClassification(transaction){
+	
+	let output = null
+	
+	if(transaction.type == 0){
+		output = "Producer Subcription Purchase"
+	}
+	if(transaction.type == 1){
+		output = "Artist Subcription Purchase"
+	}
+	if(transaction.type == 2){
+		output = "Single Instrumental Purchase"
+	}
+	if(transaction.type == 3){
+		output = "Custom Production Purchase"
+	}
+	if(transaction.type == 4){
+		output = "Ticket Purchase"
+	}
+	if(transaction.type == 5){
+		output = "Multi-Instrumental Purchase"
+	}
+	if(transaction.type == 6){
+		output = "Music Marketing"
+	}
+	if(transaction.type == 7){
+		output = "Deposit"
+	}
+	if(transaction.type == 8){
+		output = "Withdrawal"
+	}
+	
+	return output
 }
 
 function loadTransactionsList(view,transactions){
@@ -1063,6 +1717,8 @@ function loadTransactionsList(view,transactions){
 		
 		priceValue.innerHTML = `${transaction.value} ${transaction.currency}`
 		completionStatus.innerHTML = transaction.completionStatus
+		
+		classValue.innerHTML = evaluateTransactionClassification(transaction.transaction)
 		
 		topSection.appendChild(senderImage)
 		topSection.appendChild(cashTransLogo)
@@ -1575,15 +2231,30 @@ function loadTicketSale(){
 	setTimeout(()=>{},1000)
 }
 
-function setEventPrice(level){
-	if(level == 0){
-		eventPriceText.innerHTML = `${selectedEvent.ticketPrices.vvip} ${selectedEvent.currency}`
-	}
-	else if(level == 1){
-		eventPriceText.innerHTML = `${selectedEvent.ticketPrices.vip} ${selectedEvent.currency}`
-	}
-	else{
-		eventPriceText.innerHTML = `${selectedEvent.ticketPrices.ordinary} ${selectedEvent.currency}`
+async function setEventPrice(level){
+	if(!userData){		
+		if(level == 0){
+			eventPriceText.innerHTML = `${selectedEvent.ticketPrices.vvip} ${selectedEvent.currency}`
+		}
+		else if(level == 1){
+			eventPriceText.innerHTML = `${selectedEvent.ticketPrices.vip} ${selectedEvent.currency}`
+		}
+		else{
+			eventPriceText.innerHTML = `${selectedEvent.ticketPrices.ordinary} ${selectedEvent.currency}`
+		}
+	}else{
+		if(level == 0){
+			let conversion = await currencyConversion(userData.preferrecCurrency,selectedEvent.currency,selectedEvent.ticketPrices.vvip)
+			eventPriceText.innerHTML = `${conversion} ${userData.preferredCurrency}`
+		}
+		else if(level == 1){
+			let conversion = await currencyConversion(userData.preferrecCurrency,selectedEvent.currency,selectedEvent.ticketPrices.vip)
+			eventPriceText.innerHTML = `${conversion} ${userData.preferredCurrency}`
+		}
+		else{
+			let conversion = await currencyConversion(userData.preferrecCurrency,selectedEvent.currency,selectedEvent.ticketPrices.oridnary)
+			eventPriceText.innerHTML = `${conversion} ${userData.preferredCurrency}`
+		}
 	}
 }
 
@@ -1673,9 +2344,10 @@ async function UploadEventArtwork(mode){
 		
 		if(mode == 0){
 			let form = new FormData()
-			form.append(eventArtworkSmall.files[0],"file")
+			form.append("file",eventArtworkSmall.files[0])
+			form.append("userId",userData.userId)
 			
-			let request = await fetch("/upload-event-artwork-small/"+userData.userId,{
+			let request = await fetch("/upload-event-artwork-small",{
 				"method":"POST",
 				"body": form
 			})
@@ -1684,11 +2356,12 @@ async function UploadEventArtwork(mode){
 			
 			let status = await response.status 
 			
-			output = status
+			output = response
 			
 		}else{
 			let form = new FormData()
-			form.append(eventArtworkLarge.files[0],"file")
+			form.append("file",eventArtworkSmall.files[0])
+			form.append("userId",userData.userId)
 			
 			let request = await fetch("/upload-event-artwork-large/"+userData.userId,{
 				"method":"POST",
@@ -1698,7 +2371,7 @@ async function UploadEventArtwork(mode){
 			
 			let status = await response.status 
 			
-			output = status
+			output = response
 		}
 		
 	}catch(error){
@@ -1715,18 +2388,17 @@ async function UploadEventVideo(){
 	try{
 		
 		let form = new FormData()
-		form.append(eventVideoInput.files[0],"file")
+		form.append("file",eventVideoInput.files[0])
+		form.append("userId",userData.userId)
 		
-		let request = await fetch("/upload-event-promo-video/"+userData.userId,{
+		let request = await fetch("/upload-event-promo-video",{
 			"method":"POST",
 			"body":form
 		})
 		
 		let response = await request.json()
 		
-		let status = response.status
-		
-		output = status
+		output = response
 		
 	}catch(error){
 		console.log(error)
@@ -1751,6 +2423,7 @@ function checkEvtInputFields(){
 		if(field.value != null && field.value != ""){
 			filled = filled+1
 		}
+		
 	})
 	
 	if(filled == fields.length){
@@ -1919,25 +2592,30 @@ async function loadEventsList(events,view){
 
 function openVibeSelector(page){
 	closeLoader()
-	bubbleList.innerHTML = null
+	refreshVibesAndInstruments()
 	vibeSelectorActive = true
-	selectedInstruments.length = 0
-	selectedVibes.length = 0
+	
 	if(page == 0){
 		
+		selectedVibes.length = 0
 		insSelectHeader.innerHTML = "Select upto four vibes for your track"
 		instrumentsList.style.display = "none"
 		vibesList.style.display = "block"
 		vibeSelectorMode = 0
-		
+		bubbleList.innerHTML = null
+		vibesSelectedSection.innerHTML = null
+		noVibe.style.display = "block"
 		
 	}else{
 		
+		selectedInstruments.length = 0
 		insSelectHeader.innerHTML = "Select upto four key instruments for your track"
 		instrumentsList.style.display = "block"
 		vibesList.style.display = "none"
 		vibeSelectorMode = 1
-		
+		bubbleList.innerHTML = null
+		instrumentsSelectedSection.innerHTML = null
+		noIns.style.display = "block"
 		
 	}
 	dialogBackgroundHandler(true)
@@ -1961,6 +2639,14 @@ let selectedInstruments = []
 
 instrumentsAndVibesSelector.style["transition"] = "all linear 20ms"
 
+function refreshVibesAndInstruments(){
+	for(var i=0; i<vibeInsElements.length; i++){
+		let element = vibeInsElements[i]
+		element.style.color = "black"
+		element.style["text-shadow"] = "none"
+	}
+}
+
 for(var i=0; i<vibeInsElements.length; i++){
 	
 	let element = vibeInsElements[i]
@@ -1974,6 +2660,9 @@ for(var i=0; i<vibeInsElements.length; i++){
 				element.style["text-shadow"] = "none"
 				loadVibes(selectedVibes,bubbleList)
 				loadVibes(selectedVibes,vibesSelectedSection)
+				if(selectedVibes.length == 0){
+					noVibe.style.display = "block"
+				}
 			}else{
 				if(selectedVibes.length < 4){					
 					element.style.color = "#be9047"
@@ -1981,6 +2670,7 @@ for(var i=0; i<vibeInsElements.length; i++){
 					selectedVibes.push(text)
 					loadVibes(selectedVibes,bubbleList)
 					loadVibes(selectedVibes,vibesSelectedSection)
+					noVibe.style.display = "none"
 				}else{
 					instrumentsAndVibesSelector.style.background = "#be9047"
 					setTimeout(()=>{
@@ -1988,11 +2678,7 @@ for(var i=0; i<vibeInsElements.length; i++){
 					},20)
 				}
 			}
-			if(selectedInstruments.length < 1){
-				noIns.style.display = "block"
-			}else{
-				noIns.style.display = "none"
-			}
+			
 		}else{
 			if(selectedInstruments.includes(text) == true){
 				let index = selectedInstruments.indexOf(text)
@@ -2001,6 +2687,10 @@ for(var i=0; i<vibeInsElements.length; i++){
 				element.style["text-shadow"] = "none"
 				loadVibes(selectedInstruments,bubbleList)
 				loadVibes(selectedInstruments,instrumentsSelectedSection)
+				
+				if(selectedInstruments.length == 0){
+					noIns.style.display = "block"
+				}
 			}else{
 				if(selectedInstruments.length < 4){					
 					element.style.color = "#be9047"
@@ -2008,6 +2698,7 @@ for(var i=0; i<vibeInsElements.length; i++){
 					selectedInstruments.push(text)
 					loadVibes(selectedInstruments,bubbleList)
 					loadVibes(selectedInstruments,instrumentsSelectedSection)
+					noIns.style.display = "none"
 				}else{
 					instrumentsAndVibesSelector.style.background = "#be9047"
 					setTimeout(()=>{
@@ -2015,119 +2706,33 @@ for(var i=0; i<vibeInsElements.length; i++){
 					},20)
 				}
 			}
-			if(selectedvibes.length < 1){
-				noVibe.style.display = "block"
-			}else{
-				noVibe.style.display = "none"
-			}
+			
 		}
 	})
 	
 }
 
-function checkUploadForm(){
-	let fields = [
-		beatnameInput,
-		genreInput,
-		descriptionInput,
-		prodNameInput,
-		coProdNameInput,
-		beatPriceInput
-	]
-	
-	let filled = 0 
-	
-	for(var i=0; i<fields.length; i++){
-		let field = fields[i]
-		let input = field.value 
-		if(field != coProdNameInput){
-			if(input != null && input != ""){
-				filled = filled+1
-			}
-		}else{
-			filled = filled+1
-		}
-	}
-	
-	if(fields.length == filled){		
-		
-		let correctFields = 0
-		
-		for(var i=0; i<fields.length; i++){
-			let field = fields[i]
-			
-			let input = field.value
-			
-			if(field == beatNameInput){
-				let regex = new RegExp("[A-Za-z0-9_-/#*]")
-				let test = regex.test(input)
-				if(test == true){
-					correctFields = correctFields+1
-				}else{
-					alert("Instrumental name can only contain letters, numbers and these special characters: _-/#*")
-				}			
-			}
-			if(field == genreInput){
-				let regex = new RegExp("[A-Za-z0-9]")
-				let test = regex.test(input)
-				if(test == true){
-					correctFields = correctFields+1
-				}else{
-					alert("Genre input can only contain letters and numbers")
-				}			
-			}
-			if(field == descriptionInput){
-				let regex = new RegExp("[A-Za-z]")
-				let test = regex.test(input)
-				if(test == true){
-					correctFields = correctFields+1
-				}else{
-					alert("Description input can only contain letters and numbers")
-				}
-				
-			}
-			if(field == prodNameInput){
-				let regex = new RegExp("[A-Za-z0-9_-/#*]")
-				let test = regex.test(input)
-				if(test == true){
-					correctFields = correctFields+1
-				}else{
-					alert("Producer name can only contain letters, numbers and these special characters: _-/#*")
-				}
-			}
-			if(field == coProdNameInput){
-				if(coProdNameInput.value != null && coProdNameInput.value != ""){				
-					let regex = new RegExp("[A-Za-z0-9_-/#*]")
-					let test = regex.test(input)
-					if(test == true){
-						correctFields = correctFields+1
-					}else{
-						alert("Co Producer name can only contain letters, numbers and these special characters: _-/#*")
-					}			
-				}else{
-					correctFields = correctFields+1
-				}
-			}
-			if(field == beatPriceInput){
-				let regex = new RegExp("[0-9][.]{0,1}")
-				let test = regex.test(input)
-				if(test == true){
-					correctFields = correctFields+1
-				}else{
-					alert("Invalid price input")
-				}
-			}
-		}
-	}
-	
-}
-
-function setMediaParams(mediaId,format,isBeat){
-	socket.emit("set-media-params",{
+async function setMediaParams(mediaId,format,isBeat){
+	let output = false
+	const reqBody = {
 		"mediaId":mediaId,
 		"format":format,
 		"isBeat": isBeat
+	}
+	
+	let request = await fetch("/set-media-params",{
+		"method":"POST",
+		"body":JSON.stringify(reqBody),
+		"headers":{"Content-Type":"application/json"}
 	})
+	
+	let response = await request.json()
+	
+	let status = response.status 
+	
+	if(status === "success"){
+		output = true
+	}
 }
 
 async function deleteTrackInfo(trackId){
@@ -2438,19 +3043,186 @@ async function getAllArtists(){
 }
 
 /*multi purpose processor to generate line chart for different label sets regarding transactions*/
-async function PrepareTransactionPerformanceChart(canvas,transactions,mode){}
+async function PrepareSalesPerformanceChart(canvas,transactions,mode,currency){
+	
+	let reqBody = {
+		"userId":userData.userId,
+		"transactions":transactions,
+		"mode":mode,
+		"currency":currency
+	}
+	
+	let req = await fetch("/generate-transaction-chart-data",{
+		"method":"POST",
+		"body":JSON.stringify(reqBody),
+		"headers":{"Content-Type":"application/json"}
+	})
+	
+	let res = await req.json()
+	
+	let status = res.status 
+	
+	if(status === "success"){
+		
+		let x = res.data
+			
+			let labels = x.labels
+			let transactionValues = x.transactionValues
+			
+			new Chart(_chartContainerPerformance, {
+				type: 'line',
+				data: {
+				  labels: labels,
+				  datasets: [
+					  {
+						label: 'Transaction Performance',
+						data: transactionValues,
+						fill: true,
+						backgroundColor: 'rgba(75, 192, 192, 0.2)',
+						borderColor: 'rgb(75, 192, 192)',
+						tension: 0.1
+					  }
+				  ]
+				},
+				options: {
+				  scales: {
+					y: {
+					  beginAtZero: true
+					}
+				  }
+				}
+			})
+		
+	}else{
+		alert("Something went wrong while generating your chart data")
+	}
+	
+}
 /*Performance of log on records and time spent on the app*/
-async function PrepareLogOnPerformanceChart(canvas,array){}
+async function PrepareLogOnPerformanceChart(canvas,array){
+	try{
+		
+		let req = await fetch("/get-user-log-on-performance",{
+			"method":"POST",
+			"body":JSON.stringify({"userId":userData.userId}),
+			"headers":{"Content-Type":"application/json"}
+		})
+		let res = await req.json()
+		
+		let status = res.status 
+		
+		if(status === "success"){
+			let x = res.data
+			
+			let labels = x.labels
+			let logOnValues = x.logOnValues
+			let hoursSpentValues = x.hoursSpentValues
+			
+			new Chart(_chartContainerPerformance, {
+				type: 'line',
+				data: {
+				  labels: labels,
+				  datasets: [
+					  {
+						label: 'Log Ons',
+						data: logOnValues,
+						fill: true,
+						backgroundColor: 'rgba(75, 192, 192, 0.2)',
+						borderColor: 'rgb(75, 192, 192)',
+						tension: 0.1
+					  },{
+						label: 'Hours Spent',
+						data: hoursSpentValues,
+						fill: true,
+						backgroundColor: 'rgba(139, 0, 0, 0.2)',
+						borderColor: 'rgb(139, 0, 0)',
+						tension: 0.1
+					  }
+				  ]
+				},
+				options: {
+				  scales: {
+					y: {
+					  beginAtZero: true
+					}
+				  }
+				}
+			})
+		}else{
+			alert("Something went wrong while loading your chart data")
+		}
+		
+	}catch(error){
+		console.log(error)
+		alert("Something went wrong while loading your chart data")
+	}
+}
 /*Performance of specific track plays and repeats*/
-async function PreparePlaysPerformanceChart(canvas,track){}
+async function PreparePlaysPerformanceChart(canvas,track){
+	try{
+		
+		let req = await fetch("/get-user-top-tracks-performance",{
+			"method":"POST",
+			"body":JSON.stringify({"userId":userData.userId}),
+			"headers":{"Content-Type":"application/json"}
+		})
+		
+		let res = await req.json()
+		
+		let status = res.status 
+		
+		if(status === "success"){
+			
+			let x = res.data
+			
+			let labels = x.labels
+			let playsValues = x.plays
+			let repeatsValues = x.repeats
+			
+			new Chart(_chartContainerPerformance, {
+				type: 'line',
+				data: {
+				  labels: labels,
+				  datasets: [
+					  {
+						label: 'Plays',
+						data: playsValues,
+						fill: true,
+						backgroundColor: 'rgba(75, 192, 192, 0.2)',
+						borderColor: 'rgb(75, 192, 192)',
+						tension: 0.1
+					  },{
+						label: 'Repeats',
+						data: repeatsValues,
+						fill: true,
+						backgroundColor: 'rgba(139, 0, 0, 0.2)',
+						borderColor: 'rgb(139, 0, 0)',
+						tension: 0.1
+					  }
+				  ]
+				},
+				options: {
+				  scales: {
+					y: {
+					  beginAtZero: true
+					}
+				  }
+				}
+			})
+		}else{
+			alert("Something went wrong while loading your chart data")
+		}
+		
+	}
+	catch(error){
+		console.log(error)
+		alert("Something went wrong while loading your chart data")
+	}
+}
 /*Prepare producer market share distribution*/
-async function PrepareProducerMarketShare(canvas,producers){}
+async function PrepareUserMarketShare(canvas,producers){}
 /*Prepare producer sales performance distribution*/
-async function PrepareProducerPerformanceLineChart(canvas,producers){}
-/*Prepare artist market share distribution*/
-async function PrepareArtistMarketShare(canvas,artists){}
-/*Prepare artist sales performance distribution*/
-async function PrepareArtistPerformanceLineChart(canvas,artists){}
+async function PrepareVibesDistribution(canvas,producers){}
 
 
 
@@ -3004,17 +3776,26 @@ async function loadCollectionPage(){
 			orderOutputSellerImage.src = "Images/woman.png"
 		}
 	}
-	if(userData.currentProfileImage){
-		let getImageTwo = await fetch("/get-profile-image/"+userData.currentProfileImage)
+	
+	let buyer = await getUserData(selectedOrdr.clientId)
+	if(buyer.currentProfileImage){
+		let getImageTwo = await fetch("/get-profile-image/"+buyer.currentProfileImage)
 		let image = await getImageTwo.blob()
 		let url = URL.createObjectURL(image)
 		orderOutputInitImage.src = url
 	}else{
-		if(xx.gender === "Male"){
+		if(buyer.gender === "Male"){
 			orderOutputInitImage.src = "Images/man.png"
 		}else{
 			orderOutputInitImage.src = "Images/woman.png"
 		}
+	}
+	
+	if(buyer.userId === userData.userId){
+		changeCollectionSectionPages(0)
+	}
+	if(seller.userId === userData.userId){
+		changeCollectionSectionPages(1)
 	}
 	
 }
@@ -3151,7 +3932,73 @@ function closeProcessCompleteWindow(){
 	
 }
 
-function openUploadWindow(){
+function ResetUploadFields(){
+	
+	selectedVibes.length = 0
+	selectedInstruments.length = 0
+	
+	vibesSelectedSection.innerHTML = null
+	instrumentsSelectedSection.innerHTML = null
+	selectedCurrency = userData.preferredCurrency
+	
+	let fields = [
+		beatnameInput,
+		genreInput,
+		descriptionInput,
+		prodNameInputx,
+		coProdNameInput,
+		untaggedFileName,
+		taggedFileName,
+		beatPriceInput,
+		taggedFile,
+		untaggedFile,
+		uploadCurrencyText
+	]
+	
+	for(var i=0; i<fields.length; i++){
+		
+		let field = fields[i]
+		
+		if(field != untaggedFileName && field != taggedFileName && field != taggedFile && field != untaggedFile){
+			field.value = null
+		}else{
+			if(field == untaggedFileName){
+				field.innerHTML = "Select untagged .wav file"
+			}
+			if(field == taggedFileName){
+				field.innerHTML = "Select tagged .mp3 file"
+			}
+			if(field == uploadCurrencyText){
+				field.innerHTML = userData.preferrecCurrency
+			}
+			if(field == taggedFile){
+				field.files.length = 0
+			}
+			if(field == untaggedFile){
+				field.files.length = 0
+			}
+		}
+		
+	}
+	
+	freeBeatUpload = false
+	actualPriceSection.style.display = "none"
+	untaggedInputSection.style.display = "none"
+	taggedHeader.innerHTML = "Select Tagged Instrumental"
+	setTimeout(()=>{			
+		freeBeatIndicator.style["color"] = "grey"
+		setTimeout(()=>{
+			freeBeatSwitch.style["background"] = "grey"
+			setTimeout(()=>{		
+				freeBeatActuator.style["margin-left"] = "0px"
+			},100)
+		},100)
+	},30)
+}
+
+function openUploadWindow(mode){
+	
+	ResetUploadFields()
 	
 	beatUploadActive = true
 	
@@ -3167,7 +4014,27 @@ function openUploadWindow(){
 				beatUploadWindow.style["margin-top"]="2%"
 			}
 			setTimeout(()=>{
-				beatUploadWindow.style["opacity"]="1"			
+				beatUploadWindow.style["opacity"]="1"	
+
+				if(mode == 0){
+					//for beat uploads
+					beatUploadMode = true
+					uploadHeader.innerHTML = "Upload Instrumental"
+					untaggedInputSection.style.display = "block"
+					actualPriceSection.style.display = "block"
+					taggedHeader.innerHTML = "Select Tagged Instrumental"
+				}else{
+					//for track uploads 
+					beatUploadMode = false
+					prodNameInputx.setAttribute("placeholder","Artist Name")
+					uploadHeader.innerHTML = "Upload Track"
+					coProdNameInput.style.display = "none"
+					untaggedInputSection.style.display = "none"
+					actualPriceSection.style.display = "none"
+					freeBeatSect.style.display = "none"
+					taggedHeader.innerHTML = "Select Track"
+				}
+				
 			},100)
 		},100)
 	},300)
@@ -4182,6 +5049,7 @@ async function loadProducerProfile(user){
 		}
 	}
 	producerName.innerHTML = user.producerName
+	copyProdLinkText.innerHTML = `https://timveka.site?${user.pageCode}`
 	
 	//set metrics 
 	
@@ -4236,6 +5104,7 @@ async function loadClientProfile(user){
 		}
 	}
 	clientName.innerHTML = `${user.firstName} ${user.lastName}`
+	copyClientLinkText.innerHTML = `https://timveka.site?${user.pageCode}`
 	if(userData){
 		if(xx.userId === userData.userId){
 			clientOptThreeText.innerHTML = "My Tracks"
@@ -4457,6 +5326,7 @@ function swapPages(index){
 				currentPage.style.display = "none"
 				setTimeout(()=>{
 					eventMarketerPage.style.display = "block"
+					prepareEventViewer()
 					setTimeout(()=>{
 						eventMarketerPage.style.opacity = "1"
 						setTimeout(()=>{
@@ -4670,13 +5540,14 @@ async function prepareEventsOverview(){
 		noEventsHeader.style.display = "block"
 	}
 	
+	let filtered_events = await filterEvents(events,1)
 	
 	eventAnnualRevenue.innerHTML = await getTotalEventRevenue(events)
-	activeEventsHeader.innerHTML = `${filterEvents(events,1)} Events`
+	activeEventsHeader.innerHTML = `${filtered_events.length} Events`
 	
 }
 
-function prepareTicketList(){
+async function prepareTicketList(){
 	
 	let tickets = selectedEvent.ticketsSold 
 	
@@ -4707,6 +5578,16 @@ function prepareTicketList(){
 		evtPageTwoVIP.style.opacity = "1"
 		evtPageTwoOrdinary.style.opacity = "1"
 	}
+	
+	//get event artwork 
+	let req = await fetch("/get-artwork",{
+		"method":"POST",
+		"body":JSON.stringify({"id":selectedEvent.thumbnail}),
+		"headers":{"Content-Type":"application/json"}
+	})
+	let blob = await req.blob()
+	let url = URL.createObjectURL(blob)
+	evtPageTwoArtwork.src = url
 	
 }
 
@@ -4830,8 +5711,10 @@ function closeAlertWindow(){
 		setTimeout(()=>{		
 			alertWindow.style["opacity"] = "0"
 			setTimeout(()=>{
-				dialogBackgroundHandler(false)
-				closeBtn.style.display = "block"
+				if(ignoreAdTrackers == true){					
+					closeBtn.style.display = "block"
+					dialogBackgroundHandler(false)
+				}
 			},450)
 		},150)
 	}else{
@@ -4906,7 +5789,7 @@ function closeLoader(){
 			setTimeout(()=>{
 				closeBtn.style.display = "block"
 				loaderActive = false
-				if(alertActive == false && promptActive == false && vibeSelectorActive == false && performanceConsoleActive == false){				
+				if(alertActive == false && promptActive == false && vibeSelectorActive == false){				
 					dialogBackgroundHandler(false)
 				}
 			},450)
@@ -4930,7 +5813,7 @@ function openDateSelector(){
 	
 	setSelectorDate()
 	
-	dialogBackgroundHandlerTwo(true,false)
+	dialogBackgroundHandler(true)
 	setTimeout(()=>{	
 		if(window.innerWidth <= 1000){
 			dateSelectorSection.style["margin-top"] = "10%"
@@ -4963,11 +5846,78 @@ function openMusicMarketing(){
 	
 	
 }
+
+function openMessagingWindow(mode){
+	mwMode = mode
+	messagingActive = true
+	messagingWindow.style.display = "block"
+	dialogBackgroundHandlerTwo(true,false)
+	setTimeout(()=>{	
+		if(window.innerWidth <= 1000){
+			messagingWindow.style["margin-top"] = "18%"
+		}else{			
+			messagingWindow.style["margin-top"] = "10%"
+		}
+		setTimeout(()=>{			
+			messagingWindow.style["opacity"] = "1"
+			setTimeout(async()=>{
+				//set view defaults 
+				if(mode == 0){
+					//Any sender to System
+					if(!userData){
+						mwUserEngaged = false
+						mwContactNumInput.style.display = "none"
+						mwEmailAddressInput.style.display = "none"
+					}else{
+						mwUserEngaged = true
+						mwContactNumInput.style.display = "block"
+						mwEmailAddressInput.style.display = "block"
+						let getBlob = await fetch("/get-profile-image/"+userData.currentProfileImage)
+						let blob = await getBlob.blob()
+						let url = URL.createObjectURL(blob)
+						mwSender.src = url
+					}
+					mwReciever.src = "Images/logo.jpg"
+					
+				}else if(mode == 1){
+					//User to user
+					mwUserEngaged = true
+					mwContactNumInput.style.display = "none"
+					mwEmailAddressInput.style.display = "none"
+					let sender = await getUserData(messagingSenderId)
+					let getBlob = await fetch("/get-profile-image/"+sender.currentProfileImage)
+					let blob = await getBlob.blob()
+					let url = URL.createObjectURL(blob)
+					mwSender.src = url
+					let reciever = await getUserData(messagingRecieverId)
+					let getBlob2 = await fetch("/get-profile-image/"+reciever.currentProfileImage)
+					let blob2 = await getBlob2.blob() 
+					let url2 = URL.createObjectURL(blob2)
+					mwReciever.src = url2
+				}else{
+					//system to user
+					mwUserEngaged = true
+					mwContactNumInput.style.display = "none"
+					mwEmailAddressInput.style.display = "none"
+					let reciever = await getUserData(messagingRecieverId)
+					let getBlob = await fetch("/get-profile-image/"+reciever.currentProfileImage)
+					let blob = await getBlob.blob()
+					let url = URL.createObjectURL(blob)
+					mwReciever.src = url
+					mwSender.src = "Images/logo.jpg"
+				}
+			},300)
+		},150)
+	},150)
+	
+	
+}
+
 function openWithdrawalInput(mode){
 	
 	if(mode == 0){	
 		addFundsEngaged = false
-		withdrawalHeaderLogo.src = "Images/withdrawal_active.png"/
+		withdrawalHeaderLogo.src = "Images/withdrawal_active.png"
 		withdrawalHeaderText.innerHTML = "Withdraw Funds"
 		if(!adminData && adminEngaged == false){			
 			withdrawalCurrencyHeader.innerHTML == userData.preferredCurrency
@@ -5003,7 +5953,7 @@ function openWithdrawalInput(mode){
 		
 	}else{
 		addFundsEngaged = true
-		withdrawalHeaderLogo.src = "Images/cashtransfer.png"/
+		withdrawalHeaderLogo.src = "Images/cashtransfer.png"
 		withdrawalHeaderText.innerHTML = "Add Funds"
 		
 		if(!adminData && adminEngaged == false){			
@@ -5201,7 +6151,7 @@ function closeDateSelector(){
 			dateSelectorSection.style["opacity"] = "0"
 			setTimeout(()=>{
 				dateSelectorActive = false
-				dialogBackgroundHandlerTwo(false)
+				dialogBackgroundHandler(false)
 			},450)
 		},150)
 	},30)
@@ -5215,6 +6165,19 @@ function closeMusicMarketing(){
 			setTimeout(()=>{
 				musicMarketingActive = false
 				musicMarketingWindow.style.display = "none"
+				dialogBackgroundHandlerTwo(false)
+			},450)
+		},150)
+	},30)
+}
+function closeMessagingWindow(){
+	setTimeout(()=>{		
+		messagingWindow.style["margin-top"] = "300%"
+		setTimeout(()=>{			
+			messagingWindow.style["opacity"] = "0"
+			setTimeout(()=>{
+				messagingActive = false
+				messagingWindow.style.display = "none"
 				dialogBackgroundHandlerTwo(false)
 			},450)
 		},150)
@@ -6114,13 +7077,15 @@ async function update_plays(){
 			let findTrack = generalPlaylist.find((generalPlaylist)=>{
 				return generalPlaylist.id === x
 			})
-			findTrack.plays = findTrack.plays+1
-			
+			let usrx = null 
+			if(userData){
+				usrx = userData.userId
+			}
 			//to update playlist object count elements
 			updateVisualPlayistData(findTrack)
 			let sendUpdate = await fetch("/send-track-update-data",{
 				"method":"POST",
-				"body":JSON.stringify(findTrack),
+				"body":JSON.stringify({"track":findTrack,"userId":usrx}),
 				"headers":{"Content-Type":"application/json"}
 			})
 			let res = await sendUpdate.json()
@@ -6138,7 +7103,7 @@ async function update_plays(){
 			})
 			let sendUpdate = await fetch("/send-event-update-data",{
 				"method":"POST",
-				"body":JSON.stringify(findTrack),
+				"body":JSON.stringify({"event":findEvent,"userId":usrx}),
 				"headers":{"Content-Type":"application/json"}
 			})
 			let res = await sendUpdate.json()
@@ -6153,6 +7118,31 @@ async function update_plays(){
 		console.log(error)
 	}
 }
+
+async function updateEventViews(){
+	let reqBody = {
+		"userId":userData.userId,
+		"event":selectedEvent
+	}
+	try{
+		let req = await fetch("/send-event-views-update-data",{
+			"method":"POST",
+			"body":JSON.stringify(reqBody),
+			"headers":{"Content-Type":"application/json"}
+		})
+		let res = await req.json()
+		
+		let status = res.status 
+		
+		if(status === "success"){
+			console.log(`${selectedEvent.id} - views updated`)
+		}
+		
+	}catch(error){
+		console.log(error)
+	}
+}
+
 async function loadTrack(track){
 	try{
 		let getTrack;
@@ -6248,7 +7238,11 @@ async function loadTracks(tracks,mode,mainListContainer,playAudio){
 				let artworkImage = document.createElement("img")
 				artworkImage.setAttribute("class","artworkImage")
 				
-				let getImage = await fetch("/get-artwork/"+track.id)
+				let getImage = await fetch("/get-artwork",{
+					"method":"POST",
+					"body":JSON.stringify({"id":track.artworkId}),
+					"headers":{"Content-Type":"application/json"}
+				})
 				if(getImage.status == 200){
 					let blob = await getImage.blob()
 					let image = URL.createObjectURL(blob)
@@ -6677,7 +7671,11 @@ async function loadTracks(tracks,mode,mainListContainer,playAudio){
 				let artworkImage = document.createElement("img")
 				artworkImage.setAttribute("class","artworkImage")
 				
-				let getImage = await fetch("/get-artwork/"+track.id)
+				let getImage = await fetch("/get-artwork",{
+					"method":"POST",
+					"body":JSON.stringify({"id":track.artworkId}),
+					"headers":{"Content-Type":"application/json"}
+				})
 				if(getImage.status == 200){
 					let blob = await getImage.blob()
 					let image = URL.createObjectURL(blob)
@@ -7907,7 +8905,7 @@ async function getAllDisbursals(){
 	return output
 }
 
-async function setPerfomanceConsoleDate(){
+function setPerfomanceConsoleDate(){
 	_yearText.innerHTML = selectedTransactionDate.year
 	_monthText.innerHTML = monthsArray[selectedTransactionDate.month]
 }
@@ -7934,7 +8932,7 @@ async function withdrawFunds(){
 				
 				//deposits
 				let deposits = await filterTransactionsByDate(user.deposits)
-				deposits.forEach((deposit)=>{
+				deposits.forEach(async(deposit)=>{
 					if(deposit.currency === user.preferredCurrency){					
 						depositValue = depositValue + deposit.value
 					}else{
@@ -7944,7 +8942,7 @@ async function withdrawFunds(){
 				})
 				//sales
 				let sales = await filterTransactionsByDate(user.sales) 
-				sales.forEach((sale)=>{
+				sales.forEach(async(sale)=>{
 					if(sale.currency === user.preferredCurrency){					
 						salesValue = salesValue + sale.value
 					}else{
@@ -7954,7 +8952,7 @@ async function withdrawFunds(){
 				})
 				//purchases
 				let purchases = await filterTransactionsByDate(user.purchases)
-				purchases.forEach((purchase)=>{
+				purchases.forEach(async(purchase)=>{
 					if(purchase.internallyFunded == true){
 						if(purchase.currency === user.preferredCurrency){					
 							purchasesValue = purchasesValue + purchase.value
@@ -7966,7 +8964,7 @@ async function withdrawFunds(){
 				})
 				//Withdrawals
 				let withdrawals = await filterTransactionsByDate(user.withdrawals)
-				withdrawals.forEach((withdrawal)=>{
+				withdrawals.forEach(async(withdrawal)=>{
 					if(withdrawal.internallyFunded == true){
 						if(withdrawal.currency === user.preferredCurrency){					
 							withdrawalsValue = withdrawalsValue + withdrawal.value
@@ -8007,7 +9005,7 @@ async function withdrawFunds(){
 			
 			//deposits
 			let deposits = await filterTransactionsByDate(user.deposits)
-			deposits.forEach((deposit)=>{
+			deposits.forEach(async(deposit)=>{
 				if(deposit.currency === user.preferredCurrency){					
 					depositValue = depositValue + deposit.value
 				}else{
@@ -8017,7 +9015,7 @@ async function withdrawFunds(){
 			})
 			//sales
 			let commissions = await filterTransactionsByDate(commissionsx) 
-			commissions.forEach((commission)=>{
+			commissions.forEach(async(commission)=>{
 				if(commission.currency === adminData.preferredCurrency){					
 					commissionsValue = commissionsValue + commission.value
 				}else{
@@ -8027,7 +9025,7 @@ async function withdrawFunds(){
 			})
 			//purchases
 			let withdrawals = await filterTransactionsByDate(withdrawalsx)
-			withdrawals.forEach((withdrawal)=>{
+			withdrawals.forEach(async(withdrawal)=>{
 				if(purchase.currency === adminData.preferredCurrency){					
 					withdrawalsValue = withdrawalsValue + withdrawal.value
 				}else{
@@ -8037,7 +9035,7 @@ async function withdrawFunds(){
 			})
 			
 			let sales = await filterTransactionsByDate(plattformSales) 
-			sales.forEach((sale)=>{
+			sales.forEach(async(sale)=>{
 				if(sale.currency === user.preferredCurrency){					
 					salesValue = salesValue + sale.value
 				}else{
@@ -8079,7 +9077,7 @@ async function launchWithdrawal(){
 		alert("Withdrawal amount cannot be empty")
 	}else{
 		closeWithdrawalInput()
-		setTimeout(()=>{
+		setTimeout(async()=>{
 			openLoader("Processing your withdrawal")
 			
 			let serverTime = await getServerTime()
@@ -8112,7 +9110,7 @@ async function launchWithdrawal(){
 				"failed":false,
 				"type": 1
 			}
-			currentPaymentRequest.adjustments.push({
+			transaction.adjustments.push({
 				"name":"Cash Transfer - Service Charge",
 				"value": transaction.value * 0.15,
 				"currency":userData.preferredCurrency,
@@ -8127,7 +9125,7 @@ async function launchWithdrawal(){
 			
 			closeWithdrawalInput()
 			
-			setTimeout(()={
+			setTimeout(()=>{
 				openPaymentWindow(1)
 			},1000)
 			
@@ -8143,7 +9141,7 @@ async function refreshReportPanel(){
 		let depositValue = 0.0
 		let annualSalesValue = 0.0
 		let monthlySalesValue = 0.0
-		if(serData.accountType === "Producer"){
+		if(userData.accountType === "Producer"){
 
 			openLoader("checking your data...")
 					
@@ -8153,7 +9151,7 @@ async function refreshReportPanel(){
 				
 				//sales
 				let sales = await filterTransactionsByDate(user.sales) 
-				sales.forEach((sale)=>{
+				sales.forEach(async(sale)=>{
 					if(sale.year == serverTime.year){						
 						if(sale.currency === user.preferredCurrency){					
 							annualSalesValue = annualSalesValue + sale.value
@@ -8190,7 +9188,7 @@ async function refreshReportPanel(){
 				
 				//sales
 				let sales = await filterTransactionsByDate(user.sales) 
-				sales.forEach((sale)=>{
+				sales.forEach(async(sale)=>{
 					if(sale.year == serverTime.year){						
 						if(sale.currency === user.preferredCurrency){					
 							annualSalesValue = annualSalesValue + sale.value
@@ -8209,7 +9207,7 @@ async function refreshReportPanel(){
 					}
 				})
 				let deposits = user.deposits 
-				deposits.forEach((deposit)=>{
+				deposits.forEach(async(deposit)=>{
 					if(deposit.month == serverTime.month && deposit.date == serverTime.year){
 						if(deposit.currency === deposituser.preferredCurrency){					
 							depositValue = depositValue + deposit.value
@@ -8221,7 +9219,7 @@ async function refreshReportPanel(){
 				})
 				//purchases
 				let purchases = await filterTransactionsByDate(user.purchases)
-				purchases.forEach((purchase)=>{
+				purchases.forEach(async(purchase)=>{
 					if(purchase.internallyFunded == true){
 						if(purchase.currency === user.preferredCurrency){					
 							purchasesValue = purchasesValue + purchase.value
@@ -8233,7 +9231,7 @@ async function refreshReportPanel(){
 				})
 				//Withdrawals
 				let withdrawals = await filterTransactionsByDate(user.withdrawals)
-				withdrawals.forEach((withdrawal)=>{
+				withdrawals.forEach(async(withdrawal)=>{
 					if(withdrawal.internallyFunded == true){
 						if(withdrawal.currency === user.preferredCurrency){					
 							withdrawalsValue = withdrawalsValue + withdrawal.value
@@ -8244,52 +9242,687 @@ async function refreshReportPanel(){
 					}
 				})
 				
-				let inputsValue = depositValue + salesValue
+				let inputsValue = depositValue + monthlySalesValue + user.openingBalance
 				let difference = inputsValue - purchasesValue - withdrawalsValue
 				
-				mtdsp_availFunds.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+				mtdsp_availFunds.innerHTML = `${difference} ${user.preferredCurrency}`
+				mtdsp_availFundsValue.innerHTML = `${difference} ${user.preferredCurrency}`
 				mtdsp_AnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
 				mtdsp_MonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
 				
 				closeLoader()
 			}
 		}
+	}else{
+		
+	}
+}
+
+async function loadReportConsole(){
+	openLoader("Preparing your data...")
+	
+	let currentDate = null
+	
+	currentDate = await getServerTime()
+	
+	if(adminEngaged == false && !adminData){
+		if(userData){
+			if(userData.accountType === "Artist"){				
+				let user = await getUserData(userData.userId)
+				let totalSalesValue = 0.0
+				let annualSalesValue = 0.0
+				let monthlySalesValue = 0.0
+				let depositValue = 0.0
+				let withdrawalsValue = 0.0
+				let purchasesValue = 0.0
+				//sales
+				let sales = await filterTransactionsByDate(user.sales) 
+				sales.forEach(async(sale)=>{
+					if(sale.year == currentDate.year){						
+						if(sale.currency === user.preferredCurrency){					
+							annualSalesValue = annualSalesValue + sale.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+							annualSalesValue = annualSalesValue + conversion
+						}
+						if(sale.month == currentDate.month){
+							if(sale.currency === user.preferredCurrency){					
+								monthlySalesValue = monthlySalesValue + sale.value
+							}else{
+								let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+								monthlySalesValue = monthlySalesValue + conversion
+							}
+						}
+					}
+					if(sale.currency === user.preferredCurrency){					
+						totalSalesValue = totalSalesValue + sale.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+						totalSalesValue = totalSalesValue + conversion
+					}
+				})
+				let withdrawals = user.withdrawals 
+				let deposits = user.deposits
+				let purchases = user.purchases
+				
+				withdrawals.forEach(async(withdrawal)=>{
+					if(withdrawal.currency === user.preferredCurrency){					
+						withdrawalsValue = withdrawalsValue + withdrawal.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,withdrawal.currency,withdrawal.value)
+						withdrawalsValue = withdrawalsValue + conversion
+					}
+				})
+				
+				purchases.forEach(async(purchase)=>{
+					if(purchase.internallyFunded == true){
+						if(purchase.currency === user.preferredCurrency){					
+							purchasesValue = purchasesValue + purchase.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,purchase.currency,purchase.value)
+							purchasesValue = purchasesValue + conversion
+						}
+					}
+				})
+				
+				deposits.forEach(async(deposit)=>{
+					if(deposit.currency === user.preferredCurrency){					
+						depositValue = depositValue + deposit.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,deposit.currency,deposit.value)
+						depositValue = depositValue + conversion
+					}
+				})
+				
+				let inputsValue = depositValue + totalSalesValue
+				let outputsValue = purchasesValue + withdrawalsValue
+				let difference = inputsValue - outputsValue
+				
+				clientAnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+				clientMonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
+				clientFundsAvailable = `${difference} ${user.preferredCurrency}`
+				
+			}else if(userData.accountType === "Producer"){
+				let user = await getUserData(userData.userId)
+				let totalSalesValue = 0.0
+				let annualSalesValue = 0.0
+				let monthlySalesValue = 0.0
+				let depositValue = 0.0
+				let withdrawalsValue = 0.0
+				let purchasesValue = 0.0
+				
+				//sales
+				let sales = await filterTransactionsByDate(user.sales) 
+				sales.forEach(async(sale)=>{
+					if(sale.year == currentDate.year){						
+						if(sale.currency === user.preferredCurrency){					
+							annualSalesValue = annualSalesValue + sale.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+							annualSalesValue = annualSalesValue + conversion
+						}
+						if(sale.month == currentDate.month){
+							if(sale.currency === user.preferredCurrency){					
+								monthlySalesValue = monthlySalesValue + sale.value
+							}else{
+								let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+								monthlySalesValue = monthlySalesValue + conversion
+							}
+						}
+					}
+					if(sale.currency === user.preferredCurrency){					
+						totalSalesValue = totalSalesValue + sale.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+						totalSalesValue = totalSalesValue + conversion
+					}
+				})
+				
+				let withdrawals = user.withdrawals 
+				let deposits = user.deposits
+				let purchases = user.purchases
+				
+				withdrawals.forEach(async(withdrawal)=>{
+					if(withdrawal.currency === user.preferredCurrency){					
+						withdrawalsValue = withdrawalsValue + withdrawal.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,withdrawal.currency,withdrawal.value)
+						withdrawalsValue = withdrawalsValue + conversion
+					}
+				})
+				
+				purchases.forEach(async(purchase)=>{
+					if(purchase.internallyFunded == true){
+						if(purchase.currency === user.preferredCurrency){					
+							purchasesValue = purchasesValue + purchase.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,purchase.currency,purchase.value)
+							purchasesValue = purchasesValue + conversion
+						}
+					}
+				})
+				
+				deposits.forEach(async(deposit)=>{
+					if(deposit.currency === user.preferredCurrency){					
+						depositValue = depositValue + deposit.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,deposit.currency,deposit.value)
+						depositValue = depositValue + conversion
+					}
+				})
+				
+				let inputsValue = depositValue + totalSalesValue
+				let outputsValue = purchasesValue + withdrawalsValue
+				let difference = inputsValue - outputsValue
+				
+				prodAnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+				prodMonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
+				prodFundsAvailable = `${difference} ${user.preferredCurrency}`
+			}else{
+				clientReportPanel.style.display = "none"
+			}
+		}
+	}
+	setTimeout(()=>{		
+		closeLoader()
+	},400)
 }
 
 async function loadPerformanceConsole(){
 	openLoader("Preparing your data...")
 	
+	let currentDate = null
+	
+	currentDate = await getServerTime()
+	
+	selectedTransactionDate.date = currentDate.date
+	selectedTransactionDate.month = currentDate.month 
+	selectedTransactionDate.year = currentDate.year
+	
+	setPerfomanceConsoleDate()
+	
 	if(adminEngaged == false && !adminData){
 		if(userData){
-			let user = await getUserData(userData.userId)
-			//sales
-			let sales = await filterTransactionsByDate(user.sales) 
-			sales.forEach((sale)=>{
-				if(sale.year == serverTime.year){						
-					if(sale.currency === user.preferredCurrency){					
-						annualSalesValue = annualSalesValue + sale.value
-					}else{
-						let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
-						annualSalesValue = annualSalesValue + conversion
-					}
-					if(sale.month == serverTime.month){
+			
+			
+			if(userData.accountType === "Artist"){		
+			
+				mtdsp_client_options.style.display = "block"
+				mtdsp_prod_options.style.display = "none"
+				mtdsp_admin_options.style.display = "none"
+				
+				let user = await getUserData(userData.userId)
+				let openingBalance = user.openingBalance
+				let annualSalesValue = 0.0
+				let monthlySalesValue = 0.0
+				let totalSalesValue = 0.0
+				let depositValue = 0.0
+				let withdrawalsValue = 0.0
+				let purchasesValue = 0.0
+				//sales
+				let sales = await filterTransactionsByDate(user.sales) 
+				sales.forEach(async(sale)=>{
+					if(sale.year == currentDate.year){						
 						if(sale.currency === user.preferredCurrency){					
-							monthlySalesValue = monthlySalesValue + sale.value
+							annualSalesValue = annualSalesValue + sale.value
 						}else{
 							let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
-							monthlySalesValue = monthlySalesValue + conversion
+							annualSalesValue = annualSalesValue + conversion
 						}
+						if(sale.month == currentDate.month){
+							if(sale.currency === user.preferredCurrency){					
+								monthlySalesValue = monthlySalesValue + sale.value
+							}else{
+								let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+								monthlySalesValue = monthlySalesValue + conversion
+							}
+						}
+					}
+					if(sale.currency === user.preferredCurrency){					
+						totalSalesValue = totalSalesValue + sale.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+						totalSalesValue = totalSalesValue + conversion
+					}
+				})
+				mtdsp_AnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+				mtdsp_MonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
+				
+				let totalFundsValue = 0.0 
+				
+				let outFlows = []
+				
+				let withdrawals = user.withdrawals 
+				let deposits = user.deposits
+				let purchases = user.purchases
+				
+				withdrawals.forEach(async(withdrawal)=>{
+					if(withdrawal.currency === user.preferredCurrency){					
+						withdrawalsValue = withdrawalsValue + withdrawal.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,withdrawal.currency,withdrawal.value)
+						withdrawalsValue = withdrawalsValue + conversion
+					}
+				})
+				
+				purchases.forEach(async(purchase)=>{
+					if(purchase.internallyFunded == true){
+						if(purchase.currency === user.preferredCurrency){					
+							purchasesValue = purchasesValue + purchase.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,purchase.currency,purchase.value)
+							purchasesValue = purchasesValue + conversion
+						}
+					}
+				})
+				
+				deposits.forEach(async(deposit)=>{
+					if(deposit.currency === user.preferredCurrency){					
+						depositValue = depositValue + deposit.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,deposit.currency,deposit.value)
+						depositValue = depositValue + conversion
+					}
+				})
+				
+				let inputsValue = depositValue + totalSalesValue
+				let outputsValue = purchasesValue + withdrawalsValue
+				let difference = inputsValue - outputsValue
+				
+				mtdsp_availFunds.innerHTML = `${difference} ${user.preferredCurrency}`
+				mtdsp_availFundsValue.innerHTML = `${difference} ${user.preferredCurrency}`
+				
+				mtdspClientOptOneBtn.click()
+			}
+			else if(userData.accountType === "Producer"){
+				mtdsp_client_options.style.display = "none"
+				mtdsp_prod_options.style.display = "block"
+				mtdsp_admin_options.style.display = "none"
+				let user = await getUserData(userData.userId)
+				let openingBalance = user.openingBalance
+				let annualSalesValue = 0.0
+				let monthlySalesValue = 0.0
+				let totalSalesValue = 0.0
+				let depositValue = 0.0
+				let withdrawalsValue = 0.0
+				let purchasesValue = 0.0
+				//sales
+				let sales = await filterTransactionsByDate(user.sales) 
+				sales.forEach(async(sale)=>{
+					if(sale.year == currentDate.year){						
+						if(sale.currency === user.preferredCurrency){					
+							annualSalesValue = annualSalesValue + sale.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+							annualSalesValue = annualSalesValue + conversion
+						}
+						if(sale.month == currentDate.month){
+							if(sale.currency === user.preferredCurrency){					
+								monthlySalesValue = monthlySalesValue + sale.value
+							}else{
+								let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+								monthlySalesValue = monthlySalesValue + conversion
+							}
+						}
+					}
+					if(sale.currency === user.preferredCurrency){					
+						totalSalesValue = totalSalesValue + sale.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,sale.currency,sale.value)
+						totalSalesValue = totalSalesValue + conversion
+					}
+				})
+				mtdsp_AnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+				mtdsp_MonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
+				
+				let totalFundsValue = 0.0 
+				
+				let outFlows = []
+				
+				let withdrawals = user.withdrawals 
+				let deposits = user.deposits
+				let purchases = user.purchases
+				
+				withdrawals.forEach(async(withdrawal)=>{
+					if(withdrawal.currency === user.preferredCurrency){					
+						withdrawalsValue = withdrawalsValue + withdrawal.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,withdrawal.currency,withdrawal.value)
+						withdrawalsValue = withdrawalsValue + conversion
+					}
+				})
+				
+				purchases.forEach(async(purchase)=>{
+					if(purchase.internallyFunded == true){
+						if(purchase.currency === user.preferredCurrency){					
+							purchasesValue = purchasesValue + purchase.value
+						}else{
+							let conversion = await currencyConversion(user.preferredCurrency,purchase.currency,purchase.value)
+							purchasesValue = purchasesValue + conversion
+						}
+					}
+				})
+				
+				deposits.forEach(async(deposit)=>{
+					if(deposit.currency === user.preferredCurrency){					
+						depositValue = depositValue + deposit.value
+					}else{
+						let conversion = await currencyConversion(user.preferredCurrency,deposit.currency,deposit.value)
+						depositValue = depositValue + conversion
+					}
+				})
+				
+				let inputsValue = depositValue + totalSalesValue
+				let outputsValue = purchasesValue + withdrawalsValue
+				let difference = inputsValue - outputsValue
+				
+				mtdsp_availFunds.innerHTML = `${difference} ${user.preferredCurrency}`
+				mtdsp_availFundsValue.innerHTML = `${difference} ${user.preferredCurrency}`
+				
+				mtdspProdOptOneBtn.click()
+				
+			}else{
+				//Empty
+			}
+		}
+	}
+	else{
+		
+		mtdsp_client_options.style.display = "none"
+		mtdsp_prod_options.style.display = "none"
+		mtdsp_admin_options.style.display = "block"
+		
+		let annualSalesValue = 0.0
+		let monthlySalesValue = 0.0
+		let totalSalesValue = 0.0
+		let withdrawalsValue = 0.0
+		
+		let plattformIncome = await getPlattformIncome()
+		let saleCommissions = await getCommissionIncome()
+		
+		let process_array = []
+		
+		plattformIncome.forEach((transaction)=>{
+			sales.push(transaction)
+		})
+		saleCommissions.forEach((transaction)=>{
+			sales.push(transaction)
+		})
+		
+		
+		//sales
+		let sales = await filterTransactionsByDate(process_array) 
+		sales.forEach(async(sale)=>{
+			if(sale.year == currentDate.year){						
+				if(sale.currency === adminData.preferredCurrency){					
+					annualSalesValue = annualSalesValue + sale.value
+				}else{
+					let conversion = await currencyConversion(adminData.preferredCurrency,sale.currency,sale.value)
+					annualSalesValue = annualSalesValue + conversion
+				}
+				if(sale.month == currentDate.month){
+					if(sale.currency === adminData.preferredCurrency){					
+						monthlySalesValue = monthlySalesValue + sale.value
+					}else{
+						let conversion = await currencyConversion(adminData.preferredCurrency,sale.currency,sale.value)
+						monthlySalesValue = monthlySalesValue + conversion
+					}
+				}
+			}
+			if(sale.currency === adminData.preferredCurrency){					
+				totalSalesValue = totalSalesValue + sale.value
+			}else{
+				let conversion = await currencyConversion(adminData.preferredCurrency,sale.currency,sale.value)
+				totalSalesValue = totalSalesValue + conversion
+			}
+		})
+		mtdsp_AnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
+		mtdsp_MonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
+		
+		withdrawals.forEach(async(withdrawal)=>{
+			if(withdrawal.currency === adminData.preferredCurrency){					
+				withdrawalsValue = withdrawalsValue + withdrawal.value
+			}else{
+				let conversion = await currencyConversion(adminData.preferredCurrency,withdrawal.currency,withdrawal.value)
+				withdrawalsValue = withdrawalsValue + conversion
+			}
+		})
+		
+		let inputsValue = totalSalesValue
+		let outputsValue = withdrawalsValue
+		let difference = inputsValue - outputsValue
+		
+		mtdsp_availFunds.innerHTML = `${difference} ${adminData.preferredCurrency}`
+		mtdsp_availFundsValue.innerHTML = `${difference} ${adminData.preferredCurrency}`
+			
+		mtdspAdminOptOneBtn.click()
+		
+	}
+	setTimeout(()=>{		
+		closeLoader()
+	},400)
+}
+
+async function prepareEventViewer(){
+	try{
+		
+		let event = selectedEvent 
+		
+		await loadEventVideo(videoPlayer,event.id)
+		
+		eventNameText.innerHTML = event.name
+		eventDescriptionText.innerHTMP = event.description 
+		eventTicketPrice.innerHTML = `0.0 ${event.currency}`
+		eventLocationText.innerHTML = event.location
+		
+	}catch(error){
+		console.log(error)
+	}
+}
+
+function checkUploadForm(){
+	
+	let output = false
+	
+	if(beatUploadMode == true){		
+		let fields = [
+			beatnameInput,
+			genreInput,
+			descriptionInput,
+			prodNameInputx,
+			coProdNameInput,
+			beatPriceInput
+		]
+		
+		let filled = 0 
+		let correctFields = 0
+		
+		for(var i=0; i<fields.length; i++){
+			let field = fields[i]
+			let input = field.value 
+			if(field != coProdNameInput){
+				if(input != null && input != ""){
+					filled = filled+1
+				}
+			}else{
+				filled = filled+1
+			}
+			console.log(field,filled)
+		}
+		
+		if(fields.length == filled){		
+			
+			console.log("fields filled")
+			for(var i=0; i<fields.length; i++){
+				let field = fields[i]
+				
+				let input = field.value
+				
+				if(field == beatnameInput){
+					let regex = new RegExp("[A-Za-z0-9_/#*-]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Instrumental name can only contain letters, numbers and these special characters: _-/#*")
+					}			
+				}
+				if(field == genreInput){
+					let regex = new RegExp("[A-Za-z0-9]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Genre input can only contain letters and numbers")
+					}			
+				}
+				if(field == descriptionInput){
+					let regex = new RegExp("[A-Za-z]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Description input can only contain letters and numbers")
+					}
+					
+				}
+				if(field == prodNameInputx){
+					let regex = new RegExp("[A-Za-z0-9_/#*-]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Producer name can only contain letters, numbers and these special characters: _-/#*")
+					}
+				}
+				if(field == coProdNameInput){
+					if(coProdNameInput.value != null && coProdNameInput.value != ""){				
+						let regex = new RegExp("[A-Za-z0-9_/#*-]")
+						let test = regex.test(input)
+						if(test == true){
+							correctFields = correctFields+1
+						}else{
+							alert("Co Producer name can only contain letters, numbers and these special characters: _-/#*")
+						}			
+					}else{
+						correctFields = correctFields+1
+					}
+				}
+				if(field == beatPriceInput){
+					let regex = new RegExp("[0-9][.]{0,1}")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Invalid price input")
+					}
+				}
+				console.log(field,correctFields)
+			}
+		
+			if(correctFields == fields.length){
+				console.log("step last")
+				if(selectedVibes.length > 0 && selectedInstruments.length > 0){					
+					//check instrumental inputs 
+					if(!untaggedFile.files[0]){
+						alert("Please select untagged instrumental file")
+					}else{
+						if(!taggedFile.files[0]){
+							alert("Please select untagged instrumental file")						
+						}else{
+							if(selectedArtworkInput.files[0]){								
+								output = true
+							}else{
+								alert("Please select artwork")
+							}
+						}
+					}
+				}else{
+					alert("Please select vibes and instruments which best describe the feel of your track")
+				}
+			}
+		}
+	}
+	else{
+		let fields = [
+			beatnameInput,
+			genreInput,
+			descriptionInput,
+			prodNameInputx
+		]
+		
+		let filled = 0
+		let correctFields = 0 
+		
+		for(var i=0; i<fields.length; i++){
+			let field = fields[i]
+			let input = field.value 
+			if(input != "" && input != null){				
+				filled = filled+1
+			}
+		}
+		if(filled == fields.length){
+			
+			
+			fields.forEach((field)=>{
+				let input = field.value
+				if(field == beatnameInput){
+					let regex = new RegExp("[A-Za-z0-9_/#*-]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Track name can only contain letters, numbers and these special characters: _-/#*")
+					}	
+				}
+				if(field == genreInput){
+					let regex = new RegExp("[A-Za-z0-9]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Genre input can only contain letters and numbers")
+					}	
+				}
+				if(field == descriptionInput){
+					let regex = new RegExp("[A-Za-z]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Description input can only contain letters and numbers")
+					}
+				}
+				if(field == prodNameInputx){
+					let regex = new RegExp("[A-Za-z0-9_/#*-]")
+					let test = regex.test(input)
+					if(test == true){
+						correctFields = correctFields+1
+					}else{
+						alert("Artist name can only contain letters, numbers and these special characters: _-/#*")
 					}
 				}
 			})
-			clientAnnualRevenue.innerHTML = `${annualSalesValue} ${user.preferredCurrency}`
-			clientMonthlyRevenue.innerHTML = `${monthlySalesValue} ${user.preferredCurrency}`
-				
 			
+			if(correctFields == fields.length){
+				if(selectedVibes.length > 0 && selectedInstruments.length > 0){
+					if(!taggedFile.files[0]){
+						alert("Please select the track to upload")
+					}else{
+						output = true
+					}
+				}else{
+					alert("Please select the vibes and instruments which best describe the feel of your track")
+				}
+			}
+			
+		}else{
+			alert("Please fill all fields with the relevant information.")
 		}
-	}else{
 		
 	}
+	
+	return output
 }
 
 loginInit.addEventListener("click",loginUser)
@@ -8591,12 +10224,16 @@ closeBtn.addEventListener("click",()=>{
 		if(currencyWindowOpen == true){
 			closeCurrencySelector()
 		}
-		else if(vibeSelectorActive == true){
+		if(vibeSelectorActive == true){
 			closeVibeSelector()
 		}
-		else{			
+		if(alertActive == true){	
+			if(ignoreAdTrackers == false){
+				closeAlertWindow()
+			}
+		}else{
+			closeDateSelector()
 			closeLoader()
-			closeAlertWindow()
 			closePaymentWindow()
 			dialogBackgroundHandler(false)
 		}
@@ -8609,17 +10246,13 @@ closeBtnTwo.addEventListener("click",()=>{
 		if(termsAndConditionsActive == true){
 			closeTermsConditions()
 		}else{	
-			if(dateSelectorActive == false){				
-				if(paymentDetailsActive == true && signUpMode == false){
-					paymentSelectorSection.style.display = "block"
-					paymentDetailsSection.style.display = "none"
-					paymentDetailsActive = false
-					paymentSelectorActive = true
-				}else{			
-					closePaymentWindow()
-				}
-			}else{
-				closeDateSelector()
+			if(paymentDetailsActive == true && signUpMode == false){
+				paymentSelectorSection.style.display = "block"
+				paymentDetailsSection.style.display = "none"
+				paymentDetailsActive = false
+				paymentSelectorActive = true
+			}else{			
+				closePaymentWindow()
 			}
 		}
 	}else{
@@ -8644,12 +10277,12 @@ closeBtnTwo.addEventListener("click",()=>{
 			closeProcessCompleteWindow()
 			return
 		}
-		if(dateSelectorActive == true){
-			closeDateSelector()
-			return
-		}
 		if(musicMarketingActive == true){
 			closeMusicMarketing()
+			return
+		}	
+		if(performanceConsoleActive == true){
+			closePerformanceConsole()
 			return
 		}	
 	}
@@ -8681,7 +10314,9 @@ nextAdBtn.addEventListener("click",()=>{
 	}
 })
 
-closeAlert.addEventListener("click",closeAlertWindow)
+closeAlert.addEventListener("click",()=>{
+	closeAlertWindow()
+})
 noBtn.addEventListener("click",closePrompt)
 menuBtn.addEventListener("mouseup", ()=>{
 	menuBtn.src = "Images/menuinactive.png"
@@ -9727,12 +11362,12 @@ changeNameBtn.addEventListener("click",()=>{
 })
 uploadTrackMenuBtn.addEventListener("click",()=>{
 	beatUploadMode = false
-	openUploadWindow()
+	openUploadWindow(1)
 	setTimeout(()=>{closeMainMenu()},1000)
 })
 uploadInsMenuBtn.addEventListener("click",()=>{
 	beatUploadMode = true
-	openUploadWindow()
+	openUploadWindow(0)
 	setTimeout(()=>{closeMainMenu()},1000)
 })
 playAllIcon.addEventListener("click",()=>{
@@ -9818,7 +11453,7 @@ clientNewTrackBtn.addEventListener("click",()=>{
 			},300)
 		})
 	}else{
-		openUploadWindow()
+		openUploadWindow(1)
 	}
 })
 
@@ -9837,7 +11472,7 @@ clientNewTrackText.addEventListener("click",()=>{
 			},300)
 		})
 	}else{
-		openUploadWindow()
+		openUploadWindow(1)
 	}
 })
 
@@ -10035,6 +11670,20 @@ linkCopyBtn.addEventListener("click",()=>{
 	},3000)
 	copyToClipboard(linkText.innerHTML)
 })
+copyProdLinkBtn.addEventListener("click",()=>{
+	copyProdLinkBtn.src = "Images/checked.png"
+	setTimeout(()=>{
+		copyProdLinkBtn.src = "Images/copy.png"		
+	},3000)
+	copyToClipboard(copyProdLinkText.innerHTML)
+})
+copyClientLinkBtn.addEventListener("click",()=>{
+	copyClientLinkBtn.src = "Images/checked.png"
+	setTimeout(()=>{
+		copyClientLinkBtn.src = "Images/copy.png"		
+	},3000)
+	copyToClipboard(copyClientLinkText.innerHTML)
+})
 
 previewTrackBtn.addEventListener("click",()=>{
 	loadTrack(selectedTrack)
@@ -10109,33 +11758,27 @@ newProfileImage.addEventListener("change", async()=>{
 })
 
 addNewBeat.addEventListener("click",()=>{
-	beatUploadMode = true
-	openUploadWindow()
+	openUploadWindow(1)
 })
 
 addNewBeatText.addEventListener("click",()=>{
-	beatUploadMode = true
-	openUploadWindow()
+	openUploadWindow(1)
 })
 
 addNewBeat2.addEventListener("click",()=>{
-	beatUploadMode = false
-	openUploadWindow()
+	openUploadWindow(0)
 })
 
 addNewBeatText2.addEventListener("click",()=>{
-	beatUploadMode = false
-	openUploadWindow()
+	openUploadWindow(0)
 })
 
 addNewBeat3.addEventListener("click",()=>{
-	beatUploadMode = false
-	openUploadWindow()
+	openUploadWindow(1)
 })
 
 addNewBeatText3.addEventListener("click",()=>{
-	beatUploadMode = false
-	openUploadWindow()
+	openUploadWindow(1)
 })
 
 producerOldestNewestDropDown.addEventListener("click",()=>{
@@ -10227,247 +11870,34 @@ untaggedFile.addEventListener("change",()=>{
 fileUploadBtn.addEventListener("click",()=>{
 	if(checkUploadForm() == true){		
 		closeUploadWindow()
-		setTimeout(async()=>{
+		setTimeout(()=>{
 			openLoader()
-			try{
-				
-				let serverTime = await getServerTime()
-				
-				if(freeBeatUpload == true){
-					let form = new FormData()
-					form.append(taggedFile.files[0],"file")
+			setTimeout(async()=>{
+				try{
 					
-					let newTrack = {
-						"id":null,
-						"title":beatnameInput.value,
-						"ownerId":userData.userId,
-						"producers":prodNameInputx.value,
-						"instruments":[],
-						"vibes":[],
-						"likes":[],
-						"plays":0,
-						"value":null,
-						"currency":null,
-						"freeBeat":true,
-						"link":null,
-						"beat":true,
-						"genre":genreInput.value,
-						"datePurchased":serverTime,
-						"clientId":null,
-						"objectType":1
-					}
+					let serverTime = await getServerTime()
 					
-					for(var i=0; i< selectedInstruments.length; i++){
-						newTrack.instruments.push(selectedInstruments[i])
-					}
-					for(var i=0; i< selectedVibes.length; i++){
-						newTrack.vibes.push(selectedInstruments[i])
-					}
-					
-					let request = await fetch("/upload-track-data/"+userData.userId,{
-						"method":"POST",
-						"body":JSON.stringify(newTrack),
-						"headers":{"Content-Type":"application/json"}
-					})
-					
-					let response = request.json() 
-					
-					let status = response.status 
-					
-					if(status === "success"){
-						
-						let trackId = response.track.id
-						
-						userData = response.user
-						
-						//Upload tagged instrumental first
-						setMediaParams(trackId,".mp3",true)
-						
-						let sendBeat = await fetch("/upload-tagged-instrumental/"+userData.userId,{
-							"method":"POST",
-							"body":form
-						})
-						
-						let sendBeatRes = await sendBeat.json()
-						
-						let status = sendBeatRes.status
-						
-						if(status === "success"){
-							beatUploadActive = false
-							openProcessCompleteWindow("Your beat has been uploaded successfully.</br>Below is your unique track link. Use this link whenever you want to promote your track", response.track.link)
-							setTimeout(()=>{
-								closeLoader()
-							},400)
-						}else{
-							await deleteTrackInfo(trackId)
-							alert("Something went wrong while uploading your beat. Please try again later")
-							setTimeout(()=>{
-								closeLoader()
-							},400)
-						}
-						
-					}else{
-						alert("Something went wrong. Please try again later")
-						setTimeout(()=>{
-							closeLoader()
-						},400)
-					}
-					
-					
-				}else{
-					
-					if(beatUploadMode == true){
-						
-						let form = new FormData()
-						form.append(taggedFile.files[0],"file")
-						
+					if(freeBeatUpload == true){
 						
 						let newTrack = {
 							"id":null,
 							"title":beatnameInput.value,
 							"ownerId":userData.userId,
 							"producers":prodNameInputx.value,
-							"instruments":selectedInstruments,
-							"vibes":selectedVibes,
-							"likes":[],
-							"plays":0,
-							"value":beatPriceInput.value,
-							"currency":selectedCurrency,
-							"freeBeat":true,
-							"link":null,
-							"beat":true,
-							"genre":genreInput.value,
-							"datePurchased":serverTime,
-							"clientId":null,
-							"objectType":1
-						}
-						
-						for(var i=0; i< selectedInstruments.length; i++){
-							newTrack.instruments.push(selectedInstruments[i])
-						}
-						for(var i=0; i< selectedVibes.length; i++){
-							newTrack.vibes.push(selectedInstruments[i])
-						}
-						
-						let request = await fetch("/upload-track-data/"+userData.userId,{
-							"method":"POST",
-							"body":JSON.stringify(newTrack),
-							"headers":{"Content-Type":"application/json"}
-						})
-						
-						let response = request.json() 
-						
-						let status = response.status 
-						
-						if(status === "success"){
-							
-							let trackId = response.track.id 
-							
-							userData = response.user
-							//Upload tagged instrumental first
-							setMediaParams(trackId,".mp3",true)
-							
-							let sendBeat = await fetch("/upload-tagged-instrumental/"+userData.userId,{
-								"method":"POST",
-								"body":form
-							})
-							
-							let sendBeatRes = await sendBeat.json()
-							
-							let status = sendBeatRes.status
-							
-							if(status === "success"){
-								
-								let formTwo = new FormData()
-								
-								formTwo.append(untaggedFile.files[0],"file")
-								
-								setMediaParams(trackId,".wav",true)
-								
-								let sendUntagged = await fetch("/upload-untagged-instrumental/"+userId,{
-									"method":"POST",
-									"body":formTwo
-								})
-								
-								let sendUntaggedRes = await sendUntagged.json()
-								
-								let status = sendUntaggedRes.Status
-								
-								if(status === "success"){
-									beatUploadActive = false
-									openProcessCompleteWindow("Your beat has been uploaded successfully.</br>Below is your unique beat link. Use it whenever you want to promote your beat." ,response.track.link)
-									setTimeout(()=>{
-										closeLoader()
-										setTimeout(()=>{
-											
-											if(currentIndex == 1){
-												if(beatUploadActive == true){
-													producerOptOne.click()
-												}else{
-													producerOptFour.click()
-												}
-											}else{
-												clientOptThree.click()
-											}
-											
-										},700)
-									},400)
-								
-								}else{
-									
-									alert("Something went wrong. Please try again later")
-									setTimeout(()=>{
-										closeLoader()
-									},400)
-									
-								}
-								
-							}else{
-								await deleteTrackInfo(trackId)
-								alert("Something went wrong. Please try again later")
-								setTimeout(()=>{
-									closeLoader()
-								},400)
-							}
-							
-						}else{
-							alert("Something went wrong. Please try again later")
-							setTimeout(()=>{
-								closeLoader()
-							},400)
-						}
-						
-					}else{
-						
-						let form = new FormData()
-						form.append(taggedFile.files[0],"file")
-						
-						
-						let newTrack = {
-							"id":null,
-							"title":beatnameInput.value,
-							"ownerId":userData.userId,
-							"producers":prodNameInputx.value,
-							"instruments":selectedInstruments,
-							"vibes":selectedVibes,
+							"instruments":[],
+							"vibes":[],
 							"likes":[],
 							"plays":0,
 							"value":null,
 							"currency":null,
 							"freeBeat":true,
 							"link":null,
-							"beat":false,
+							"beat":true,
 							"genre":genreInput.value,
 							"datePurchased":serverTime,
 							"clientId":null,
-							"objectType":1
-						}
-						
-						for(var i=0; i< selectedInstruments.length; i++){
-							newTrack.instruments.push(selectedInstruments[i])
-						}
-						for(var i=0; i< selectedVibes.length; i++){
-							newTrack.vibes.push(selectedInstruments[i])
+							"objectType":1,
+							"artworkId":null
 						}
 						
 						let request = await fetch("/upload-track-data/"+userData.userId,{
@@ -10476,75 +11906,315 @@ fileUploadBtn.addEventListener("click",()=>{
 							"headers":{"Content-Type":"application/json"}
 						})
 						
-						let response = request.json() 
+						let response = await request.json() 
 						
 						let status = response.status 
 						
 						if(status === "success"){
 							
-							let trackId = response.track.id 
+							let trackId = response.track.id
 							
 							userData = response.user
-							//Upload tagged instrumental first
-							setMediaParams(trackId,".mp3",true)
 							
-							let sendBeat = await fetch("/upload-user-song/"+userData.userId,{
-								"method":"POST",
-								"body":form
-							})
-							
-							let sendBeatRes = await sendBeat.json()
-							
-							let status = sendBeatRes.status
-							
-							if(status === "success"){
+							if(await uploadBeatArtwork(trackId) == true){
 								
-								beatUploadActive = false
-								openProcessCompleteWindow("Your track has been uploaded successfully.</br>Below is your unique track link. Use it whenever you want to promote your track.", response.track.link)
-								setTimeout(()=>{
-									closeLoader()
+								let form = new FormData()
+								form.append("file",taggedFile.files[0])
+								form.append("userData",JSON.stringify(userData))
+								form.append("fileName",`${trackId}.mp3`)
+								
+								let sendBeat = await fetch("/upload-tagged-instrumental/"+userData.userId,{
+									"method":"POST",
+									"body":form
+								})
+								
+								let sendBeatRes = await sendBeat.json()
+								
+								let status = sendBeatRes.status
+								
+								if(status === "success"){
+									
+									//upload artwork 
+									if(await uploadBeatArtwork(trackId) == true){
+
+										beatUploadActive = false
+										openProcessCompleteWindow("Your beat has been uploaded successfully.</br>Below is your unique track link. Use this link whenever you want to promote your track", response.track.link)
+										setTimeout(()=>{
+											closeLoader()
+										},400)
+										
+									}else{
+										await deleteTrackInfo(trackId)
+										alert("Something went wrong while uploading your beat. Please try again later")
+										setTimeout(()=>{
+											closeLoader()
+										},400)
+									}
+									
+									
+								}else{
+									await deleteTrackInfo(trackId)
+									alert("Something went wrong while uploading your beat. Please try again later")
 									setTimeout(()=>{
-										
-										if(currentIndex == 1){
-											if(beatUploadActive == true){
-												producerOptOne.click()
-											}else{
-												producerOptFour.click()
-											}
-										}else{
-											clientOptThree.click()
-										}
-										
-									},700)
-								},400)
+										closeLoader()
+									},400)
+								}
 								
-							}else{
-								await deleteTrackInfo(trackId)
+							}
+							else{
 								alert("Something went wrong. Please try again later")
 								setTimeout(()=>{
 									closeLoader()
 								},400)
 							}
 							
-						}else{
+						}
+						else{
 							alert("Something went wrong. Please try again later")
 							setTimeout(()=>{
 								closeLoader()
 							},400)
 						}
-						
+							
+							
 					}
-					
+					else{
+							
+						if(beatUploadMode == true){
+							
+							let form = new FormData()
+							form.append("file",taggedFile.files[0])
+							form.append("userData",JSON.stringify(userData))
+									
+							
+							let newTrack = {
+								"id":null,
+								"title":beatnameInput.value,
+								"ownerId":userData.userId,
+								"producers":prodNameInputx.value,
+								"instruments":selectedInstruments,
+								"vibes":selectedVibes,
+								"likes":[],
+								"plays":0,
+								"value":beatPriceInput.value,
+								"currency":selectedCurrency,
+								"freeBeat":true,
+								"link":null,
+								"beat":true,
+								"genre":genreInput.value,
+								"datePurchased":serverTime,
+								"clientId":null,
+								"objectType":1,
+								"artworkId":null
+							}
+							
+							let request = await fetch("/upload-track-data/"+userData.userId,{
+								"method":"POST",
+								"body":JSON.stringify(newTrack),
+								"headers":{"Content-Type":"application/json"}
+							})
+							
+							let response = await request.json() 
+							
+							let status = response.status 
+							
+							if(status === "success"){
+								
+								let trackId = response.track.id 
+								form.append("fileName",`${trackId}.mp3`)
+								
+								
+								if(await uploadBeatArtwork(trackId) == true){
+									
+									userData = response.user
+									//Upload tagged instrumental first
+									let sendBeat = await fetch("/upload-tagged-instrumental",{
+										"method":"POST",
+										"body":form
+									})
+									
+									let sendBeatRes = await sendBeat.json()
+									
+									if(sendBeatRes.status === "success"){
+										
+										let formTwo = new FormData()
+										
+										formTwo.append("file",untaggedFile.files[0])
+										formTwo.append("userData",JSON.stringify(userData))
+										formTwo.append("fileName",`${trackId}.wav`)
+										
+										let sendUntagged = await fetch("/upload-untagged-instrumental",{
+											"method":"POST",
+											"body":formTwo
+										})
+										
+										let sendUntaggedRes = await sendUntagged.json()
+										
+										if(sendUntaggedRes.status === "success"){
+											beatUploadActive = false
+											openProcessCompleteWindow("Your beat has been uploaded successfully.</br>Below is your unique beat link. Use it whenever you want to promote your beat." ,response.track.link)
+											setTimeout(()=>{
+												closeLoader()
+												setTimeout(async()=>{
+													
+													if(currentIndex == 1){
+														let newUserData = await getUserData(userData.userId)
+														loadProducerProfile(newUserData)
+													}else{
+														let newUserData = await getUserData(userData.userId)
+														loadClientProfile(newUserData)
+													}
+													
+												},700)
+											},400)
+										
+										}else{
+											
+											alert("Something went wrong. Please try again later")
+											setTimeout(()=>{
+												closeLoader()
+											},400)
+											
+										}
+										
+									}else{
+										await deleteTrackInfo(trackId)
+										alert("Something went wrong. Please try again later")
+										setTimeout(()=>{
+											closeLoader()
+										},400)
+									}
+									
+									
+								}
+								else{
+									alert("Something went wrong. Please try again later")
+									setTimeout(()=>{
+										closeLoader()
+									},400)
+								}
+								
+							}else{
+								alert("Something went wrong. Please try again later")
+								setTimeout(()=>{
+									closeLoader()
+								},400)
+							}
+							
+						}
+						else{
+							
+							let form = new FormData()
+							form.append("file",taggedFile.files[0])
+							form.append("userData".JSON.stringify(userData))
+							
+							
+							
+							let newTrack = {
+								"id":null,
+								"title":beatnameInput.value,
+								"ownerId":userData.userId,
+								"producers":prodNameInputx.value,
+								"instruments":selectedInstruments,
+								"vibes":selectedVibes,
+								"likes":[],
+								"plays":0,
+								"value":null,
+								"currency":null,
+								"freeBeat":true,
+								"link":null,
+								"beat":false,
+								"genre":genreInput.value,
+								"datePurchased":serverTime,
+								"clientId":null,
+								"objectType":1,
+								"artworkId":null
+							}
+							
+							let request = await fetch("/upload-track-data/"+userData.userId,{
+								"method":"POST",
+								"body":JSON.stringify(newTrack),
+								"headers":{"Content-Type":"application/json"}
+							})
+							
+							let response = await request.json() 
+							
+							let status = response.status 
+							
+							if(status === "success"){
+								
+								let trackId = response.track.id 
+								form.append("fileName",`${trackId}.mp3`)
+								userData = response.user
+								//Upload tagged instrumental first
+								if(await uploadBeatArtwork(trackId) == true){
+									
+									let sendBeat = await fetch("/upload-user-song",{
+										"method":"POST",
+										"body":form
+									})
+									
+									let sendBeatRes = await sendBeat.json()
+									
+									let status = sendBeatRes.status
+									
+									if(status === "success"){
+										
+										beatUploadActive = false
+										openProcessCompleteWindow("Your track has been uploaded successfully.</br>Below is your unique track link. Use it whenever you want to promote your track.", response.track.link)
+										setTimeout(()=>{
+											closeLoader()
+											setTimeout(()=>{
+												
+												if(currentIndex == 1){
+													if(beatUploadActive == true){
+														producerOptOne.click()
+													}else{
+														producerOptFour.click()
+													}
+												}else{
+													clientOptThree.click()
+												}
+												
+											},700)
+										},400)
+										
+									}else{
+										await deleteTrackInfo(trackId)
+										alert("Something went wrong. Please try again later")
+										setTimeout(()=>{
+											closeLoader()
+										},400)
+									}
+								}else{
+									await deleteTrackInfo(trackId)
+									alert("Something went wrong. Please try again")
+									setTimeout(()=>{
+										closeLoader()
+									},400)
+								}
+								
+								
+							}else{
+								alert("Something went wrong. Please try again later")
+								setTimeout(()=>{
+									closeLoader()
+								},400)
+							}
+							
+						}
+							
+					}
+				}catch(error){
+					console.log(error)
+					alert("Something went wrong. Please try again later")
+					setTimeout(()=>{
+						closeLoader()
+					},400)
 				}
-				
-			}catch(error){
-				console.log(error)
-				alert("Something went wrong. Please try again later")
-				setTimeout(()=>{
-					closeLoader()
-				},400)
-			}
-		},700)
+			},400)
+			
+		},500)
 	}
 })
 
@@ -10910,6 +12580,7 @@ submitEventBtn.addEventListener("click",async()=>{
 	}
 })
 
+
 addEventVideoBtn.addEventListener("click",()=>{eventVideoInput.click()})
 addEventVideoText.addEventListener("click",()=>{eventVideoInput.click()})
 
@@ -11062,7 +12733,7 @@ buyTicketNowText.addEventListener("click",loadTicketSale)
 startEventVideo.addEventListener("click",()=>{
 	startEventVideo.style.display = "none"
 	eventThumnail.style.display = "none"
-	loadEventVideo(videoPlayer,selectedEvent.id)
+	videoPlayer.play()
 })
 
 closeMainMenuBtn.addEventListener("click",closeMainMenu)
@@ -11128,6 +12799,103 @@ _nextPerfCategoryBtn.addEventListener("click",()=>{
 		CategorySelectorHandler(true)
 	}
 })
+
+contactUsBtn.addEventListener("click",()=>{
+	messagingRecieverId = "System"
+	messagingSenderId = null
+	openMessagingWindow(0)
+})
+contactUsBtn2.addEventListener("click",()=>{
+	messagingRecieverId = "System"
+	messagingSenderId = null
+	openMessagingWindow(0)
+})
+mwSendBtn.addEventListener("click",sendMessageProcess) 
+
+
+mtdspClientOptOneBtn.addEventListener("click",()=>{swapAdminOptions(1,1)})
+mtdspClientOptTwoBtn.addEventListener("click",()=>{swapAdminOptions(1,2)})
+mtdspClientOptFourBtn.addEventListener("click",()=>{swapAdminOptions(1,3)})
+mtdspClientOptThreeBtn.addEventListener("click",()=>{swapAdminOptions(1,4)})
+mtdspClientOptFiveBtn.addEventListener("click",()=>{swapAdminOptions(1,5)})
+mtdspClientIconOneHolder.addEventListener("click",()=>{swapAdminOptions(1,1)})
+mtdspClientIconTwoHolder.addEventListener("click",()=>{swapAdminOptions(1,2)})
+mtdspClientIconThreeHolder.addEventListener("click",()=>{swapAdminOptions(1,3)})
+mtdspClientIconFourHolder.addEventListener("click",()=>{swapAdminOptions(1,4)})
+mtdspClientIconFiveHolder.addEventListener("click",()=>{swapAdminOptions(1,5)})
+mtdspClientIconOne.addEventListener("click",()=>{swapAdminOptions(1,1)})
+mtdspClientIconTwo.addEventListener("click",()=>{swapAdminOptions(1,2)})
+mtdspClientIconThree.addEventListener("click",()=>{swapAdminOptions(1,3)})
+mtdspClientIconFour.addEventListener("click",()=>{swapAdminOptions(1,4)})
+mtdspClientIconFive.addEventListener("click",()=>{swapAdminOptions(1,5)})
+mtdspClientTextOne.addEventListener("click",()=>{swapAdminOptions(1,1)})
+mtdspClientTextTwo.addEventListener("click",()=>{swapAdminOptions(1,2)})
+mtdspClientTextThree.addEventListener("click",()=>{swapAdminOptions(1,3)})
+mtdspClientTextFour.addEventListener("click",()=>{swapAdminOptions(1,4)})
+mtdspClientTextFive.addEventListener("click",()=>{swapAdminOptions(1,5)})
+
+mtdspProdOptOneBtn.addEventListener("click",()=>{swapAdminOptions(2,1)})
+mtdspProdOptTwoBtn.addEventListener("click",()=>{swapAdminOptions(2,2)})
+mtdspProdOptThreeBtn.addEventListener("click",()=>{swapAdminOptions(2,3)})
+mtdspProdOptFourBtn.addEventListener("click",()=>{swapAdminOptions(2,4)})
+mtdspProdOptFiveBtn.addEventListener("click",()=>{swapAdminOptions(2,5)})
+mtdspProdOptSixBtn.addEventListener("click",()=>{swapAdminOptions(2,6)})
+mtdspProdIconOneHolder.addEventListener("click",()=>{swapAdminOptions(2,1)})
+mtdspProdIconTwoHolder.addEventListener("click",()=>{swapAdminOptions(2,2)})
+mtdspProdIconFourHolder.addEventListener("click",()=>{swapAdminOptions(2,3)})
+mtdspProdIconThreeHolder.addEventListener("click",()=>{swapAdminOptions(2,4)})
+mtdspProdIconFiveHolder.addEventListener("click",()=>{swapAdminOptions(2,5)})
+mtdspProdIconSixHolder.addEventListener("click",()=>{swapAdminOptions(2,6)})
+mtdspProdIconOne.addEventListener("click",()=>{swapAdminOptions(2,1)})
+mtdspProdIconTwo.addEventListener("click",()=>{swapAdminOptions(2,2)})
+mtdspProdIconThree.addEventListener("click",()=>{swapAdminOptions(2,3)})
+mtdspProdIconFour.addEventListener("click",()=>{swapAdminOptions(2,4)})
+mtdspProdIconFive.addEventListener("click",()=>{swapAdminOptions(2,5)})
+mtdspProdIconSix.addEventListener("click",()=>{swapAdminOptions(2,6)})
+mtdspProdTextOne.addEventListener("click",()=>{swapAdminOptions(2,1)})
+mtdspProdTextTwo.addEventListener("click",()=>{swapAdminOptions(2,2)})
+mtdspProdTextThree.addEventListener("click",()=>{swapAdminOptions(2,3)})
+mtdspProdTextFour.addEventListener("click",()=>{swapAdminOptions(2,4)})
+mtdspProdTextFour.addEventListener("click",()=>{swapAdminOptions(2,5)})
+mtdspProdTextSix.addEventListener("click",()=>{swapAdminOptions(2,6)})
+
+mtdspAdminOptOneBtn.addEventListener("click",()=>{swapAdminOptions(3,1)})
+mtdspAdminOptTwoBtn.addEventListener("click",()=>{swapAdminOptions(3,2)})
+mtdspAdminOptFourBtn.addEventListener("click",()=>{swapAdminOptions(3,4)})
+mtdspAdminOptThreeBtn.addEventListener("click",()=>{swapAdminOptions(3,3)})
+mtdspAdminOptFiveBtn.addEventListener("click",()=>{swapAdminOptions(3,5)})
+mtdspAdminOptSixBtn.addEventListener("click",()=>{swapAdminOptions(3,6)})
+mtdspAdminIconOneHolder.addEventListener("click",()=>{swapAdminOptions(3,1)})
+mtdspAdminIconTwoHolder.addEventListener("click",()=>{swapAdminOptions(3,2)})
+mtdspAdminIconThreeHolder.addEventListener("click",()=>{swapAdminOptions(3,4)})
+mtdspAdminIconFourHolder.addEventListener("click",()=>{swapAdminOptions(3,3)})
+mtdspAdminIconFiveHolder.addEventListener("click",()=>{swapAdminOptions(3,5)})
+mtdspAdminIconSixHolder.addEventListener("click",()=>{swapAdminOptions(3,6)})
+mtdspAdminIconOne.addEventListener("click",()=>{swapAdminOptions(3,1)})
+mtdspAdminIconTwo.addEventListener("click",()=>{swapAdminOptions(3,2)})
+mtdspAdminIconThree.addEventListener("click",()=>{swapAdminOptions(3,4)})
+mtdspAdminIconFour.addEventListener("click",()=>{swapAdminOptions(3,3)})
+mtdspAdminIconFive.addEventListener("click",()=>{swapAdminOptions(3,5)})
+mtdspAdminIconSix.addEventListener("click",()=>{swapAdminOptions(3,6)})
+mtdspAdminTextOne.addEventListener("click",()=>{swapAdminOptions(3,1)})
+mtdspAdminTextTwo.addEventListener("click",()=>{swapAdminOptions(3,2)})
+mtdspAdminTextThree.addEventListener("click",()=>{swapAdminOptions(3,3)})
+mtdspAdminTextFour.addEventListener("click",()=>{swapAdminOptions(3,4)})
+mtdspAdminTextFour.addEventListener("click",()=>{swapAdminOptions(3,5)})
+mtdspAdminTextSix.addEventListener("click",()=>{swapAdminOptions(3,6)})
+
+selectedArtworkInput.addEventListener("change",()=>{
+	let url = URL.createObjectURL(selectedArtworkInput.files[0])
+	uploadArtworkDsp.src = url
+})
+
+uploadArtworkDsp.addEventListener("click",()=>{
+	selectedArtworkInput.click()
+})
+uploadArtworkHdr.addEventListener("click",()=>{
+	selectedArtworkInput.click()
+})
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function sendOnExit() {
 	fetch("/user-disconnected", {
@@ -11145,13 +12913,11 @@ document.addEventListener("visibilitychange", () => {
 	}
 });
 
+
+
+
 // Fallback for desktop tab/window close
 window.addEventListener("pagehide", sendOnExit);
 
 
-socket.on("ping",()=>{
-	if(userData){		
-		socket.emit("ping-back",{"userId":userData.userId})
-	}
-})
 

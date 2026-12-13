@@ -12,13 +12,76 @@ body{
 	overflow: hidden
 }
 
+#uploadArtworkDsp{
+	float:left;
+	width: 150px;
+	height: 150px;
+	border-radius: 7px;
+	box-shadow: 0px 0px 4px black;
+	margin-left: 42%;
+	margin-top: 2%;
+}
+#uploadArtworkHdr{
+	float:left;
+	color: darkgrey;
+	font-weight: bolder;
+	font-size: 0.8rem;
+	width:100%;
+	text-align: center;
+	margin-left: 3%;
+}
+
+.addFundsBtn{
+	float:left;
+	width: 40%;
+	height: 30px;
+	border-radius: 10px;
+	margin-left: 30%;
+	background: none;
+	border: 3px solid #be9047;
+	color: #be9047;
+	font-weight: bolder;
+	font-size: 0.9rem;
+	margin-bottom: 2%;
+}	
+
+#mtpts-search-box{
+	float:left;
+	background: black;
+	width:100%
+}
+#mtpts-input{
+	width: 86%;
+	background: white;
+	border-radius: 12px;
+	height: 35px;
+	margin-left: 3%;
+	border: none;
+	margin-top: 1%;
+	margin-bottom: 1%;
+	float: left;
+}	
+#mtpts-search-btn{
+	float:left;
+	width:30px;
+	margin-left: 10px;
+	margin-top: 9px;
+}
+#mtpts-loader{
+	float:left;
+	margin-left: 45%;
+	width: 30px;
+	height: 30px;
+	margin-top: 10px;
+	display: none;
+}
 #multiPurposeTrackList{
 	float:left;
 	width:35%;
 	height: 76%;
 	box-shadow: 0px 2px 4px black;
 	border-radius: 12px;
-	margin-left: 30%;
+	margin-left: 26%;
 	margin-top: 300%;
 	display: none;
 	opacity: 0;
@@ -59,7 +122,7 @@ body{
 	margin-top: 4%;
 	margin-bottom: 4%;
 	overflow-y:scroll;
-	height: 75%;
+	height: 59%;
 }
 #musicMarketingWindow{
 	float:left;
@@ -115,6 +178,7 @@ body{
 	width: 35px;
 	margin: 6%;
 	height: 35px;
+	margin-top: 9%;
 }
 .widthdraw-funds-cont{
 	float:left;
@@ -132,6 +196,15 @@ body{
 	margin-top: 10%;
 	font-size: 1.0rem;
 	margin-left: 3%;
+	margin-bottom: 2%;
+}
+.widthdraw-funds-value-text{
+	float:left;
+	color: white;
+	margin-top: 0px;
+	font-size: 0.8rem;
+	margin-left: 17%;
+	padding: 0px;
 }
 .m_widthdraw-funds-icon{
 	float:left;
@@ -143,7 +216,7 @@ body{
 	float:left;
 	background: #be9047;
 	border-radius: 12px;
-	width: 50%;
+	width: 56%;
 	margin-left: 24%;
 	margin-top: 3%;
 }
@@ -155,6 +228,8 @@ body{
 	margin-top: 10%;
 	font-size: 1.0rem;
 	margin-left: 3%;
+	margin-bottom: 2%;
+	margin-right: 3%;
 }
 #walletInputSection{
 	  float:left;
@@ -416,7 +491,7 @@ body{
 }
 #producerTrackListSection{
 	 float:left;
-	 width:100;
+	 width:100%;
 	 display:none;
 	 opacity:0
 }
@@ -424,7 +499,7 @@ body{
 	float:left;
 	width: 100%;
 	text-align: center;
-	color: darkgrey;
+	color: black;
 	font-weight: bolder;
 }
 #oldestNewestDropDown4{
@@ -484,7 +559,7 @@ body{
 	font-weight: bolder;
 	color: #be9047;
 	margin-top: 2%;
-	margin-right: 36%;
+	margin-right: 40%;
 	margin-bottom: 16px;
 }
 #genderSelectSection{
@@ -519,20 +594,20 @@ body{
 	margin-left: 9%;
 	margin-top: 2%
 }
-#linkCopyBtn{
+.linkCopyBtn{
 	 float: right;
 	 width: 4%;
 	 margin-top: -4%;
 	 margin-right: 2%;
 }
-#linkHolder{
+.linkHolder{
 	float:left;
 	width: 80%;
 	height: 40px;
 	border-radius: 20px;
 	box-shadow: 0px 2px 3px black
 }
-#linkText{
+.linkText{
 	 float:left;
 	 margin: 0px;
 	 padding: 0px;
@@ -540,6 +615,30 @@ body{
 	 text-align: center;
 	 width:100%;
 	 margin-top:2%
+}
+.linkCopyBtn2{
+	 float: right;
+	 width: 3%;
+	 margin-top: -3%;
+	 margin-right: 2%;
+}
+.linkHolder2{
+	float:left;
+	width: 60%;
+	height: 40px;
+	border-radius: 20px;
+	box-shadow: 0px 0px 3px black;
+	margin-left: 20%;
+	margin-top: 1%;
+}
+.linkText2{
+	 float:left;
+	 margin: 0px;
+	 padding: 0px;
+	 font-weight: bolder;
+	 text-align: center;
+	 width:100%;
+	 margin-top:12px;
 }
 #insSelectHeader{
 	float:left;
@@ -748,7 +847,7 @@ body{
 	margin-bottom: 12%
 }
 #blc2{
-	 float:left;
+	 float:right;
 	 width: 100%
 }
 #addTrackText2{
@@ -802,8 +901,7 @@ body{
 	margin-left: 6px;
 }
 #blc2{
-	float:left
-	
+	float: right;
 }
 #blc{
 	float:left;
@@ -1401,7 +1499,22 @@ addTrackText2{
 	margin-top: 2%;
 	margin-right: 2%;
 }
+.main-playlist-header{
+	float:left;
+	margin:0px;
+	margin-left: 5%;
+	margin-right: 68%;
+	color: #be9047;
+	font-weight: bolder;
+	padding: 0px;
+}
+
 #beatListSection{
+	float:left;
+	width: 100%;
+	margin-top: 0.8%;
+}
+#topBeatListSection{
 	float:left;
 	width: 100%;
 	margin-top: 0.8%;
@@ -1410,7 +1523,7 @@ addTrackText2{
 	float:left;
 	width: 100%;
 	text-align: center;
-	color: grey;
+	color: black;
 	display: block;
 	margin: 0px;
 	margin-bottom: 5%;
@@ -1823,7 +1936,7 @@ addTrackText2{
 	box-shadow: 0px 2px 3px black;
 	overflow: hidden;
 	position: fixed;
-	margin-left: 8%;
+	margin-left: 9%;
 	margin-top: 6%;
 	background: white;
 }
@@ -1874,7 +1987,7 @@ addTrackText2{
 }
 #client-category-section{
 	float:right;
-	width: 13%;
+	width: 15%;
 }
 #client-cat-drop-down{
 	float:right;
@@ -2545,7 +2658,7 @@ addTrackText2{
 	width: 100%;
 	overflow-y: scroll;
 	float:left;
-	height: 75%;
+	height: 62%;
 }
 /*Menus*/
 #nonUserMenu{
@@ -2669,9 +2782,8 @@ addTrackText2{
 	margin-top: 23px;
 	margin-left: 3%;
 	font-weight: bolder;
-	
 	color: #b88b45;
-	margin-right: 84%;
+	margin-right: 66%;
 	font-size: 24px;
 }
 .ins-selected-header2{
@@ -2736,10 +2848,306 @@ addTrackText2{
 	overflow-y:scroll;
 	overflow-x: hidden;
 }
-#files-available{
+#prod-input-notes-header{
+	float:left;
+	color:#be9047;
+	font-weight:bolder;
+	margin: 0px;
+	margin-top: 5%;
+	margin-left: 2%;
+	font-size: 1.0rem;
+	width: 80%;
+}
+#prod-sect-notes-input{
+	font-size: 1.2rem;
+	text-align: left;
+	width: 96%;
+	margin-left: 2%;
+	height: 170px;
+	margin-top: 2%
+}
+
+#prod-submit-btn{
+	float:left;
+	width: 30%;
+	margin-left: 35%;
+	height: 40px;
+	border:none;
+	background: #be9047;
+	border-radius: 20px;
+	margin-top: 4%;
+	margin-bottom: 3%;
+}
+#producer-files-input{
+	float:left;
+	border: 3px solid #be9047;
+	border-radius: 24px;
+	width: 80%;
+	margin-left: 13%;
+	margin-top: 2%;
+}
+#producer-files-header{
+	float:left;
+	border-bottom-left-radius: 16px;
+	border: 3px solid #be9047;
+	background: white;
+	color: #be9047;
+	margin-left: 30%;
+	width: 40%;
+	text-align: center;
+	border-bottom-right-radius: 16px;
+	margin-top: -3px;
+	margin-right: 29%;
+}
+#file-name-dsp-section{
+	float:left;
+	border: 2px solid #be9047;
+	border-radius: 25px;
+	height: 50px;
+	margin-left: 10%;
+	width: 80%;
+	overflow:hidden;
+	background: #be9047;
+	margin-top: 4%;
+}
+#file-name-dsp-text{
+	float:left;
+	width: 80%;
+	color: white;
+	font-weight: bolder;
+	font-size: 1.0rem;
+	text-align:left;
+	margin: 0px;
+	margin-top: 14px;
+	margin-left: 6px;
+}
+#x-file-browse-btn{
+	float:left;
+	background:white;
+	color:#be9047;
+	width: 19%;
+	border-top-right-radius: 16px;
+	height: 100%;
+	border: none;
+	border-bottom-right-radius: 20px;
+}
+
+#markCompleteSwitch{
+	float:right;
+	height: 28px;
+	width: 28px;
+	color: #be9047;
+	margin-right: 2%;
+}
+#markCompleteText{
+	float:right;
+	margin-top: 6px;
+	margin-right: 12px;
+}
+
+#markRejectedSwitch{
+	float:right;
+	height: 28px;
+	width: 28px;
+	color: #be9047;
+	margin-right: 2%;
+}
+#markRejectedText{
+	float:right;
+	margin-top: 6px;
+	margin-right: 12px;
+}
+#select-all-section{
 	float:left;
 	width:100%;
+	margin-top: 2%;
+}
+#select-all-switch{
+	float:right;
+	height: 18px;
+	width: 28px;
+	color: #be9047;
+	margin-right: 2%;
+}
+#select-all-text{
+	float:right;
+	margin-top: 2px;
+	margin-right: 2px;
+}
+
+.general-msg-container{
+	float:left;
+	width: 96%;
+	height: auto;
+	background: white;
+	border-radius: 12px;
+	margin-left:3%;
 	margin-top: 1%;
+	box-shadow: 0px 0px 3px black;
+	overflow: hidden;
+}
+.general-msg-sender{
+	float:left;
+	width: 35px;
+	height: 35px;
+	border-radius: 17.5px;
+	box-shadow: 0px 0px 3px black;
+	margin-top: 1%;
+	margin-left: 2%
+}
+.general-msg-sender-details{
+	float:left;
+	width: 88%;
+	height: auto;
+	margin-top: 14px;
+	margin-left: 1%;
+}
+.general-msg-sender-name{
+	float:left;
+	width: 100%;
+	padding:0px;
+	margin:0px;
+	font-weight: bolder;
+	color: #be9047;
+	font-size:1.0rem
+}
+.general-msg-date-sent{
+	float:left;
+	width: 100%;
+	padding:0px;
+	margin:0px;
+	font-weight: bolder;
+	color: black;
+	font-size:0.6rem
+	
+}
+.general-msg-menu-btn{
+	float:right;
+	width: 1.5%;
+	margin-top: 2px;
+	margin-right: 8px;
+}
+.general-msg-text{
+	float:left;
+	width: 96%;
+	margin-top: 5px;
+	margin-bottom: 1%;
+	color:darkgrey;
+	margin-left: 19px;
+}
+.collectionsMsgDsp{
+	float:left;
+	width:100%
+}
+
+.newMessageBtn{
+	float:right;
+	width: 12%;
+	margin-right: 1%;
+	margin-top:1%;
+	border: 3px solid #be9047;
+	background: none;
+	color: #be9047;
+	font-weight: bolder;
+	font-size: 0.8rem;
+	height: 35px;
+	border-radius: 7px;
+	margin-left: 80%;
+}
+
+.collect-prod-track-header{
+	float:left;
+	color:#be9047;
+	margin-left: 5%;
+	margin-bottom: 0px;
+	margin-top: 3%;
+	width: 88%;
+}
+.collect-prod-no-track-header{
+	float:left;
+	color:darkgrey;
+	margin-bottom: 0px;
+	margin-top: 3%;
+	width: 100%;
+	text-align: center
+}
+.markers-section{
+	float: left;
+	width: 100%
+}
+.collect-prod-done-indicator{
+	float: right;
+	border-radius: 12px;
+	border: 3px solid darkgreen;
+	height: 40px;
+	background: #84df8459;
+	margin-right: 2%;
+	margin-top: 2%;
+}
+.collect-prod-done-img{
+	float:left;
+	width: 35px;
+	margin-top: 2px;
+	margin-left: 2px;
+	margin-bottom: 2px
+}
+.collect-prod-done-text{
+	float:left;
+	float:left;
+	color:darkgreen;
+	margin-top: 10px;
+	margin-left: 24px;
+	margin-right: 24px;
+	font-size: 1.0rem
+}
+.collect-prod-rejected-indicator{
+	float: right;
+	border-radius: 12px;
+	border: 3px solid #be9047;
+	height: 40px;
+	background: #be904742;
+	margin-right: 2%;
+	margin-top: 2%;
+}
+.collect-prod-rejected-img{
+	float:left;
+	width: 35px;
+	margin-top: 2px;
+	margin-left: 2px;
+	margin-bottom: 2px
+}
+.collect-prod-rejected-text{
+	float:left;
+	float:left;
+	color:#be9047;
+	margin-top: 10px;
+	margin-left: 24px;
+	margin-right: 24px;
+	font-size: 1.0rem;
+	font-weight: bolder;
+}
+
+#collect-section-client{
+	float:left;
+	width: 100%;
+	display: none
+}
+#collect-section-prod{
+	float:left;
+	width: 100%;
+	display: none
+}
+
+
+
+#files-available{
+	float:left;
+	border: 3px solid #be9047;
+	border-radius: 24px;
+	width: 80%;
+	height: 70%;
+	margin-top: 5%;
+	margin-left: 13%;
 }
 #files-availablex{
 	float:left;
@@ -2777,6 +3185,13 @@ addTrackText2{
 }
 #x34{
 	margin-right: 88%;
+	width: 40%;
+	border-bottom-right-radius: 12px;
+	border-bottom-left-radius: 12px;
+	border: 3px solid #be9047;
+	text-align: center;
+	margin-left: 30%;
+	margin-top: -3px;
 }
 .fileIcon{
 	float:left;
@@ -2795,7 +3210,7 @@ addTrackText2{
 	font-weight: bold;
 	margin-top: 2px;
 	margin-bottom: 0px;
-	width: 90%;
+	width: 86%;
 }
 .file-uploaded-date{
 	float:left;
@@ -2803,7 +3218,7 @@ addTrackText2{
 	color: grey;
 	margin-top: 2px;
 	margin-bottom: 0px;
-	width: 90%;
+	width: 88%;
 }
 .file-uploaded-namex{
 	float:left;
@@ -2974,6 +3389,9 @@ addTrackText2{
 	border-top: none;
 	border-bottom: 2px solid black;
 	margin-left: 2%;
+	width: 52%;
+	font-weight: bolder;
+	font-size: 1.8rem;
 }
 #priceDropDown{
 	float:left;
@@ -3319,7 +3737,7 @@ addTrackText2{
 	width: 70px;
 	height: 70px;
 	position: fixed;
-	margin-left: 94.5%;
+	margin-left: 93.5%;
 	border-radius: 50px;
 	border: none;
 	box-shadow: 0px 2px 3px black;
@@ -4167,6 +4585,14 @@ float:left;
 	border-bottom: 2px solid darkgrey;
 	border-top: 2px solid darkgrey
 }
+.general-track-ranking{
+	float:right;
+	font-size: 2.5rem;
+	color:darkgrey;
+	margin-right: 2%;
+	margin-top: 0%;
+	margin-bottom: 0%;
+}
 .general-track-artwork{
 	float:left;
 	width:150px;
@@ -4179,12 +4605,13 @@ float:left;
 }
 .general-track-details{
 	float:left;
-	width: 82%;
-	height: 100%
+	width: 80%;
+	height: 100%;
+	border-right: 1px solid darkgrey;
 }
 .general-track-details-2{
 	float:left;
-	width: 74%;
+	width: 73%;
 	height: 100%
 }
 .general-track-id{
@@ -4229,6 +4656,7 @@ float:left;
 	margin: 0px;
 	margin-left: 2%;
 	margin-top: 1%;
+	font-size: 0.9rem;
 }
 .general-track-ins-header-2{
 	float:left;
@@ -4238,6 +4666,7 @@ float:left;
 	margin: 0px;
 	margin-left: 2%;
 	margin-top: 1%;
+	font-size: 0.9rem;
 }
 .general-track-ins{
 	float:left;
@@ -4246,11 +4675,12 @@ float:left;
 .general-track-vibes-header{
 	float:left;
 	width: 100%;
-	color:darkgrey;
+	color: #be9047;
 	font-weight:bolder;
 	margin: 0px;
 	margin-left: 2%;
 	margin-top: 1%;
+	font-size: 0.7rem;
 }
 .general-track-vibes-header-2{
 	float:left;
@@ -4260,6 +4690,7 @@ float:left;
 	margin: 0px;
 	margin-left: 2%;
 	margin-top: 1%;
+	font-size: 0.7rem;
 }
 .general-track-vibes{
 	float:left;
@@ -4302,7 +4733,7 @@ float:left;
 	width: 40px;
 	height: 40px;
 	border-radius: 20px;
-	margin-left: 46%;
+	margin-left: 43%;
 	margin-top: 4px;
 	margin-bottom: 4px;
 }
@@ -4362,12 +4793,13 @@ float:left;
 	margin-left: 2%;
 	margin-top: 2%;
 	margin-bottom: 0px;
-	font-size: 1.5rem;
+	font-size: 1.2rem;
 	border-radius:4px;
 	border:4px solid darkgreen;
 	width: 12%;
 	text-align: center;
 	margin-right: 60%;
+	width: 14%;
 }
 .gto-transaction-class-header{
 	float:left;
@@ -4423,17 +4855,15 @@ float:left;
 
 /*performance analyser*/
 #multiPurposePerformanceConsole{
-	
 	float:left;
 	width: 70%;
 	border-radius: 12px;
 	box-shadow: 0px 2px 6px black;
 	background:white;
-	margin-left: 15%;
+	margin-left: 11%;
 	margin-top:3%;
 	display:none;
 	opacity:0;
-	
 	height: 74%;
 	overflow-y: scroll;
 }
@@ -4589,11 +5019,40 @@ float:left;
 	float:left;
 	width:100%
 }
+#mtdsp-no-list-data{
+	float:left;
+	width: 100%;
+	color: darkgrey;
+	margin-top: 1%;
+	margin-bottom: 3%;
+	text-align: center
+}
+#mtdsp-chart-section{
+	float:left;
+	width: 100%;
+}
+#mtdsp-custom-list-header{
+	float:left;
+	width:90%;
+	color: #be9047;
+	margin-top: 1%;
+	margin-left: 3%;
+	text-align: center;
+	font-weight: bolder;
+	font-size: 1.5rem;
+}
 #multi-purpose-options-holder{
 	float:left;
 	width:100%;
 	border-top: 1px solid darkgrey;
 	border-bottom: 1px solid darkgrey;
+	margin-top: 2%;
+}
+#mtdsp-search-section{
+	float:left;
+	width: 100%;
+	display: none;
+	opacity: 0
 }
 .mtdsp-option-object{
 	float:left;
@@ -4605,7 +5064,8 @@ float:left;
 	overflow: hidden;
 	box-shadow: 0px 2px 6px black;
 	margin-top: 12px;
-	margin-bottom:12px
+	margin-bottom:12px;
+	width: 14pc;
 }
 .mtdsp-icon-holder{
 	float:left;
@@ -4631,12 +5091,14 @@ float:left;
 #mtdsp-client-options-holder{
 	float:left;
 	width:100%;
-	display:block;
+	display: none;
 }
 #mtdsp-prod-options-holder{
 	float:left;
 	width:100%;
-	display:none
+	display: block;
+	overflow-x: scroll;
+	height: 83px;
 }
 #mtdsp-admin-options-holder{
 	float:left;
@@ -4644,6 +5106,36 @@ float:left;
 	display:none
 }
 
+#mtdsp-search-bar{
+	float:left;
+	width: 100%;
+	background:black
+}
+
+#mtdsp-search-input{
+	float:left;
+	width: 91%;
+	height: 35px;
+	background: white;
+	margin-left: 2%;
+	margin-top: 1%;
+	margin-bottom: 1%;
+	border-radius: 7px;
+}.placeholder{
+	color.grey
+}
+#mtdsp-search-btn{
+	float:left;
+	width: 26px;
+	margin-left:1%;
+	margin-top: 17px;
+}
+#mtdsp-loader{
+	float:left;
+	width: 25px;
+	margin-left: 49%;
+	margin-top:1%
+}
 #internalAdsSection{
 	float:left;
 	width: 49%;
@@ -4699,6 +5191,133 @@ float:left;
 	background: #be9047;
 	color: white
 }
+
+/*Messaging input window*/
+#messaging-window{
+	float:left;
+	width: 50%;
+	border-radius: 12px;
+	box-shadow: 0px 0px 4px black;
+	background:white;
+	display: none;
+	opacity: 0;
+	margin-left: 22%;
+	margin-top: 300%
+}
+#mw-top-section{
+	float:left;
+	width: 100%;
+	height: auto;
+	border-bottom: 2px solid grey
+}
+	#mw-sender{
+		margin-left:39%;
+	}
+.mw-image-icon{
+	float:left;
+	width: 50px;
+	height:50px;
+	border-radius: 25px;
+	box-shadow: 0px 0px 4px black;
+	margin-left: 3%;
+	margin-top: 1%;
+	margin-bottom: 1%;
+}
+#mw-to-header{
+	float:left;
+	font-weight: bolder;
+	color: #be9047;
+	margin: 0px;
+	margin-left: 3%;
+	margin-top: 15px;
+	font-size: 1.5rem
+}
+#mw-subject-section{
+	float:left;
+	width: 100%;
+	height:auto;
+	margin-top:1%
+}
+#mw-subject-header{
+	float:left;
+	color:#be9047;
+	font-weight: bolder;
+	font-size: 1.5rem;
+	margin: 0px;
+	margin-left: 10%;
+	margin-top: 1%;
+}
+#mw-subject-input-field{
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top:2%;
+	height: 40px;
+	font-size: 1.0rem;
+	border: 1px solid black;
+	border-radius: 12px
+}.placeholder{
+	color: darkgrey
+}
+
+#mw-content-dsp{
+	float:left;
+	width: 100%
+}
+
+#mw-attach-content-btn{
+	height: 35px;
+	font-weight: bolder;
+	color: #be9047;
+	border: 3px solid #be9047;
+	border-radius: 7px;
+	width:27%;
+	float:right;
+	background: none;
+	margin-right: 9%;
+	margin-top: 2%;
+	font-size: 0.8rem;
+}
+#mw-text-main-input{
+	float:left;
+	width: 80%;
+	margin-left: 10%;
+	margin-top:2%;
+	height: 180px;
+	font-size: 1.0rem;
+}
+
+#mw-send-btn{
+	float:left;
+	height: 40px;
+	border-radius: 12px;
+	background: #be9047;
+	color: white;
+	font-weight: bolder;
+	width: 30%;
+	margin-left: 35%;
+	margin-top: 5%;
+	margin-bottom: 5%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*Withdrawal Input Window*/
 #withdrawalInputWindow{
@@ -4997,6 +5616,13 @@ body{
 	font-weight: bolder;
 	color: white;
 	text-decoration: underline;
+	margin-top: 10%;
+	font-size: 1.0rem;
+	margin-left: 3%;
+}
+.widthdraw-funds-value-text{
+	float:left;
+	color: white;
 	margin-top: 10%;
 	font-size: 1.0rem;
 	margin-left: 3%;
@@ -6306,6 +6932,20 @@ addTrackText2{
 	width: 28px;
 	margin-top: 3%;
 	margin-right: 3%;
+}
+.main-playlist-header{
+	float:left;
+	margin:0px;
+	margin-left: 5%;
+	margin-right: 68%;
+	color: #be9047;
+	font-weight: bolder;
+	padding: 0px;
+}
+#topBeatListSection{
+	float:left;
+	width: 100%;
+	margin-top: 0.8%;
 }
 #beatListSection{
 	float:left;
@@ -7686,6 +8326,55 @@ addTrackText2{
 	width: 100%;
 	height: 61%;
 	overflow-y:scroll
+}
+.collect-prod-track-header{
+	float:left;
+	color:#be9047;
+	margin-left: 5%;
+	margin-bottom: 0px;
+	margin-top: 3%
+}
+.collect-prod-no-track-header{
+	float:left;
+	color:darkgrey;
+	margin-bottom: 0px;
+	margin-top: 3%;
+	width: 100%;
+	text-align: center
+}
+#collect-prod-done-indicator{
+	float:left;
+	border-radius: 12px;
+	border: 3px solid darkgreen;
+	height: 40px
+}
+#collect-prod-done-img{
+	float:left;
+	width: 35px;
+	margin-top: 2px;
+	margin-left: 2px;
+	margin-bottom: 2px
+}
+#collect-prod-done-text{
+	float:left;
+	float:left;
+	color:darkgreen;
+	margin-top: 4px;
+	margin-left: 6px;
+	margin-right: 6px;
+	font-size: 1.0rem
+}
+
+
+#collect-section-client{
+	float:left;
+	width: 100%;
+	display: none
+}
+#collect-section-prod{
+	float:left;
+	width: 100%;
+	display: none
 }
 #files-available{
 	float:left;

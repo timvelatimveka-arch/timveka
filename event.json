@@ -9,7 +9,7 @@
 	"description":null,
 	"videoId":null,
 	"thumbnailId":null,
-	"plays":0,
+	"plays":[],
 	"views":0,
 	"confirmedTickets":[],
 	"ticketsSold":[],

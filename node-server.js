@@ -103,12 +103,12 @@ export function getProjectRoot(startDir = currentDir) {
 __dirname = getProjectRoot()
 
 
+/* 
 const mongoClient = new MongoClient("mongodb+srv://timvekacomms_db_user:o7OXWPQx2XwbV8Vc@mainbrainrepo.vkyxsjs.mongodb.net", { monitorCommands: true });
 mongoClient.connect()// Enable command monitoring for debugging
-/* 
+*/
 const mongoClient = new MongoClient(uri, { monitorCommands: true });
 mongoClient.connect()// Enable command monitoring for debugging
-*/
 
 
 import express from 'express'
@@ -778,8 +778,14 @@ async function locateEvent(eventId){
 	return output
 	
 }
-function generateArtworkId(){
-	let output = "EVA-"
+function generateArtworkId(mode){
+	let output ;
+	
+	if(mode == 0){
+		output = "EVA-"
+	}else{
+		output = "A"
+	}
 	
 	for(var i=0; i<6; i++){
 		let digit = getRandomInt(9)
@@ -1149,7 +1155,7 @@ async function DisburseRevenues(objects,type){
 }
 
 async function ProcessBatchDisbursals(objects,method){
-	let output = {successful: [],unsucessful:[],pending:[]}
+	let output = {successful: [],unsuccessful:[],pending:[]}
 	
 	try{
 			
@@ -1356,7 +1362,8 @@ app.get("/get-available-currencies", async(request,response)=>{
 		let conversion = convertCurrenciesArray(rates)
 		response.send(JSON.stringify({"status":"success","data":conversion}))
 		
-	}catch{
+	}catch(error){
+		console.log(error)
 		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
@@ -1398,24 +1405,7 @@ app.get("/get-server-time", async(request,response)=>{
 
 io.on("connection", (socket)=>{
 	
-	socket.on("set-media-params",async(data)=>{
-		let mediaId = data.mediaId 
-		let format = data.format 
-		let userId = data.userId 
-		let getSockets = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-sockets"})
-		let sockets = getSockets.body 
-		let socket = sockets.find((sockets)=>{
-			return sockets.userId === userId
-		})
-		if(socket){
-			socket.mediaId = mediaId
-			socket.format = format
-			if(data.isBeat){
-				socket.isBeat = true
-			}
-			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-sockets"},{$set:{"body":sockets}})
-		}
-	})
+	
 	
 })
 
@@ -1642,8 +1632,8 @@ app.get("/get-track/:id", async(request,response)=>{
 		let stream = fs.createReadStream(__dirname+`/Instrumentals/${track}.mp3`)
 		stream.pipe(response)
 		
-	}catch{
-		
+	}catch(error){
+		console.log(error)
 		response.sendStatus(404)
 	}
 })
@@ -1654,8 +1644,8 @@ app.get("/get-song/:id", async(request,response)=>{
 		let stream = fs.createReadStream(__dirname+`/User Tracks/${track}.mp3`)
 		stream.pipe(response)
 		
-	}catch{
-		
+	}catch(error){
+		console.log(error)
 		response.sendStatus(404)
 	}
 })
@@ -1667,8 +1657,8 @@ app.get("/get-event-video/:id",async(request,response)=>{
 		let stream = fs.createReadStream(__dirname+`/Event Videos/${videoId}.mp4`)
 		stream.pipe(response)
 		
-	}catch{
-		
+	}catch(error){
+		console.log(error)
 		response.sendStatus(404)
 	}
 })
@@ -1735,63 +1725,384 @@ app.get('/get-all-tracks', async(request,response)=>{
 		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
-app.get("/get-artwork/:id", (request,response)=>{
+app.get("/get-artwork", (request,response)=>{
 	try{
-		let id = request.params.id
-		let stream = fs.createReadStream(__dirname+"/Artwork/"+id+".png")
-		stream.pipe(response)
-	}catch{
+		let id = request.body.id
+		console.log(id)
+		let stream = fs.createReadStream(__dirname+"/Artwork/"+id+".png",(error)=>{
+			if(error){
+				console.log(error)
+			}else{
+				stream.pipe(response)
+			}
+		})
+	}catch(error){
+		console.log(error)
 		response.sendStatus(404)
+	}
+})
+
+async function ProcessUserTopPlays(tracks,playLogs){
+	let output = []
+	
+	let associatedLogs = []
+	
+	//get only relevant play logs
+	tracks.forEach((track)=>{
+		
+		let logs = playLogs.filter((playLogs)=>{
+			return playLogs.trackId === track.id
+		}) 
+		
+		logs.forEach((log)=>{
+			associatedLogs.push(log)
+		})
+		
+	})
+	
+	let analysisArray = []
+	
+	//generate analysis objects
+	tracks.forEach((track)=>{
+		analysisArray.push({
+			"track":track,
+			"plays":0
+		})
+	})
+	
+	//attach values tp analysis objects
+	associatedLogs.forEach((log)=>{
+		let targetTrack = analysisArray.find((analysisArray)=>{
+			return analysisArray.track.id === log.trackId
+		})
+		let new_value = targetTrack.plays + 1
+		targetTrack.plays = new_value
+	})
+	
+	//rank analysis objects from highest to lowest
+	analysisArray.sort((a,b)=>{
+		return a.plays - b.plays
+	})
+	
+	let rank = 1
+	
+	analysisArray.forEach((object)=>{
+		//set track rank value
+		if(ranks <= 9){			
+			let track = object.track 
+			track.rank = rank
+			output.push(track)
+			rank = rank+1
+		}
+	})
+	
+	
+	return output
+}
+async function ProcessUserTopPlays2(tracks,playLogs){
+	let output = []
+	
+	let associatedLogs = []
+	
+	//get only relevant play logs
+	tracks.forEach((track)=>{
+		
+		let logs = playLogs.filter((playLogs)=>{
+			return playLogs.trackId === track.id
+		}) 
+		
+		logs.forEach((log)=>{
+			associatedLogs.push(log)
+		})
+		
+	})
+	
+	let analysisArray = []
+	
+	//generate analysis objects
+	tracks.forEach((track)=>{
+		analysisArray.push({
+			"track":track,
+			"plays":0,
+			"repeats":0
+		})
+	})
+	
+	//attach values tp analysis objects
+	associatedLogs.forEach((log)=>{
+		let targetTrack = analysisArray.find((analysisArray)=>{
+			return analysisArray.track.id === log.trackId
+		})
+		let new_value = targetTrack.plays + 1
+		targetTrack.plays = new_value
+	})
+	
+	//rank analysis objects from highest to lowest
+	analysisArray.sort((a,b)=>{
+		return a.plays - b.plays
+	})
+	
+	
+	analysisArray.forEach((object)=>{
+		output.push(object)
+	})
+	
+	return output
+}
+
+app.post("/get-user-top-tracks",async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		let userId = data.userId
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			
+			let getPlaysLog = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-plays-data"})
+			let playLogs = getPlaysLog.body 
+			
+			let songs = data.songs 
+			let catalogue = data.catalogue 
+			
+			let tracks = []
+			
+			songs.forEach((song)=>{
+				tracks.push(song)
+			})
+			catalogue.forEach((song)=>{
+				tracks.push(song)
+			})
+			
+			let process_data = await ProcessUserTopPlays2(tracks,playLogs)
+			
+			response.send(JSON.stringify({"status":"success","data":process_data}))
+			
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}
+	catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+app.post("/get-user-top-tracks-performance",async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		let userId = data.userId
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			
+			let getPlaysLog = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-plays-data"})
+			let playLogs = getPlaysLog.body 
+			
+			let songs = data.songs 
+			let catalogue = data.catalogue 
+			
+			let tracks = []
+			
+			songs.forEach((song)=>{
+				tracks.push(song)
+			})
+			catalogue.forEach((song)=>{
+				tracks.push(song)
+			})
+			
+			let process_data = await ProcessUserTopPlays(tracks,playLogs)
+			
+			response.send(JSON.stringify({"status":"success","data":process_data}))
+			
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}
+	catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
 
 app.post("/send-track-update-data", async(request,response)=>{
 	try{
 		
+		await timeProcessor()
+		
 		let data = request.body 
-		let trackId = data.id
+		let trackId = data.track.id
 		
-		let getAllTracks = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-data"});
-		let tracks = getAllTracks.body 
+		let getTrackPlayLogs = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-plays-data"});
+		let logs = getTrackPlayLogs.body 
 		
-		let track = tracks.find((tracks)=>{
-			return tracks.id === trackId
-		})
-		track.plays = track.plays+1
-		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"track-data"},{$set:{"body":tracks}})
+		let newLog = {
+			"trackId":trackId,
+			"date":serverTime,
+			"playLogs":[]
+		}
 		
+		let newUserPlayLog = {
+			"userId":data.userId,
+			"repeats":0
+		}
 		
-		let getUsers = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
-		let users = getUsers.body 
-		let user = users.find((users)=>{
-			return users.userId === track.ownerId
-		})
-		if(user){
-			
-			let songs = user.songs 
-			let catalogue = user.catalogue 
-			
-			let searchSongs = songs.find((songs)=>{
-				return songs.id === track.id
-			})
-			let searchCatalogue = catalogue.find((catalogue)=>{
-				return catalogue.id === track.id
-			})
-			if(searchSongs){
-				searhSongs.plays = searhSongs.plays+1
+		let log = null
+		
+		logs.forEach((x)=>{
+			if(x.trackId === trackId){
+				if(
+					serverTime.date === track.dateUploaded.date &&
+					serverTime.month === track.dateUploaded.month &&
+					serverTime.year === track.dateUploaded.year
+				){
+					log = x
+				}
 			}
-			if(searchCatalogue){
-				searhCatalogue.plays = searhCatalogue.plays+1
-			}
-			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":users}})
-		
-			response.send(JSON.stringify({"status":"success"}))
+		})
+		if(log){
+			let playLogs = log.playLogs
 			
-		}else{			
+			let x = playLogs.find((playLogs)=>{
+				return playLogs.userId === data.userId
+			})
+			if(x){
+				let new_value = x.repeats + 1
+				x.repeats = new_value
+			}else{
+				playLogs.push(newUserPlayLog)
+			}
+		}else{
+			newLog.playLogs.push(newUserPlayLog)
+			logs.push(newLog)
+		}
+		
+		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"track-plays-data"},{$set:{"body":logs}});
+		
+		response.send(JSON.stringify({"status":"success"}))
+		
+	}catch(error){
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+app.post("/send-event-update-data", async(request,response)=>{
+	try{
+		await timeProcessor()
+		let data = request.body 
+		let userId = data.userId 
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		if(socketCheck == true){
+			
+			let getEvents = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"registered-events"})
+			let events = getEvents.body 
+			
+			let event = events.find((events)=>{
+				return events.id === data.event.id
+			})
+			
+			if(event){
+				
+				let logs = event.plays
+				
+				let newLog = {
+					"trackId":trackId,
+					"date":serverTime,
+					"playLogs":[]
+				}
+				
+				let newUserPlayLog = {
+					"userId":data.userId,
+					"repeats":0
+				}
+				
+				let log = null
+				
+				logs.forEach((x)=>{
+					if(x.trackId === trackId){
+						if(
+							serverTime.date === track.dateUploaded.date &&
+							serverTime.month === track.dateUploaded.month &&
+							serverTime.year === track.dateUploaded.year
+						){
+							log = x
+						}
+					}
+				})
+				if(log){
+					let playLogs = log.playLogs
+					
+					let x = playLogs.find((playLogs)=>{
+						return playLogs.userId === data.userId
+					})
+					if(x){
+						let new_value = x.repeats + 1
+						x.repeats = new_value
+					}else{
+						playLogs.push(newUserPlayLog)
+					}
+				}else{
+					newLog.playLogs.push(newUserPlayLog)
+					logs.push(newLog)
+				}
+				
+				await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"registered-events"},{$set:{"body":events}})
+				response.send(JSON.stringify({"status":"success"}))
+				
+			}else{
+				console.log("Event deleted:"+data.event.id)
+				response.send(JSON.stringify({"status":"server-error"}))
+			}
+			
+			
+		}else{
 			response.send(JSON.stringify({"status":"server-error"}))
 		}
 		
 	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+app.post("/send-event-views-update-data", async(request,response)=>{
+	try{
+		await timeProcessor()
+		let data = request.body 
+		let userId = data.userId 
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		if(socketCheck == true){
+			
+			let getEvents = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"registered-events"})
+			let events = getEvents.body 
+			
+			let event = events.find((events)=>{
+				return events.id === data.event.id
+			})
+			
+			if(event){
+				
+				event.views = event.views+1
+				await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"registered-events"},{$set:{"body":events}})
+				response.send(JSON.stringify({"status":"success"}))
+				
+			}else{
+				console.log("Event deleted:"+data.event.id)
+				response.send(JSON.stringify({"status":"server-error"}))
+			}
+			
+			
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}catch(error){
+		console.log(error)
 		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
@@ -1957,9 +2268,10 @@ app.post("/upload-track-data/:id", async(request,response)=>{
 			
 			let trackData = request.body
 			
-			let newTrackId = generateTrackId(isBeat)
+			let newTrackId = generateTrackId(trackData.beat)
 			trackData.id = newTrackId
 			trackData.link = `timveka.site?${newTrackId}`
+			console.log(trackData)
 			let getTrackData = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-data"})
 			let tracks = getTrackData.body
 			tracks.push(trackData)
@@ -1980,31 +2292,29 @@ app.post("/upload-track-data/:id", async(request,response)=>{
 			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":users}})
 			response.send(JSON.stringify({"status":"success","track":trackData,"user":user}))
 			
+			console.log("sent")
+			
 		}else{			
 			response.send(JSON.stringify({"status":"server-error"}))
 		}
 	}catch(error){
+		console.log(error)
 		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
 
-app.post("/upload-untagged-instrumental/:id",async(request,response)=>{
+app.post("/upload-untagged-instrumental",async(request,response)=>{
 	try{
 		
-		let userId = request.params.id 
+		//extract data 
+		let userData =JSON.parse( request.body.userData )
+		
+		let userId = userData.userId
 		let socketCheck = await checkIfSocketActive(userId)
 		if(socketCheck == true){
+			let fileName = request.body.fileName 
 			let file = request.files.file
-			let getSockets = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-sockets"})
-			let sockets = getSockets.body 
-			let socket = sockets.find((sockets)=>{
-				return sockets.userId === userId
-			})
-			let mediaId = socket.mediaId
-			let format = socket.format 
-			let isBeat = socket.isBeat
-			
-			file.mv(__dirname+`/Untagged Instrumentals/${mediaId}${format}`,(error)=>{
+			file.mv(__dirname+`/Untagged Instrumentals/${fileName}`,(error)=>{
 				if(error){
 					console.log(error)
 					response.send(JSON.stringify({"status":"server-error"}))
@@ -2023,23 +2333,18 @@ app.post("/upload-untagged-instrumental/:id",async(request,response)=>{
 	}
 })
 
-app.post("/upload-tagged-instrumental/:id",async(request,response)=>{
+app.post("/upload-tagged-instrumental",async(request,response)=>{
 	try{
 		
-		let userId = request.params.id 
+		//extract data 
+		let userData = JSON.parse(request.body.userData)
+		
+		let userId = userData.userId
 		let socketCheck = await checkIfSocketActive(userId)
 		if(socketCheck == true){
+			let fileName = request.body.fileName
 			let file = request.files.file
-			let getSockets = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-sockets"})
-			let sockets = getSockets.body 
-			let socket = sockets.find((sockets)=>{
-				return sockets.userId === userId
-			})
-			let mediaId = socket.mediaId
-			let format = socket.format 
-			let isBeat = socket.isBeat
-			
-			file.mv(__dirname+`/Instrumentals/${mediaId}${format}`,(error)=>{
+			file.mv(__dirname+`/Instrumentals/${fileName}`,(error)=>{
 				if(error){
 					console.log(error)
 					response.send(JSON.stringify({"status":"server-error"}))
@@ -2047,7 +2352,6 @@ app.post("/upload-tagged-instrumental/:id",async(request,response)=>{
 					response.send(JSON.stringify({"status":"success"}))
 				}
 			})
-			
 			
 			
 		}else{
@@ -2059,23 +2363,18 @@ app.post("/upload-tagged-instrumental/:id",async(request,response)=>{
 	}
 })
 
-app.post("/upload-user-song/:id",async(request,response)=>{
+app.post("/upload-user-song",async(request,response)=>{
 	try{
 		
-		let userId = request.params.id 
+		//extract data 
+		let userData = JSON.parse(request.body.userData)
+		
+		let userId = userData.userId
 		let socketCheck = await checkIfSocketActive(userId)
 		if(socketCheck == true){
+			let fileName = request.body.fileName
 			let file = request.files.file
-			let getSockets = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-sockets"})
-			let sockets = getSockets.body 
-			let socket = sockets.find((sockets)=>{
-				return sockets.userId === userId
-			})
-			let mediaId = socket.mediaId
-			let format = socket.format 
-			let isBeat = socket.isBeat
-			
-			file.mv(__dirname+`/User Tracks/${mediaId}${format}`,(error)=>{
+			file.mv(__dirname+`/User Tracks/${fileName}`,(error)=>{
 				if(error){
 					console.log(error)
 					response.send(JSON.stringify({"status":"server-error"}))
@@ -2083,7 +2382,6 @@ app.post("/upload-user-song/:id",async(request,response)=>{
 					response.send(JSON.stringify({"status":"success"}))
 				}
 			})
-			
 			
 			
 		}else{
@@ -2482,7 +2780,7 @@ app.post("/generate-new-ticket", async(request,response)=>{
 
 
 
-app.post("/upload-event-artwork-small/:id", async(request,response)=>{
+app.post("/upload-event-artwork-small", async(request,response)=>{
 	try{
 		
 		let file = request.files.file 
@@ -2512,17 +2810,17 @@ app.post("/upload-event-artwork-small/:id", async(request,response)=>{
 		response.send(JSON.stringify({"status":"server-error"}))
 	}
 })
-app.post("/upload-event-artwork-large/:id", async(request,response)=>{
+app.post("/upload-event-artwork-large", async(request,response)=>{
 	try{
 		
 		let file = request.files.file 
 		
-		let userId = request.params.id 
+		let userId = request.body.userId
 		
 		let socketCheck = await checkIfSocketActive(userId)
 		
 		if(socketCheck == true){
-			let artworkId = generateArtworkId()
+			let artworkId = generateArtworkId(0)
 			
 			file.mv(__dirname+`/Artwork/${artworkId}.png`,(error)=>{
 				if(error){
@@ -2532,7 +2830,7 @@ app.post("/upload-event-artwork-large/:id", async(request,response)=>{
 				}
 			})
 		}else{
-			response.send(JSON.stringify({"status":"server-error"}))
+			response.send(JSON.stringify({"status":"server-error","artworkId":artworkId}))
 		}
 		
 	}catch(error){
@@ -2541,12 +2839,13 @@ app.post("/upload-event-artwork-large/:id", async(request,response)=>{
 	}
 })
 
-app.post("/upload-event-promo-video/:id",async(request,response)=>{
+app.post("/upload-event-promo-video",async(request,response)=>{
 	try{
 		
 		let file = request.files.file 
 		
-		let userId = request.params.id 
+		let userId = request.body.userId
+		let event = JSON.parse(request.body.event)
 		
 		let socketCheck = await checkIfSocketActive(userId)
 		
@@ -2558,7 +2857,7 @@ app.post("/upload-event-promo-video/:id",async(request,response)=>{
 			
 			await compressUploadedVideo(uploadedVideo, finalStoragePath);
 			
-			response.send(JSON.stringify({"status":videoId}))
+			response.send(JSON.stringify({"status":"success","videoId":videoId}))
 			
 		}else{
 			response.send(JSON.stringify({"status":"server-error"}))
@@ -3255,6 +3554,387 @@ app.post("/user-disconnected",async(request,response)=>{
 	}
 })
 
+app.post("/log-user-window-load",async(request,response)=>{
+	try{
+		
+		let userIPAddress = request.ipAddress 
+		let newLog = {
+			"userId":null,
+			"in":serverTime,
+			"hours":0,
+			"out":null
+		}
+		
+		let getUserLogOns = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-log-on-data"})
+		let userLogOns = getUserLogOns.body 
+		
+		userLogOns.push(newLog)
+		
+		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-log-on-data"},{$set:{"body":userLogOns}})
+		
+		response.send(JSON.stringify({"status":"success"}))
+		
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+async function ProcessTransactionChartData(transactions,currency,mode){
+	
+	let output = {
+		"labels":[],
+		"transactionValues":[]
+	}
+	
+	if(mode == 0){
+		//Months output
+		let monthsArray = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+		
+		let monthIntArray = []
+		
+		let monthGroups = {}
+		
+		transactions.forEach((transaction)=>{
+			let month = transaction.date.month
+			if(monthIntArray.includes(month) == false){
+				monthIntArray.push(month)
+			}
+		})
+		
+		monthIntArray.sort((a, b) => a - b)
+		
+		monthIntArray.forEach((interger)=>{
+			output.labels.push(monthsArray[interger])
+		})
+		
+		transactions.forEach((transaction)=>{
+			let month = transaction.date.month 
+			let value = transaction.value 
+			if(transaction.currency === currency){
+				let monthText = monthsArray[month]
+				if(!monthGroups[monthText]){
+					monthGroups[monthText] = transaction.value
+				}else{
+					let new_value = monthGroups[monthText] + transaction.value
+					monthGroups[monthText] = new_value
+				}
+			}
+		})
+		
+		let labels = output.labels 
+		
+		labels.forEach((label)=>{
+			transactionValues.push(monthGroups[label])
+		})
+	}else{
+		let datesArray = [
+		  "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+		  "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+		  "21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
+		  "31"
+		]
+		
+		let dateIntArray = []
+		
+		let dateGroups = {}
+		
+		transactions.forEach((transaction)=>{
+			let date = transaction.date.date
+			if(dateIntArray.includes(date) == false){
+				dateIntArray.push(date)
+			}
+		})
+		
+		dateIntArray.sort((a, b) => a - b)
+		
+		dateIntArray.forEach((interger)=>{
+			output.labels.push(datessArray[interger])
+		})
+		
+		transactions.forEach((transaction)=>{
+			let month = transaction.date.month 
+			let value = transaction.value 
+			if(transaction.currency === currency){
+				let dateText = datesArray[month]
+				if(!dateGroups[dateText]){
+					dateGroups[dateText] = transaction.value
+				}else{
+					let new_value = dateGroups[dateText] + transaction.value
+					dateGroups[dateText] = new_value
+				}
+			}
+		})
+		
+		let labels = output.labels 
+		
+		labels.forEach((label)=>{
+			transactionValues.push(monthGroups[label])
+		})
+	}
+	
+	return output
+	
+}
+
+app.post("/generate-transaction-chart-data", async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		let userId = data.userId 
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			
+			let transactions = data.transactions
+			
+			let mode = data.mode 
+			
+			let currrency = data.currency
+			
+			let process_data = await ProcessTransactionChartData(transactions,currency,mode)
+			
+			response.send(JSON.stringify({"status":"success","data":process_data}))
+			
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+async function ProcessLogOnChartData(logs,selectedDate){
+	  const cutoffTime = new Date(
+			selectedDate.year,
+			selectedDate.month,
+			selectedDate.date,
+			selectedDate.hours,
+			selectedDate.mins
+	  ).getTime();
+
+	  return logs.filter(log => {
+			if (!log.in) return false;
+			const logTime = new Date(
+			log.in.year,
+			log.in.month,
+			log.in.date,
+			log.in.hours,
+			log.in.mins
+			).getTime();
+	
+			return logTime <= cutoffTime;
+	  });
+}
+
+function getFormattedTimeDifference(startObj, endObj) {
+	let start = new Date(startObj.year, startObj.month, startObj.date, startObj.hours, startObj.mins);
+	let end = new Date(endObj.year, endObj.month, endObj.date, endObj.hours, endObj.mins);
+	
+	// Ensure start is before end for clean calendar subtraction
+	if (start > end) {
+		[start, end] = [end, start];
+	}
+	
+	let years = end.getFullYear() - start.getFullYear();
+	let months = end.getMonth() - start.getMonth();
+	let days = end.getDate() - start.getDate();
+	let hours = end.getHours() - start.getHours();
+	let mins = end.getMinutes() - start.getMinutes();
+	
+	if (mins < 0) {
+		mins += 60;
+		hours--;
+	}
+	if (hours < 0) {
+		hours += 24;
+		days--;
+	}
+	if (days < 0) {
+		// Get total days in the previous month relative to 'end'
+		const prevMonthDays = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+		days += prevMonthDays;
+		months--;
+	}
+	if (months < 0) {
+		months += 12;
+		years--;
+	}
+	
+	return {
+		date: days,
+		month: months,
+		year: years,
+		hours: hours,
+		mins: mins
+	};
+}
+
+app.post("/get-user-log-on-performance", async(request,response)=>{
+	try{
+		
+		await timeProcessor()
+		
+		let data = request.body 
+		let userId = data.userId 
+		let selectedDate = data.selectedDate
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			
+			let getUserLogOns = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-log-on-data"})
+			let userLogOns = getUserLogOns.body 
+			
+			let filtered_logs = userLogOns.filter((userLogOns)=>{
+				return userLogOns.in.year == selectedDate.year
+			})
+			
+			let process = await ProcessLogOnChartData(filtered_logs,selectedDate)
+			
+			response.send(JSON.stringify({"status":"success","data":process}))
+			
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+app.post("/get-admin-plattform-income-data", async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		
+		let userId = data.userId
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			let getIncome = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"plattform-income"})
+			let income = getIncome.body 
+			response.send(JSON.stringify({"status":"success","data":income}))
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+app.post("/get-admin-withdrawals-data", async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		
+		let userId = data.userId
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			let getWithdrawals = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"withdrawals-record"})
+			let withdrawals = getIncome.body 
+			response.send(JSON.stringify({"status":"success","data":withdrawals}))
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+app.post("/get-admin-commission-income-data", async(request,response)=>{
+	try{
+		
+		let data = request.body 
+		
+		let userId = data.userId
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			let getCommissionIncome = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"sale-commissions"})
+			let commissions = getIncome.body 
+			response.send(JSON.stringify({"status":"success","data":commissions}))
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
+app.post ("/upload-track-artwork",async(request,response)=>{
+	try {
+	    let data = request.files;
+	    let file = data.file;
+	    let userData = JSON.parse(request.body.userData);
+	    let userId = userData.userId;
+	    let fileName = request.body.fileName;
+	    let socketCheck = await checkIfSocketActive(userId);
+	    if (socketCheck == true) {
+			
+			let getTrackData = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-data"})
+			let getUserData = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
+			let userProfiles = getUserData.body
+			let trackData = getTrackData.body 
+			let track = trackData.find((trackData)=>{
+				return trackData.id === request.body.trackId
+			})
+			track.artworkId = generateArtworkId(0)
+			let user = userProfiles.find((userProfiles)=>{
+				return userProfiles.userId === userId
+			})
+			
+			
+			fileName = `${track.artworkId}.png`;
+			file.mv(__dirname + `/Artwork/${fileName}`, async(error) => {
+				if (error) {
+					console.log(error);
+					response.send(JSON.stringify({ status: "server-error" }));
+				} else {
+					if(user){
+						let catalogue = user.catalogue
+						let songs = user.songs
+						
+						let track_x = null 
+						track_x = catalogue.find((catalogue)=>{
+							return catalogue.id === request.body.trackId
+						})
+						if(!track_x){
+							track_x = songs.find((catalogue)=>{
+								return catalogue.id === request.body.trackId
+							})
+							track_x.artworkId = fileName
+							await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"track-data"},{$set:{"body":trackData}})
+							response.send(JSON.stringify({ status: "success"}));
+						}else{
+
+							track_x.artworkId = fileName
+							await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"track-data"},{$set:{"body":trackData}})
+							response.send(JSON.stringify({ status: "success"}));
+							
+						}
+						
+						
+					}
+				}
+			});
+	    } else {
+	    	response.send(JSON.stringify({ status: "server-error" }));
+	    }
+	} catch (error) {
+		console.log(error);
+		response.send(JSON.stringify({ status: "server-error" }));
+	}
+})
+
 app.get('/healthz', (req, res) => {
     res.status(200).send('OK');
 });
@@ -3467,9 +4147,9 @@ setInterval(async()=>{
 	p1.forEach((transaction)=>{			
 		pendingDisbursements.push(transaction)
 	})
-	let s2 = processCashDisbursals.successful
-	let p2 = processCashDisbursals.pending
-	let u2 = processCashDisbursals.unsuccessful
+	let s2 = processMomoDisbursals.successful
+	let p2 = processMomoDisbursals.pending
+	let u2 = processMomoDisbursals.unsuccessful
 	s2.forEach((transaction)=>{			
 		disbursements.push(transaction)
 	})
