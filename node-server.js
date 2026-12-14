@@ -1437,6 +1437,13 @@ app.post("/update-user-data", async(request,response)=>{
 				return profiles.userId === user.userId
 			})
 			
+			let original = profiles[index]
+			
+			user.password = original.password 
+			user.byPassCode = original.byPassCode
+			user.addressDetails = original.addressDetails 
+			user.preferredPaymentMethod = original.preferredPaymentMethod
+			
 			profiles[index] = user 
 			
 			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":profiles}})
@@ -4275,7 +4282,7 @@ setInterval(async()=>{
 	//get relevant data
 	let getWithdrawalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"withdrawals-record"})
 	let getUsers = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
-	let getDisbursementRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursment-record"})
+	let getDisbursementRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursals-record"})
 	let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursals-record"})
 	let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursals-record"})
 	let disbursements = getDisbursementRecord.body 

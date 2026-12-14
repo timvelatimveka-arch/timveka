@@ -381,6 +381,7 @@ const changePasswordBtn = document.getElementById("changePasswordBtn")
 const changeEmailAddressBtn = document.getElementById("changeEmailAddressBtn")
 const changeMobileBtn = document.getElementById("changeMobileBtn")
 const changeNameBtn = document.getElementById("changeNameBtn")
+const changeUserBeatPriceBtn = document.getElementById("changeUserBeatPriceBtn")
 
 const agreeSection = document.getElementById("agreeSection")
 const agreeSect = document.getElementById("agreeSect")
@@ -11503,6 +11504,13 @@ changeNameBtn.addEventListener("click",()=>{
 	firstField.setAttribute("placeholder","Password")
 	credentialsMode = 4
 	openCredentialsWindow()
+	setTimeout(()=>{closeMainMenu()},1000)
+})
+changeUserBeatPriceBtn.addEventListener("click",()=>{
+	credentialsEmail = userData.emailAddress
+	credIns.innerHTML = "Type in your custom production service charge";
+	changeUserPriceEngaged = true
+	openWithdrawalInput()
 	setTimeout(()=>{closeMainMenu()},1000)
 })
 uploadTrackMenuBtn.addEventListener("click",()=>{
