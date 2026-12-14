@@ -948,7 +948,24 @@ startMarketingIcon.addEventListener("mouseup",()=>{
 currentPage = mainPage
 seekbar.value = 0
 
-
+async function updateUserData(userx){
+	let output = false 
+	try{
+		let req = await fetch("/update-user-data",{
+			"method":"POST",
+			"body":JSON.stringify({"accessorId":accessorId,"user":userx}),
+			"headers":{"Content-Type":"application/json"}
+		})
+		let res = await req.json()
+		let status = res.status 
+		if(status === "success"){
+			output = true
+		}
+	}catch(error){
+		console.log(error)
+	}
+	return output 
+}
 
 async function uploadBeatArtwork(trackId){
 	let output = false

@@ -1419,6 +1419,39 @@ app.get("/", async(request,response)=>{
 	}
 })
 
+app.post("/update-user-data", async(request,response)=>{
+	let data = request.body 
+	let accessorId = data.accessorId 
+	let user = data.user 
+	
+	try{
+		
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			
+			let getProfiles = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
+			let profiles = getProfiles.body 
+			
+			let index = profiles.findIndex((profiles)=>{
+				return profiles.userId === user.userId
+			})
+			
+			profiles[index] = user 
+			
+			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":profiles}})
+			
+			response.send(JSON.stringify({"status":"success"}))
+		}else{
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+		
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
 app.post("/sign-up-user", async(request,response)=>{
 	try{
 		
