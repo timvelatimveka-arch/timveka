@@ -5062,12 +5062,12 @@ async function loadProducerProfile(user){
 	for(var i=0; i<catalogue.length; i++){
 		let track = catalogue[i]
 		plays = plays+track.plays
-		likes = plays.likes.length
+		likes = track.likes.length
 	}
 	for(var i=0; i<songs.length; i++){
 		let track = songs[i]
 		plays = plays+track.plays
-		likes = plays.likes.length
+		likes = track.likes.length
 	}
 	playsCount.innerHTML = plays
 	votesCount.innerHTML = likes
@@ -7888,12 +7888,22 @@ async function loadEventsPlaylist(){
 		
 		generalPlaylist.length = 0
 		
-		let getEvents = await fetch("/get-all-events")
+		let userId = null 
+		
+		if(userData){
+			userId = userData.userId
+		}
+		
+		let getEvents = await fetch("/get-all-events", {
+			"method":"POST",
+			"body":JSON.stringify({"userId":userId}),
+			"headers":{"Content-Type":"application/json"}
+		})
 		let response = await getEvents.json()
 		let status = response.status 
 		if(status === "success"){
 			
-			let events = response.Events
+			let events = response.events
 			
 			events.forEach((event)=>{
 				generalPlaylist.push(event)

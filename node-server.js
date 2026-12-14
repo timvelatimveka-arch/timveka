@@ -103,12 +103,12 @@ export function getProjectRoot(startDir = currentDir) {
 __dirname = getProjectRoot()
 
 
+/* 
 const mongoClient = new MongoClient("mongodb+srv://timvekacomms_db_user:o7OXWPQx2XwbV8Vc@mainbrainrepo.vkyxsjs.mongodb.net", { monitorCommands: true });
 mongoClient.connect()// Enable command monitoring for debugging
-/* 
+*/
 const mongoClient = new MongoClient(uri, { monitorCommands: true });
 mongoClient.connect()// Enable command monitoring for debugging
-*/
 
 
 import express from 'express'
@@ -1587,16 +1587,108 @@ app.post("/get-all-tracks", async(request,response)=>{
 	}
 })
 
+function sortEventsArray(descending){
+	if(descending == false){
+		
+	}else{
+		
+	}
+}
+
+async function PrepareEvents(events,mode,userId){
+	let output = []
+	try{
+		//rank events first 
+			
+		events.sort((a,b)=>{
+			a.plays - b.plays
+		})
+		
+		//isolate top performers to show them first 
+		
+		let count = 0
+		
+		let topPerformers = []
+		
+		for(var i=0; i<events.length; i++){
+			let event = events[i]
+			if(count < 20){
+				topPerformers.push(event)
+				count = count+1					
+			}else{
+				break
+			}
+		}
+		
+		//remove top performers from current pool 
+		topPerformers.forEach((event)=>{
+			let i = events.findIndex((events)=>{
+				return events.id === event.id
+			})
+			events.splice(i,1)
+		})
+		
+		let missers = []
+		
+		//create semi shuffled array for those events which missed the mark
+		
+		events.sort((a,b)=>{
+			a.plays - b.plays
+		})
+		
+		let steps = 0
+		
+		events.forEach((event)=>{
+			let eIndex = events.findIndex((events)=>{
+				return events.id === event.id
+			})
+			 
+			if(step == 2){
+				let digit = getRandomInt(events.length-0)
+				let reversed = events.toReversed()
+				let x = reversed[digit]
+				let search = missers.find((missers)=>{
+					return missers.id === x.id
+				})
+				if(!search){
+					missers.push(x)
+					step = 0
+					events.splice(eIndex,1)
+				}
+			}else{
+				missers.push(event)
+				step = step+1
+				events.splice(eIndex,1)
+			}
+		})
+		
+		//load output array 
+		
+		topPerformers.forEach((event)=>{
+			output.push(event)
+		})
+		missed.forEach((event)=>{
+			output.push(event)
+		})
+		
+	}catch(error){
+		console.log(error)
+	}
+	return output
+}
+
 app.post("/get-all-events", async(request,response)=>{
 	try{
 		
 		let data = request.body 
-		let mode = data.mode
+		let userId = data.userId
 		
 		let getEvents = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"registered-events"})
-		let events = processTrackOrder(getEvents.body)
+		let events = getEvents.body 
 		
-		response.send(JSON.stringify({"status":"success","events":events}))
+		let process_events = await PrepareEvents(events,userId)
+		
+		response.send(JSON.stringify({"status":"success","events":process_events}))
 		
 	}catch(error){
 		console.log(error)
@@ -1713,12 +1805,56 @@ app.post("/get-specific-event-data", async(request,response)=>{
 	}
 })
 
+async function GenerateTrackPlaylist(tracks,userId){
+	let output = []
+	try{
+		
+		let getPromotedTracks = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"promoted-tracks"})
+		let promotedTracks = getPromotedTracks.body 
+		
+		let getPlaysLog = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-plays-data"})
+		let playLogs = getPlaysLog.body 
+		//sort all tracks according to plays
+		let rankTracks = await ProcessUserTopPlays(tracks,playLogs)
+		
+		rankTracks.forEach((track)=>{
+			output.push(track)
+		})
+		
+		let step = 1
+		
+		for(var i=0; i<rankTracks.length;i++){
+			let track = rankTracks[i]
+			if(i == step){
+				let index = getRandomInt(promotedTracks.length)
+				let input = promotedTracks[index]
+				input.promoted = true 
+				output.push(input)
+				
+			}else{
+				output.push(track)
+			}
+		}
+		
+	}catch(error){
+		console.log(error)
+	}
+	return output
+}
+
 app.get('/get-all-tracks', async(request,response)=>{
 	try{
 		
+		let data = request.body
+		
+		let userId = data.userId
+		
 		let getTracks = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"track-data"})
 		let tracks = getTracks.body 
-		response.send(JSON.stringify({"tracks":tracks}))
+		
+		let prepareTracks = await GenerateTrackPlaylist(tracks,userId)
+		
+		response.send(JSON.stringify({"status":"success","tracks":prepareTracks}))
 		
 	}catch(error){
 		console.log(error)
@@ -3420,7 +3556,7 @@ app.post("/get-disburssals-master-data",async(request,response)=>{
 		let socketCheck = await checkIfSocketActive(userId)
 		
 		if(socketCheck == true){			
-			let getDisbursalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursements-record"})
+			let getDisbursalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursals-record"})
 			let disbursements = getDisbursalsRecord.body
 			
 			response.send(JSON.stringify({"status":"success","data":disbursements}))
@@ -3441,9 +3577,9 @@ app.post("/get-incomplete-transaction-data",async(request,response)=>{
 		let socketCheck = await checkIfSocketActive(userId)
 		
 		if(socketCheck == true){			
-			let getDisbursalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursements-record"})
-			let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursements-record"})
-			let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursements-record"})
+			let getDisbursalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursals-record"})
+			let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursals-record"})
+			let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursals-record"})
 			let failedDisbursements = getFailedDisbursementsRecord.body 
 			let pendingDisbursements = getPendingDisbursementsRecord.body
 			
@@ -3935,6 +4071,27 @@ app.post ("/upload-track-artwork",async(request,response)=>{
 	}
 })
 
+app.post("/register-track-for-promo", async(request,response)=>{
+	try{
+		let data = request.body
+		let userId = data.userId
+		let socketCheck = await checkIfSocketActive(userId)
+		
+		if(socketCheck == true){
+			let getPromotedTracks = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"promoted-tracks"})
+			let promotedTracks = getPromotedTracks.body 
+			promotedTracks.push(data.track)
+			await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"promoted-tracks"},{$set:{"body":promotedTracks}})
+			response.send(JSON.stringify({"status":"success"}))
+		}else{			
+			response.send(JSON.stringify({"status":"server-error"}))
+		}
+	}catch(error){
+		console.log(error)
+		response.send(JSON.stringify({"status":"server-error"}))
+	}
+})
+
 app.get('/healthz', (req, res) => {
     res.status(200).send('OK');
 });
@@ -3988,8 +4145,8 @@ setInterval(async()=>{
 		//handle left overs 
 		
 		let getDisbursementRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursment-record"})
-		let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursements-record"})
-		let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursements-record"})
+		let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursals-record"})
+		let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursals-record"})
 		let disbursements = getDisbursementRecord.body 
 		let failedDisbursements = getFailedDisbursementsRecord.body 
 		let pendingDisbursements = getPendingDisbursementsRecord.body 
@@ -4019,8 +4176,8 @@ setInterval(async()=>{
 			pendingDisbursements.push(transaction)
 		})
 		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"disbursment-record"},{$set:{"body":disbursements}})
-		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"failed-disbursements-record"},{$set:{"body":failedDisbursements}})
-		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"pending-disbursements-record"},{$set:{"body":pendingDisbursements}})
+		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"failed-disbursals-record"},{$set:{"body":failedDisbursements}})
+		await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"pending-disbursals-record"},{$set:{"body":pendingDisbursements}})
 	}
 	
 },30*1000)
@@ -4033,8 +4190,8 @@ setInterval(async()=>{
 	let getWithdrawalsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"withdrawals-record"})
 	let getUsers = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
 	let getDisbursementRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"disbursment-record"})
-	let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursements-record"})
-	let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursements-record"})
+	let getFailedDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"failed-disbursals-record"})
+	let getPendingDisbursementsRecord = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"pending-disbursals-record"})
 	let disbursements = getDisbursementRecord.body 
 	let failedDisbursements = getFailedDisbursementsRecord.body 
 	let pendingDisbursements = getPendingDisbursementsRecord.body
@@ -4160,7 +4317,7 @@ setInterval(async()=>{
 		pendingDisbursements.push(transaction)
 	})
 	await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"disbursment-record"},{$set:{"body":disbursements}})
-	await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"failed-disbursements-record"},{$set:{"body":failedDisbursements}})
-	await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"pending-disbursements-record"},{$set:{"body":pendingDisbursements}})	
+	await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"failed-disbursals-record"},{$set:{"body":failedDisbursements}})
+	await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"pending-disbursals-record"},{$set:{"body":pendingDisbursements}})	
 	
 },1000*60*30)
