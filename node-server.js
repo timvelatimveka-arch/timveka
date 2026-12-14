@@ -1424,40 +1424,65 @@ app.post("/sign-up-user", async(request,response)=>{
 		
 		let data = request.body 
 		
+		let getAdmins = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"admin-profiles"})
 		let getProfiles = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
 		let profiles = getProfiles.body 
+		let admins = getAdmins.body 
 		
-		let searchEmail = profiles.find((profiles)=>{
-			return profiles.emailAddress === data.emailAddress
-		})
-		
-		let searchNumber = profiles.find((profiles)=>{
-			return profiles.contactNumber === data.contactNumber
-		})
-		
-		if(!searchEmail && !searchNumber){
+		if(data.mode == 0){
 			
-			data.userId = generateUserId()
-			data.byPassCode = generateByPassCode()
+			let searchEmail = profiles.find((profiles)=>{
+				return profiles.emailAddress === data.emailAddress
+			})
 			
-			let process = await addUserSocket(data.userId)
+			let searchNumber = profiles.find((profiles)=>{
+				return profiles.contactNumber === data.contactNumber
+			})
 			
-			if(process == true){
+			if(!searchEmail && !searchNumber){
 				
-				profiles.push(data)
-				await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":profiles}})
-				response.send(JSON.stringify({"status":"success","data":data}))
+				data.userId = generateUserId()
+				data.byPassCode = generateByPassCode()
+				
+				let process = await addUserSocket(data.userId)
+				
+				if(process == true){
+					
+					profiles.push(data)
+					await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-profiles"},{$set:{"body":profiles}})
+					response.send(JSON.stringify({"status":"success","data":data}))
+					
+				}else{
+					response.send(JSON.stringify({"status":"server-error"}))
+				}
 				
 			}else{
-				response.send(JSON.stringify({"status":"server-error"}))
+				if(searchEmail){
+					response.send(JSON.stringify({"status":"email-exists"}))
+				}else{
+					data.adminId = generateUserId()
+					data.byPassCode = generateByPassCode()
+					let process = await addUserSocket(data.adminId)
+					
+					if(process == true){
+						
+						admins.push(data)
+						await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"admin-profiles"},{$set:{"body":admins}})
+						response.send(JSON.stringify({"status":"success","data":data}))
+						
+					}else{
+						response.send(JSON.stringify({"status":"server-error"}))
+					}
+				}
 			}
-			
 		}else{
-			if(searchEmail){
-				response.send(JSON.stringify({"status":"email-exists"}))
+			let searchEmail = profiles.find((admins)=>{
+				return admins.emailAddress === data.emailAddress
+			})
+			if(!searchEmail){
+				
 			}else{
-				console.log(searchNumber.contactNumber,data.contactNumber)
-				response.send(JSON.stringify({"status":"phoneNumber"}))
+				response.send(JSON.stringify({"status":"email-exists"}))
 			}
 		}
 		
@@ -1471,60 +1496,88 @@ app.post("/login-user", async(request,response)=>{
 	try{
 		
 		let data = request.body 
+		let getAdmins = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"admin-profiles"})
 		let getProfiles = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-profiles"})
 		let getSockets = await mongoClient.db("RewiredBeats").collection("MainData").findOne({"name":"user-sockets"})
 		let profiles = getProfiles.body 
+		let admins = getAdmins.body 
 		let sockets = getSockets.body
 		let identifier = data.id
 		let password = data.password
+		let mode = data.mode
 		
-		let searchEmail = profiles.find((profiles)=>{
-			return profiles.emailAddress === identifier
-		})
-		
-		let searchNum = profiles.find((profiles)=>{
-			return profiles.contactNumber === identifier
-		})
-		
-		if(searchEmail){
-			console.log(data)
-			if(searchEmail.password === password){
-				
-				let socket = sockets.find((sockets)=>{
-					return sockets.userId === searchEmail.userId
-				})
-				
-				socket.active = true
-				
-				await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-sockets"},{$set:{"body":sockets}})
-				
-				response.send(JSON.stringify({"status":"success", "data":searchEmail}))
+		if(mode == 0){
+			let searchEmail = profiles.find((profiles)=>{
+				return profiles.emailAddress === identifier
+			})
 			
-			}else{
-				response.send(JSON.stringify({"status":"invalid-data"}))
-			}
-		}else{
-			if(searchNum){
-				if(searchNum.password === password){
+			let searchNum = profiles.find((profiles)=>{
+				return profiles.contactNumber === identifier
+			})
+			
+			if(searchEmail){
+				console.log(data)
+				if(searchEmail.password === password){
 					
 					let socket = sockets.find((sockets)=>{
-						return sockets.userId === searchNum.userId
+						return sockets.userId === searchEmail.userId
 					})
 					
 					socket.active = true
 					
-					searchNum.addressDetails = null
-					searchNum.password = null
-					
 					await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-sockets"},{$set:{"body":sockets}})
-						
-					response.send(JSON.stringify({"status":"success", "data":searchNum}))
 					
+					response.send(JSON.stringify({"status":"success", "data":searchEmail}))
+				
 				}else{
 					response.send(JSON.stringify({"status":"invalid-data"}))
 				}
 			}else{
-					response.send(JSON.stringify({"status":"invalid-data"}))
+				if(searchNum){
+					if(searchNum.password === password){
+						
+						let socket = sockets.find((sockets)=>{
+							return sockets.userId === searchNum.userId
+						})
+						
+						socket.active = true
+						
+						searchNum.addressDetails = null
+						searchNum.password = null
+						
+						await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-sockets"},{$set:{"body":sockets}})
+							
+						response.send(JSON.stringify({"status":"success", "data":searchNum}))
+						
+					}else{
+						response.send(JSON.stringify({"status":"invalid-data"}))
+					}
+				}else{
+						response.send(JSON.stringify({"status":"invalid-data"}))
+				}
+			}
+		}
+		else{
+			let search = admins.find((admins)=>{
+				return admins.emailAddress === identifier
+			})
+			if(search.password === password){
+				
+				let socket = sockets.find((sockets)=>{
+					return sockets.userId === search.userId
+				})
+				
+				socket.active = true
+				
+				search.addressDetails = null
+				search.password = null
+				
+				await mongoClient.db("RewiredBeats").collection("MainData").updateOne({"name":"user-sockets"},{$set:{"body":sockets}})
+					
+				response.send(JSON.stringify({"status":"success", "data":search}))
+				
+			}else{
+				response.send(JSON.stringify({"status":"invalid-data"}))
 			}
 		}
 		

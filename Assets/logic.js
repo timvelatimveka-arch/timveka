@@ -3,7 +3,7 @@ let messagingRecieverId = "System"
 let messagingSenderId = null
 let mwUserEngaged = false
 let mwMode = -1
-
+let changeUserPriceEngaged = false
 let contentId = null
 let mtp_email_regex = new RegExp("(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(oldestNewestText2?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)])")
 
@@ -3498,8 +3498,6 @@ async function createNewUser(){
 					"zipCode": zipCodeInput.value
 				},
 				"accountType": "Producer",
-				"purchases": [],
-				"sales": [],
 				"catalogue": [],
 				"songs": [],
 				"contactNumber": phoneNumberInput.value,
@@ -3513,9 +3511,16 @@ async function createNewUser(){
 				"subscribed": false,
 				"endDate":null,
 				"events":[],
+				"sales":[],
+				"purchases":[],
+				"withdrawals":[],
+				"deposits":[],
+				"pageCode",
 				"byPassCode":null,
-				"customOrderPrice":customBeatTransInput.value,
-				"customOrderCurrency":selectedCurrency
+				"customOrderPrice":null,
+				"customOrderCurrency":null,
+				"preferredPaymentMethod":{"transactionNumber":null,"swiftcode":null,"accountName":null,"code":null},
+				"mode":0
 			}
 		}
 		else if(artistSignUp == true){
@@ -3536,8 +3541,6 @@ async function createNewUser(){
 					"zipCode": zipCodeInput.value
 				},
 				"accountType": "Artist",
-				"purchases": [],
-				"sales": [],
 				"catalogue": [],
 				"songs": [],
 				"contactNumber": phoneNumberInput.value,
@@ -3551,48 +3554,104 @@ async function createNewUser(){
 				"subscribed": false,
 				"endDate":null,
 				"events":[],
-				"byPassCode":null,
-				"customOrderPrice":null,
-				"customOrderCurrency":null
-			}
-		}else{
-			newUser = {
-				"userId": null,
-				"firstName":firstNameInput.value,
-				"lastName":lastNameInput.value,
-				"gender":selectedGender,
-				"dob": selectedDob,
-				"dateCreated": serverTime,
-				"addressDetails": {
-					"resAddOne": resOneInput.value,
-					"resAddTwo": resTwoInput.value,
-					"resAddThree": resThreeInput.value,
-					"city": cityInput.value,
-					"region": districtInput.value,
-					"country": selectedCountry,
-					"zipCode": zipCodeInput.value
-				},
-				"accountType": "User",
-				"purchases": [],
-				"sales": [],
-				"customBeatSales":[],
-				"catalogue": [],
-				"songs": [],
-				"contactNumber": phoneNumberInput.value,
-				"emailAddress": emailInput.value,
-				"password": passwordInputTwo.value,
-				"preferredCurrency": selectedCurrency,
-				"financialYear": serverTime.year,
-				"previousYears": [],
-				"currentProfileImage":null,
-				"producerName":null,
-				"subscribed": false,
-				"endDate":null,
-				"events":[],
+				"sales":[],
+				"purchases":[],
+				"withdrawals":[],
+				"deposits":[],
+				"pageCode",
 				"byPassCode":null,
 				"customOrderPrice":null,
 				"customOrderCurrency":null,
-				"preferredPaymentMethod":{"transactionNumber":null,"swiftcode":null,"accountName":null,"code":null}
+				"preferredPaymentMethod":{"transactionNumber":null,"swiftcode":null,"accountName":null,"code":null},
+				"mode":0
+			}
+		}else{
+			if(adminEngaged == false){				
+				newUser = {
+					"userId": null,
+					"firstName":firstNameInput.value,
+					"lastName":lastNameInput.value,
+					"gender":selectedGender,
+					"dob": selectedDob,
+					"dateCreated": serverTime,
+					"addressDetails": {
+						"resAddOne": resOneInput.value,
+						"resAddTwo": resTwoInput.value,
+						"resAddThree": resThreeInput.value,
+						"city": cityInput.value,
+						"region": districtInput.value,
+						"country": selectedCountry,
+						"zipCode": zipCodeInput.value
+					},
+					"accountType": "User",
+					"purchases": [],
+					"sales": [],
+					"customBeatSales":[],
+					"catalogue": [],
+					"songs": [],
+					"contactNumber": phoneNumberInput.value,
+					"emailAddress": emailInput.value,
+					"password": passwordInputTwo.value,
+					"preferredCurrency": selectedCurrency,
+					"financialYear": serverTime.year,
+					"previousYears": [],
+					"currentProfileImage":null,
+					"producerName":null,
+					"subscribed": false,
+					"endDate":null,
+					"events":[],
+					"sales":[],
+					"purchases":[],
+					"withdrawals":[],
+					"deposits":[],
+					"pageCode",
+					"byPassCode":null,
+					"customOrderPrice":null,
+					"customOrderCurrency":null,
+					"preferredPaymentMethod":{"transactionNumber":null,"swiftcode":null,"accountName":null,"code":null},
+					"mode":0
+				}
+			}else{
+				dminEngaged == false){				
+				newUser = {
+					"adminId": null,
+					"firstName":firstNameInput.value,
+					"lastName":lastNameInput.value,
+					"gender":selectedGender,
+					"dob": selectedDob,
+					"dateCreated": serverTime,
+					"addressDetails": {
+						"resAddOne": resOneInput.value,
+						"resAddTwo": resTwoInput.value,
+						"resAddThree": resThreeInput.value,
+						"city": cityInput.value,
+						"region": districtInput.value,
+						"country": selectedCountry,
+						"zipCode": zipCodeInput.value
+					},
+					"accountType": "Admin",
+					"purchases": [],
+					"sales": [],
+					"customBeatSales":[],
+					"catalogue": [],
+					"songs": [],
+					"contactNumber": phoneNumberInput.value,
+					"emailAddress": emailInput.value,
+					"password": passwordInputTwo.value,
+					"preferredCurrency": selectedCurrency,
+					"financialYear": serverTime.year,
+					"previousYears": [],
+					"currentProfileImage":null,
+					"producerName":null,
+					"subscribed": false,
+					"endDate":null,
+					"events":[],
+					"byPassCode":null,
+					"customOrderPrice":null,
+					"customOrderCurrency":null,
+					"preferredPaymentMethod":{"transactionNumber":null,"swiftcode":null,"accountName":null,"code":null},
+					"mode":1
+				}
 			}
 		}
 		
@@ -5951,7 +6010,7 @@ function openWithdrawalInput(mode){
 			},150)
 		}
 		
-	}else{
+	}else if(mode == 1){
 		addFundsEngaged = true
 		withdrawalHeaderLogo.src = "Images/cashtransfer.png"
 		withdrawalHeaderText.innerHTML = "Add Funds"
@@ -5987,6 +6046,13 @@ function openWithdrawalInput(mode){
 				},150)
 			},150)
 		}
+	}else{
+		addFundsEngaged = false
+		withdrawalHeaderLogo.src = "Images/cashtransfer.png"
+		withdrawalHeaderText.innerHTML = "Change Custom Job Price"
+		withdrawalAmountValue.value = `${userData.customBeatPrice}`
+		changeUserPriceEngaged = true
+		withdrawalCurrencyHeader.innerHeight = userData.preferredCurrency
 	}
 	
 }
@@ -7985,9 +8051,19 @@ function loginUser(){
 				openLoader()
 				setTimeout(async()=>{
 					try{
-						let body = {
-							"id":idInput.value,
-							"password": passwordInput.value
+						let body = null
+						if(adminEngaged == false){							
+							body = {
+								"id":idInput.value,
+								"password": passwordInput.value,
+								"mode":1
+							}
+						}else{
+							body = {
+								"id":idInput.value,
+								"password": passwordInput.value,
+								"mode":0
+							}
 						}
 						let request = await fetch("/login-user",{
 							"method":"POST",
@@ -8001,12 +8077,24 @@ function loginUser(){
 						
 						if(status == "success"){
 							//process data
-							userData = response.data
-							userData.password = "none"
-							closeLoader()
-							setTimeout(()=>{		
-								alert(`Welcome,${userData.firstName} ${userData.lastName}. Kindly use menu button to access your user options.`)
-							},400)
+							if(adminEngaged == false){								
+								userData = response.data
+								userData.password = "none"
+								closeLoader()
+								setTimeout(()=>{		
+									alert(`Welcome,${userData.firstName} ${userData.lastName}. Kindly use menu button to access your user options.`)
+								},400)
+							}else{
+								adminData = response.data
+								adminData.password = "none"
+								closeLoader()
+								setTimeout(()=>{		
+									alert(`Welcome,${adminData.firstName} ${adminData.lastName}. Kindly use menu button to access your user options.`)
+									setTimeout(()=>{
+										openPerformanceConsole()
+									},400)
+								},400)
+							}
 						}else if(status === "invalid-data"){
 							closeLoader()
 							setTimeout(()=>{							
@@ -8996,7 +9084,7 @@ async function withdrawFunds(){
 				}else{
 					closeLoader()
 					setTimeout(()=>{
-						openWithdrawalInput()
+						openWithdrawalInput(0)
 					},1000)
 				}
 				
@@ -9082,64 +9170,89 @@ async function withdrawFunds(){
 let withdrawalBody;
 
 async function launchWithdrawal(){
-	cashMovementEngaged = true
-	if(withdrawalAmountValue.value === "" || withdrawalAmountValue.value == null){
-		alert("Withdrawal amount cannot be empty")
-	}else{
-		closeWithdrawalInput()
-		setTimeout(async()=>{
-			openLoader("Processing your withdrawal")
-			
-			let serverTime = await getServerTime()
-			
-			let userId;
-			let pfcx;
-			let rcvr = "System"
-			if(adminData && adminEngaged == true){				
-				userId = adminData.adminId
-				pfcx = adminData.preferredCurrency
-			}else{
-				userId = userData.userId
-				rcvr = userId
-				pfcx = userData.preferredCurrency
-			}
-			
-			let deduction = withdrawalAmountValue.value * 0.15
-			
-			let transaction = {
-				"id":generateWithdrawalId(),
-				"date":serverTime,
-				"userId":null,
-				"description": `Timveka - Income - Disbursal (${userId})`,
-				"value":withdrawalAmountValue.value - deduction,
-				"currency":pfcx,
-				"recieverId":rcvr,
-				"adjustments":[],
-				"confirmed":false,
-				"started":false,
-				"failed":false,
-				"type": 1
-			}
-			transaction.adjustments.push({
-				"name":"Cash Transfer - Service Charge",
-				"value": transaction.value * 0.15,
-				"currency":userData.preferredCurrency,
-				"description":"15% service charge for cash transfer"
-			})
-			withdrawalBody = {
-				"userId":userId,
-				"transaction":transaction
-			}
-			
-			currentTransaction = transaction
-			
+	if(changeUserPriceEngaged == false){
+		cashMovementEngaged = true
+		if(withdrawalAmountValue.value === "" || withdrawalAmountValue.value == null){
+			alert("Withdrawal amount cannot be empty")
+		}else{
 			closeWithdrawalInput()
-			
-			setTimeout(()=>{
-				openPaymentWindow(1)
+			setTimeout(async()=>{
+				openLoader("Processing your withdrawal")
+				
+				let serverTime = await getServerTime()
+				
+				let userId;
+				let pfcx;
+				let rcvr = "System"
+				if(adminData && adminEngaged == true){				
+					userId = adminData.adminId
+					pfcx = adminData.preferredCurrency
+				}else{
+					userId = userData.userId
+					rcvr = userId
+					pfcx = userData.preferredCurrency
+				}
+				
+				let deduction = withdrawalAmountValue.value * 0.15
+				
+				let transaction = {
+					"id":generateWithdrawalId(),
+					"date":serverTime,
+					"userId":null,
+					"description": `Timveka - Income - Disbursal (${userId})`,
+					"value":withdrawalAmountValue.value - deduction,
+					"currency":pfcx,
+					"recieverId":rcvr,
+					"adjustments":[],
+					"confirmed":false,
+					"started":false,
+					"failed":false,
+					"type": 1
+				}
+				transaction.adjustments.push({
+					"name":"Cash Transfer - Service Charge",
+					"value": transaction.value * 0.15,
+					"currency":userData.preferredCurrency,
+					"description":"15% service charge for cash transfer"
+				})
+				withdrawalBody = {
+					"userId":userId,
+					"transaction":transaction
+				}
+				
+				currentTransaction = transaction
+				
+				closeWithdrawalInput()
+				
+				setTimeout(()=>{
+					openPaymentWindow(1)
+				},1000)
+				
 			},1000)
-			
-		},1000)
+		}
+		
+	}else{
+		if(withdrawalAmountValue.value === "" || withdrawalAmountValue.value == null){
+			alert("Price Input cannot be empty")
+		}else{
+			closeWithdrawalInput()
+			setTimeout(()=>{				
+				userData.customBeatPrice = withdrawalAmountValue.value
+				openLoader()
+				let status = await updateUserData(userData)
+				if(status == true){
+					alert("Custom Production Price has been changed successfully")
+					setTimeout(()=>{
+						closeLoader()						
+					},400)
+				}else{
+					alert("Something went wrong. Please try again later")
+					setTimeout(()=>{
+						closeLoader()						
+					},400)
+				}
+			},400)
+		}
 	}
 }
 
@@ -9934,6 +10047,11 @@ function checkUploadForm(){
 	
 	return output
 }
+
+async function launchAddFunds(){
+	openWithdrawalInput(2)
+}
+
 
 loginInit.addEventListener("click",loginUser)
 
@@ -12502,6 +12620,26 @@ ticketClassCategoryDropDown.addEventListener("click",()=>{
 		}
 	}
 })
+
+function openAdminConsole(){
+	if(adminEngaged = true && adminData){		
+		openPerformanceConsole()
+	}
+}
+
+const agreeSection = document.getElementById("agreeSection")
+
+function engageAdmin(login){
+	if(login == false){		
+		adminEngaged = true 
+		zSect.style.display = "none"
+		pSect.style.display = "none"
+		agreeSection.style.display = "none"
+		openPaymentWindow(2)
+	}else{
+		openLoginWindow()
+	}
+}
 
 ticketClassPriceInputx.addEventListener("change",()=>{
 	let regex = new RegExp("[0-9][.]{0,1}")
